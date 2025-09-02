@@ -17,11 +17,12 @@ header {
 
 form {
     background-color: #fff;
-    max-width: 1000px;
-    margin: 50px auto;
+    max-width: 800px;
+    margin: 50px auto;  
     padding: 30px;
     border-radius: 12px;
     box-shadow: 0 6px 20px rgb(0, 4, 23);
+
 }
 
 h1 {
@@ -55,8 +56,8 @@ button {
 }
 
 input,  textarea, select{
-    width: 70%;
-    padding: 6px;
+    width: 90%;
+    padding: 10px;
     font-size: inherit;
 }
 
