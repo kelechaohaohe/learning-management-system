@@ -1,11 +1,9 @@
-// Force reset users (overwrite old LocalStorage)
 const users = [
   { username: "student1.student", password: "C12345678.", role: "Student" },
   { username: "instructor1.instructor", password: "C12345678.", role: "Instructor" },
   { username: "admin1.admin", password: "C12345678.", role: "Admin" }
 ];
 localStorage.setItem("users", JSON.stringify(users));
-
 
 const loginForm = document.getElementById("loginForm");
 
@@ -39,7 +37,7 @@ loginForm.addEventListener("submit", (event) => {
   }
 
   // Successful login
-  alert(`✅ Login successful! Welcome, ${user.role}: ${user.username}`);
+  alert(`Login successful! Welcome, ${user.role}: ${user.username}`);
 
   if (user.role === "Student") window.location.href = "student.html";
   else if (user.role === "Instructor") window.location.href = "instructor.html";
