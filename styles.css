@@ -48,12 +48,15 @@ label {
     margin-bottom: 8px;
     font-weight: 600;
     color: #000000;
+    margin-left: 15px;
 }
 
 input,  textarea, select{
     width: 90%;
     padding: 8px;
     font-size: inherit;
+    display: block;
+    margin: 0 auto;
 }
 
 button {
@@ -66,4 +69,5 @@ button {
     font-weight: bold;
     border: none;
     border-radius: 8px;
+    margin: 0 auto;
 }
