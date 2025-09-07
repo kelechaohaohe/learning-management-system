@@ -46,6 +46,12 @@ document.addEventListener("click", (e) => {
         localStorage.setItem("lessons", JSON.stringify(lessons));
         displayLessons();
     }
+
+    if (e.target.classList.contains("edit-btn")){
+        const index = e.target.getAttribute("data-index");
+        localStorage.setItem("editLessonIndex", index);
+        window.location.href = "../CreateLesson/create_lesson.html";
+    }
 });
 
 displayLessons();

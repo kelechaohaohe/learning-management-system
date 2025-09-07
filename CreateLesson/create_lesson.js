@@ -1,5 +1,30 @@
 const lessonForm = document.getElementById("lessonForm")
 
+window.addEventListener("DOMContentLoaded", () => {
+    const editIndex = localStorage.getItem("editLessonIndex");
+
+    if (editIndex !== null) {
+        const lessons = JSON.parse(localStorage.getItem("lessons")) || [];
+        const lesson = lessons[editIndex];
+
+        if (lesson) {
+            document.getElementById("ID").value = lesson.id;
+            document.getElementById("Title").value = lesson.title;
+            document.getElementById("Description").value = lesson.description;
+            document.getElementById("objectives").value = lesson.objectives;
+            document.getElementById("prerequisite").value = lesson.prerequisites;
+            document.getElementById("hours").value = lesson.hours;
+            document.getElementById("owner").value = lesson.owner;
+            document.getElementById("ReadingList").value = lesson.readingList;
+            document.getElementById("Assignments").value = lesson.assignments;
+            document.getElementById("Materials").value = lesson.materials;
+
+            // Optional: change button text to Update Lesson
+            document.querySelector("button[type='submit']").textContent = "Update Lesson";
+        }
+    }
+});
+
 lessonForm.addEventListener("submit", function(event){
 
     event.preventDefault();
@@ -19,7 +44,16 @@ lessonForm.addEventListener("submit", function(event){
 
     let lessons = JSON.parse(localStorage.getItem("lessons")) || [];
 
-    lessons.push(lessonData);
+    const editIndex = localStorage.getItem("editLessonIndex");
+
+    if (editIndex !== null) {
+        // Update existing lesson
+        lessons[editIndex] = lessonData;
+        localStorage.removeItem("editLessonIndex"); // clear after editing
+    } else {
+        // Add new lesson
+        lessons.push(lessonData);
+    }
 
     localStorage.setItem("lessons", JSON.stringify(lessons));
 
