@@ -19,7 +19,6 @@ window.addEventListener("DOMContentLoaded", () => {
             document.getElementById("Assignments").value = lesson.assignments;
             document.getElementById("Materials").value = lesson.materials;
 
-            // Optional: change button text to Update Lesson
             document.querySelector("button[type='submit']").textContent = "Update Lesson";
         }
     }
@@ -47,11 +46,9 @@ lessonForm.addEventListener("submit", function(event){
     const editIndex = localStorage.getItem("editLessonIndex");
 
     if (editIndex !== null) {
-        // Update existing lesson
         lessons[editIndex] = lessonData;
-        localStorage.removeItem("editLessonIndex"); // clear after editing
+        localStorage.removeItem("editLessonIndex"); 
     } else {
-        // Add new lesson
         lessons.push(lessonData);
     }
 

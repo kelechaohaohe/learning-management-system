@@ -31,11 +31,9 @@ function displayLessons(){
 
 document.addEventListener("click", (e) => {
     if (e.target.classList.contains("dots-btn")) {
-        const menu = e.target.nextElementSibling; // menu-content div
-        // Toggle display
+        const menu = e.target.nextElementSibling; 
         menu.style.display = menu.style.display === "flex" ? "none" : "flex";
     } else {
-        // Clicked outside: close all menus
         document.querySelectorAll(".menu-content").forEach(menu => menu.style.display = "none");
     }
 
