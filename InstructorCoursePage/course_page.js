@@ -25,7 +25,7 @@ function displayLessons(){
             lessonsContainer.appendChild(lessonDiv);
         });
     }else {
-        lessonsContainer.innerHTML = "<p>No lessons available.</p>";
+        lessonsContainer.innerHTML = "<p>No lessons yet. Click below to create one.</p>";
     }
 }
 
@@ -37,6 +37,7 @@ document.addEventListener("click", (e) => {
         document.querySelectorAll(".menu-content").forEach(menu => menu.style.display = "none");
     }
 
+
     if (e.target.classList.contains("delete-btn")) {
         const index = e.target.getAttribute("data-index");
         let lessons = JSON.parse(localStorage.getItem("lessons")) || [];
@@ -44,6 +45,7 @@ document.addEventListener("click", (e) => {
         localStorage.setItem("lessons", JSON.stringify(lessons));
         displayLessons();
     }
+
 
     if (e.target.classList.contains("edit-btn")){
         const index = e.target.getAttribute("data-index");
