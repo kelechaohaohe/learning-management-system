@@ -1,0 +1,4 @@
+username,password,role
+student1.student,C12345678.,Student
+instructor1.instructor,C12345678.,Instructor
+admin1.admin,C12345678.,Admin
