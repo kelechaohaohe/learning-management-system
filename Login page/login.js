@@ -26,11 +26,13 @@ loginForm.addEventListener("submit", (event) => {
   const password = passwordInput.value.trim();
 
   // Fetch the CSV file
-  fetch('login_details.csv')
+    fetch('./login_details.csv')
     .then(response => {
+  
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }
+      return response.text()
     
     })
     .then(csvText => {
