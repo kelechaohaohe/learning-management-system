@@ -1,4 +1,57 @@
-const lessonForm = document.getElementById("lessonForm")
+const lessonForm = document.getElementById("lessonForm");
+
+const readingList = document.getElementById("ReadingList");
+const readingContainer = document.createElement("div"); 
+readingList.parentNode.insertBefore(readingContainer, readingList.nextSibling);
+
+const assignmentList = document.getElementById("Assignments");
+const assignmentContainer = document.createElement("div"); 
+assignmentList.parentNode.insertBefore(assignmentContainer, assignmentList.nextSibling);
+
+let assignments = [];
+let readings = [];
+
+assignmentList.addEventListener("keydown", function(eve) {
+    if (eve.key === "Enter"){
+        eve.preventDefault();
+        const val = assignmentList.value.trim();
+
+        if (val) {
+            addAssignment(val);
+            assignments.push(val);
+            assignmentList.value = "";
+        }
+    }
+})
+
+function addAssignment(text){
+    const box2 = document.createElement("div");
+    box2.classList.add("tag-box2");
+    box2.textContent = text;
+
+    const removeBtn2 = document.createElement("button");
+    removeBtn2.textContent = "x";
+    removeBtn2.onclick = () => {
+        box2.remove();
+        assignments = assignments.filter(item => item !== text);
+    };
+
+    box2.appendChild(removeBtn2);
+    assignmentContainer.appendChild(box2);
+}
+
+readingList.addEventListener("keydown", function(e){
+    if (e.key === "Enter"){
+        e.preventDefault();
+        const value = readingList.value.trim();
+
+        if (value) {
+            addReadingItem(value);
+            readings.push(value); 
+            readingList.value = "";
+        }
+    }
+})
 
 window.addEventListener("DOMContentLoaded", () => {
     const lessons = JSON.parse(localStorage.getItem("lessons")) || [];
@@ -18,28 +71,51 @@ window.addEventListener("DOMContentLoaded", () => {
         const lesson = lessons[editIndex];
 
         if (lesson) {
+            const lessonId = lesson.id;
+
+            assignments = lesson.assignments || [];
+            readings = lesson.readingList || [];
+
             document.getElementById("ID").value = lesson.id;
             document.getElementById("Title").value = lesson.title;
             document.getElementById("Description").value = lesson.description;
             document.getElementById("objectives").value = lesson.objectives;
             document.getElementById("hours").value = lesson.hours;
             document.getElementById("owner").value = lesson.owner;
-            document.getElementById("ReadingList").value = lesson.readingList;
-            document.getElementById("Assignments").value = lesson.assignments;
             document.getElementById("Materials").value = lesson.materials;
 
-            // Restore selected prerequisites
-            if (lesson.prerequisites) {
-                lesson.prerequisites.split(",").forEach(id => {
-                    const option = [...prereqSelect.options].find(o => o.value === id);
-                    if (option) option.selected = true;
-                });
-            }
+CreateLesson/create_lesson.js
+        readings.forEach(item => addReadingItem(item));
+        assignments.forEach(item => addAssignment(item));
+        // Restore selected prerequisites
+        if (lesson.prerequisites) {
+            lesson.prerequisites.split(",").forEach(id => {
+                const option = [...prereqSelect.options].find(o => o.value === id);
+                if (option) option.selected = true;
+            });
+        }
+CreateLesson/create_lesson.js
 
             document.querySelector("button[type='submit']").textContent = "Update Lesson";
         }
     }
 });
+
+function addReadingItem(text){
+    const box = document.createElement("div");
+    box.classList.add("tag-box");
+    box.textContent = text;
+
+    const removeBtn = document.createElement("button");
+    removeBtn.textContent = "x";
+    removeBtn.onclick = () => {
+        box.remove();
+        readings = readings.filter(item => item !== text);
+    };
+
+    box.appendChild(removeBtn);
+    readingContainer.appendChild(box);
+}
 
 lessonForm.addEventListener("submit", function(event){
 
@@ -56,9 +132,9 @@ lessonForm.addEventListener("submit", function(event){
         prerequisites: selectedPrereqs.join(","), // save as CSV string
         hours: document.getElementById("hours").value,
         owner: document.getElementById("owner").value,
-        readingList: document.getElementById("ReadingList").value,
-        assignments: document.getElementById("Assignments").value,
-        materials: document.getElementById("Materials").value
+        materials: document.getElementById("Materials").value,
+        assignments: assignments,
+        readingList: readings
     };
 
     let lessons = JSON.parse(localStorage.getItem("lessons")) || [];
