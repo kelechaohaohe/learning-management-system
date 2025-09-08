@@ -56,9 +56,6 @@ loginForm.addEventListener("submit", (event) => {
         return;
       }
 
-      // Successful login
-      alert(`Login successful! Welcome, ${user.role}: ${user.username}`);
-
       if (user.role === "Student") window.location.href = "student.html";
       else if (user.role === "Instructor") window.location.href = "instructor.html";
       else if (user.role === "Admin") window.location.href = "admin.html";
