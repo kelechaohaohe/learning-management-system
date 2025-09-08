@@ -22,7 +22,6 @@ window.addEventListener("DOMContentLoaded", () => {
             document.getElementById("Title").value = lesson.title;
             document.getElementById("Description").value = lesson.description;
             document.getElementById("objectives").value = lesson.objectives;
-           // document.getElementById("prerequisite").value = lesson.prerequisites;
             document.getElementById("hours").value = lesson.hours;
             document.getElementById("owner").value = lesson.owner;
             document.getElementById("ReadingList").value = lesson.readingList;
