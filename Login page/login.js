@@ -60,7 +60,7 @@ loginForm.addEventListener("submit", (event) => {
 
       
       localStorage.setItem("loggedInUser", JSON.stringify(user));
-      if (user.role === "Student") window.location.href = "student.html";
+      if (user.role === "Student") window.location.href = "./student/student.html";
       else if (user.role === "Instructor") window.location.href = "./instructor/instructor.html";
       else if (user.role === "Admin") window.location.href = "admin.html";
     })
