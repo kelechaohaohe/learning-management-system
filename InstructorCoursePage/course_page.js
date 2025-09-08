@@ -41,7 +41,21 @@ document.addEventListener("click", (e) => {
     if (e.target.classList.contains("delete-btn")) {
         const index = e.target.getAttribute("data-index");
         let lessons = JSON.parse(localStorage.getItem("lessons")) || [];
+        const deletedLesson = lessons[index];
+
+        // Remove the lesson
         lessons.splice(index, 1);
+
+        lessons = lessons.map(lesson => {
+            if (lesson.prerequisites){
+                const updated = lesson.prerequisites.split(",")
+                .filter(id => id !== deletedLesson.id) // remove deleted ID
+                .join(",");
+                
+                return { ...lesson, prerequisites: updated };
+            }
+            return lesson;
+        })
         localStorage.setItem("lessons", JSON.stringify(lessons));
         displayLessons();
     }
