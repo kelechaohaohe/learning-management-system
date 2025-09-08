@@ -1,4 +1,4 @@
-username,password,role
-student1.student,C12345678.,Student
-instructor1.instructor,C12345678.,Instructor
-admin1.admin,C12345678.,Admin
+title,firstName,lastName,email,password,role
+Mr,John,Doe,john.doe@example.com,SomePassword123,Student
+Ms,Jane,Smith,jane.smith@example.com,SecurePass456,Instructor
+Mr,Admin,User,admin@example.com,AdminPass789,Admin
