@@ -47,7 +47,7 @@ loginForm.addEventListener("submit", (event) => {
       const user = users.find(u => u.username === username);
 
       if (!user) {
-        alert("❌ Username not found!");
+        alert("Username not found!");
         usernameInput.value = "";
         passwordInput.value = "";
         usernameInput.focus();
@@ -56,14 +56,16 @@ loginForm.addEventListener("submit", (event) => {
 
       // Check password
       if (user.password !== password) {
-        alert("❌ Incorrect password!");
+        alert("Incorrect password!");
         passwordInput.value = "";
         passwordInput.focus();
         return;
       }
 
+      
+      localStorage.setItem("loggedInUser", JSON.stringify(user));
       if (user.role === "Student") window.location.href = "student.html";
-      else if (user.role === "Instructor") window.location.href = "instructor.html";
+      else if (user.role === "Instructor") window.location.href = "./instructor/instructor.html";
       else if (user.role === "Admin") window.location.href = "admin.html";
     })
     .catch(error => {
