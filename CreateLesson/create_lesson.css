@@ -17,7 +17,7 @@ header {
 
 form {
     background-color: #fff;
-    max-width: 800px;
+    max-width: 900px;
     margin: 50px auto;  
     padding: 30px;
     border-radius: 12px;
@@ -34,6 +34,17 @@ h1 {
 
 .form-group {
     margin-bottom: 20px;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem; 
+}
+
+.column {
+    flex: 1;
+    min-width: 300px;
 }
 
 label {
