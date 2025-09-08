@@ -31,13 +31,7 @@ loginForm.addEventListener("submit", (event) => {
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }
-      // store user details after login 
-      localStorage.setItem("loggedInUser", JSON.stringify(user));
-
-      if (user.role === "Student") window.location.href = "student.html";
-      else if (user.role === "Instructor") window.location.href = "instructor.html";
-      else if (user.role === "Admin") window.location.href = "admin.html";
-      return response.text();
+    
     })
     .then(csvText => {
       // Parse the CSV and get the users
