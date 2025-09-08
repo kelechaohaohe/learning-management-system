@@ -19,10 +19,10 @@ const loginForm = document.getElementById("loginForm");
 loginForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const usernameInput = document.getElementById("Username");
+  const emailInput = document.getElementById("Email");
   const passwordInput = document.getElementById("Password");
 
-  const username = usernameInput.value.trim();
+  const email = emailInput.value.trim();
   const password = passwordInput.value.trim();
 
   // Fetch the CSV file
@@ -39,14 +39,13 @@ loginForm.addEventListener("submit", (event) => {
       // Parse the CSV and get the users
       const users = parseCSV(csvText);
       
-      // Find user by username
-      const user = users.find(u => u.username === username);
-
+      // Find user by email
+      const user = users.find(u => u.email === email);
       if (!user) {
-        alert("Username not found!");
-        usernameInput.value = "";
+        alert("Email not found!");
+        emailInput.value = "";
         passwordInput.value = "";
-        usernameInput.focus();
+        emailInput.focus();
         return;
       }
 
