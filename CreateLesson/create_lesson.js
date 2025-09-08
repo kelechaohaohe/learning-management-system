@@ -8,11 +8,8 @@ const assignmentList = document.getElementById("Assignments");
 const assignmentContainer = document.createElement("div"); 
 assignmentList.parentNode.insertBefore(assignmentContainer, assignmentList.nextSibling);
 
-let assignments = JSON.parse(localStorage.getItem("Assignments")) || [];
-assignments.forEach(item => addAssignment(item));
-
-let readings = JSON.parse(localStorage.getItem("readingList")) || [];
-readings.forEach(item => addReadingItem(item));
+let assignments = [];
+let readings = [];
 
 assignmentList.addEventListener("keydown", function(eve) {
     if (eve.key === "Enter"){
@@ -22,7 +19,6 @@ assignmentList.addEventListener("keydown", function(eve) {
         if (val) {
             addAssignment(val);
             assignments.push(val);
-            localStorage.setItem("assignmentList", JSON.stringify(assignments));
             assignmentList.value = "";
         }
     }
@@ -38,7 +34,6 @@ function addAssignment(text){
     removeBtn2.onclick = () => {
         box2.remove();
         assignments = assignments.filter(item => item !== text);
-        localStorage.setItem("assignmentList", JSON.stringify(assignments))
     };
 
     box2.appendChild(removeBtn2);
@@ -53,7 +48,6 @@ readingList.addEventListener("keydown", function(e){
         if (value) {
             addReadingItem(value);
             readings.push(value); 
-            localStorage.setItem("readingList", JSON.stringify(readings)); 
             readingList.value = "";
         }
     }
@@ -67,6 +61,11 @@ window.addEventListener("DOMContentLoaded", () => {
         const lesson = lessons[editIndex];
 
         if (lesson) {
+            const lessonId = lesson.id;
+
+            assignments = lesson.assignments || [];
+            readings = lesson.readingList || [];
+
             document.getElementById("ID").value = lesson.id;
             document.getElementById("Title").value = lesson.title;
             document.getElementById("Description").value = lesson.description;
@@ -74,9 +73,10 @@ window.addEventListener("DOMContentLoaded", () => {
             document.getElementById("prerequisite").value = lesson.prerequisites;
             document.getElementById("hours").value = lesson.hours;
             document.getElementById("owner").value = lesson.owner;
-            document.getElementById("ReadingList").value = readings,
-            document.getElementById("Assignments").value = assignments;
             document.getElementById("Materials").value = lesson.materials;
+
+            readings.forEach(item => addReadingItem(item));
+            assignments.forEach(item => addAssignment(item));
 
             document.querySelector("button[type='submit']").textContent = "Update Lesson";
         }
@@ -93,7 +93,6 @@ function addReadingItem(text){
     removeBtn.onclick = () => {
         box.remove();
         readings = readings.filter(item => item !== text);
-        localStorage.setItem("readingList", JSON.stringify(readings))
     };
 
     box.appendChild(removeBtn);
@@ -112,9 +111,9 @@ lessonForm.addEventListener("submit", function(event){
         prerequisites: document.getElementById("prerequisite").value,
         hours: document.getElementById("hours").value,
         owner: document.getElementById("owner").value,
-        readingList: readings,
+        materials: document.getElementById("Materials").value,
         assignments: assignments,
-        materials: document.getElementById("Materials").value
+        readingList: readings
     };
 
     let lessons = JSON.parse(localStorage.getItem("lessons")) || [];

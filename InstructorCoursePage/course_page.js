@@ -2,7 +2,8 @@ const createLessonButton = document.getElementById("createLessonBtn");
 const lessonsContainer = document.getElementById("lessons-container");
 
 function displayLessons(){
-    const lessons = JSON.parse(localStorage.getItem("lessons")) || [];
+    let lessons = JSON.parse(localStorage.getItem("lessons")) || [];
+    lessons = lessons.filter(lesson => lesson !== null);
 
     if (lessons.length > 0) {
         lessonsContainer.innerHTML = "";
@@ -27,6 +28,7 @@ function displayLessons(){
     }else {
         lessonsContainer.innerHTML = "<p>No lessons yet. Click below to create one.</p>";
     }
+    
 }
 
 document.addEventListener("click", (e) => {
