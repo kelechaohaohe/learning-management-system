@@ -1,10 +1,20 @@
 const lessonForm = document.getElementById("lessonForm")
 
 window.addEventListener("DOMContentLoaded", () => {
-    const editIndex = localStorage.getItem("editLessonIndex");
+    const lessons = JSON.parseJSON.parse(localStorage.getItem("lessons")) || [];
+    const prereqSelect = document.getElementById("prerequisite");
 
+    // Fill dropdown with all lessons
+    lessons.forEach((lesson) => {
+        const option = document.createElement("option");
+        option.value = lesson.id;        // store ID
+        option.textContent = lesson.title; // show title
+        prereqSelect.appendChild(option);
+    });
+
+     // --- Edit mode handling (your old code) ---
+    const editIndex = localStorage.getItem("editLessonIndex");
     if (editIndex !== null) {
-        const lessons = JSON.parse(localStorage.getItem("lessons")) || [];
         const lesson = lessons[editIndex];
 
         if (lesson) {
@@ -19,6 +29,14 @@ window.addEventListener("DOMContentLoaded", () => {
             document.getElementById("Assignments").value = lesson.assignments;
             document.getElementById("Materials").value = lesson.materials;
 
+            // Restore selected prerequisites
+            if (lesson.prerequisites) {
+                lesson.prerequisites.split(",").forEach(id => {
+                    const option = [...prereqSelect.options].find(o => o.value === id);
+                    if (option) option.selected = true;
+                });
+            }
+
             document.querySelector("button[type='submit']").textContent = "Update Lesson";
         }
     }
@@ -27,13 +45,16 @@ window.addEventListener("DOMContentLoaded", () => {
 lessonForm.addEventListener("submit", function(event){
 
     event.preventDefault();
+    // Collect selected prerequisites
+    const prereqSelect = document.getElementById("prerequisite");
+    const selectedPrereqs = [...prereqSelect.selectedOptions].map(opt => opt.value);
 
     const lessonData = {
         id: document.getElementById("ID").value,
         title: document.getElementById("Title").value,
         description: document.getElementById("Description").value,
         objectives: document.getElementById("objectives").value,
-        prerequisites: document.getElementById("prerequisite").value,
+        prerequisites: selectedPrereqs.join(","), // save as CSV string
         hours: document.getElementById("hours").value,
         owner: document.getElementById("owner").value,
         readingList: document.getElementById("ReadingList").value,
