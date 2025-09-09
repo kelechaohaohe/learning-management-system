@@ -111,7 +111,7 @@ function addReadingItem(text){
     box.setAttribute('contenteditable','false')
 
     const removeBtn = document.createElement("button");
-    removeBtn.textContent = "| x";
+    removeBtn.textContent = "|   x";
     removeBtn.onclick = () => {
         box.remove();
         readings = readings.filter(item => item !== text);
@@ -119,6 +119,7 @@ function addReadingItem(text){
 
     box.appendChild(removeBtn);
     readingList.appendChild(box);
+    setCursorToEnd(readingList)
 }
 
 lessonForm.addEventListener("submit", function(event){
@@ -159,3 +160,20 @@ lessonForm.addEventListener("submit", function(event){
 
     window.location.href = "../InstructorCoursePage/course_page.html";
 });
+
+function setCursorToEnd(element) {
+    const range = document.createRange();
+    const selection = window.getSelection();
+
+    // Selects the contents of the entire element
+    range.selectNodeContents(element);
+
+    // Collapses the range to the end, moving the cursor to the end of the content
+    range.collapse(false);
+
+    // Removes any existing selections
+    selection.removeAllRanges();
+
+    // Adds the new range, placing the cursor at the end
+    selection.addRange(range);
+}
