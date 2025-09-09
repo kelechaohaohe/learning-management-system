@@ -87,9 +87,9 @@ window.addEventListener("DOMContentLoaded", () => {
             document.getElementById("Title").value = lesson.title;
             document.getElementById("Description").value = lesson.description;
             document.getElementById("objectives").value = lesson.objectives;
-            document.getElementById("hours").value = lesson.hours;
+            document.getElementById("hours-per-week").value = lesson.hours;
             document.getElementById("owner").value = lesson.owner;
-            document.getElementById("Materials").value = lesson.materials;
+            document.getElementById("creditPoints").value = lesson.creditPoints;
 
 CreateLesson/create_lesson.js
         readings.forEach(item => addReadingItem(item));
@@ -131,7 +131,9 @@ lessonForm.addEventListener("submit", function(event){
     event.preventDefault();
     // Collect selected prerequisites
     const prereqSelect = document.getElementById("prerequisite");
-    const selectedPrereqs = [...prereqSelect.selectedOptions].map(opt => opt.value);
+    const selectedPrereqs = prereqSelect.selectedOptions 
+    ? [...prereqSelect.selectedOptions].map(opt => opt.value)
+    : [];
 
     const lessonData = {
         id: document.getElementById("ID").value,
@@ -139,9 +141,9 @@ lessonForm.addEventListener("submit", function(event){
         description: document.getElementById("Description").value,
         objectives: document.getElementById("objectives").value,
         prerequisites: selectedPrereqs.join(","), // save as CSV string
-        hours: document.getElementById("hours").value,
+        hours: document.getElementById("hours-per-week").value,
         owner: document.getElementById("owner").value,
-        materials: document.getElementById("Materials").value,
+        materials: document.getElementById("creditPoints").value,
         assignments: assignments,
         readingList: readings
     };
