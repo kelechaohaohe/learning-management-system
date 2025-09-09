@@ -15,12 +15,14 @@ let readings = [];
 assignmentList.addEventListener("keydown", function(eve) {
     if (eve.key === "Enter"){
         eve.preventDefault();
-        const val = assignmentList.value.trim();
+        const sel=window.getSelection()
+        const textNode=sel.anchorNode;
+        const val = textNode.textContent.trim();
 
         if (val) {
             addAssignment(val);
             assignments.push(val);
-            assignmentList.value = "";
+            textNode.textContent = "";
         }
     }
 })
@@ -29,6 +31,7 @@ function addAssignment(text){
     const box2 = document.createElement("div");
     box2.classList.add("tag-box2");
     box2.textContent = text;
+    box2.setAttribute('contenteditable','false')
 
     const removeBtn2 = document.createElement("button");
     removeBtn2.textContent = "x";
@@ -38,7 +41,8 @@ function addAssignment(text){
     };
 
     box2.appendChild(removeBtn2);
-    assignmentContainer.appendChild(box2);
+    assignmentList.appendChild(box2);
+    setCursorToEnd(assignmentList)
 }
 
 readingList.addEventListener("keydown", function(e){
