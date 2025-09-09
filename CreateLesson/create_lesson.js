@@ -72,7 +72,12 @@ window.addEventListener("DOMContentLoaded", () => {
         prereqSelect.appendChild(option);
     });
 
-     // --- Edit mode handling (your old code) ---
+    //autofill instructor as owner
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user && user.role === "Instructor") {
+        document.getElementById("owner").value = `${user.firstName} ${user.lastName}`;
+
+
     const editIndex = localStorage.getItem("editLessonIndex");
     if (editIndex !== null) {
         const lesson = lessons[editIndex];
