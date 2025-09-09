@@ -1,5 +1,6 @@
 const lessonForm = document.getElementById("lessonForm");
 
+// const readingList = document.getElementById("ReadingList");
 const readingList = document.getElementById("ReadingList");
 const readingContainer = document.createElement("div"); 
 readingList.parentNode.insertBefore(readingContainer, readingList.nextSibling);
@@ -43,12 +44,14 @@ function addAssignment(text){
 readingList.addEventListener("keydown", function(e){
     if (e.key === "Enter"){
         e.preventDefault();
-        const value = readingList.value.trim();
+        const selection=window.getSelection()
+        const textNode=selection.anchorNode;
+        const value = textNode.textContent.trim();
 
         if (value) {
             addReadingItem(value);
             readings.push(value); 
-            readingList.value = "";
+            textNode.textContent = "";
         }
     }
 })
@@ -105,16 +108,18 @@ function addReadingItem(text){
     const box = document.createElement("div");
     box.classList.add("tag-box");
     box.textContent = text;
+    box.setAttribute('contenteditable','false')
 
     const removeBtn = document.createElement("button");
-    removeBtn.textContent = "x";
+    removeBtn.textContent = "|   x";
     removeBtn.onclick = () => {
         box.remove();
         readings = readings.filter(item => item !== text);
     };
 
     box.appendChild(removeBtn);
-    readingContainer.appendChild(box);
+    readingList.appendChild(box);
+    setCursorToEnd(readingList)
 }
 
 lessonForm.addEventListener("submit", function(event){
@@ -155,3 +160,20 @@ lessonForm.addEventListener("submit", function(event){
 
     window.location.href = "../InstructorCoursePage/course_page.html";
 });
+
+function setCursorToEnd(element) {
+    const range = document.createRange();
+    const selection = window.getSelection();
+
+    // Selects the contents of the entire element
+    range.selectNodeContents(element);
+
+    // Collapses the range to the end, moving the cursor to the end of the content
+    range.collapse(false);
+
+    // Removes any existing selections
+    selection.removeAllRanges();
+
+    // Adds the new range, placing the cursor at the end
+    selection.addRange(range);
+}

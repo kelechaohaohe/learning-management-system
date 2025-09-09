@@ -61,5 +61,55 @@ input,  textarea, select{
     font-size: inherit;
 }
 
+/* Styles for the contenteditable divs to match other inputs */
+.tag-input {
+    width: 90%;
+    padding: 10px;
+    font-size: inherit;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    background-color: #fff;
+    line-height: 1.5;
+    min-height: 40px;
+    cursor: text;
+}
 
+/* Focus styles for the contenteditable divs */
+.tag-input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
 
+/* Styles for the tags inside the contenteditable div */
+.tag-box, .tag-box2 {
+    display: inline-flex;
+    align-items: center;
+    background-color: #e2e6ea;
+    border-radius: 15px;
+    padding: 4px 8px;
+    margin: 2px 4px 2px 0;
+    font-size: 0.9em;
+    white-space: nowrap;
+    color: #333;
+    user-select: none;
+}
+
+/* Styles for the remove button within the tag */
+.tag-box button, .tag-box2 button {
+    margin-left: 6px;
+    border: none;
+    background: transparent;
+    color: #888;
+    font-weight: bold;
+    font-size: 1em;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+/* Hover effect for the remove button */
+.tag-box button:hover, .tag-box2 button:hover {
+    color: #d9534f;
+}
