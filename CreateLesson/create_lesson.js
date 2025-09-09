@@ -46,7 +46,9 @@ lessonForm.addEventListener("submit", function(event){
     event.preventDefault();
     // Collect selected prerequisites
     const prereqSelect = document.getElementById("prerequisite");
-    const selectedPrereqs = [...prereqSelect.selectedOptions].map(opt => opt.value);
+    const selectedPrereqs = prereqSelect.selectedOptions 
+    ? [...prereqSelect.selectedOptions].map(opt => opt.value)
+    : [];
 
     const lessonData = {
         id: document.getElementById("ID").value,
