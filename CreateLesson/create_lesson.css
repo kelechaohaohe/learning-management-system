@@ -129,4 +129,6 @@ input,  textarea, select{
 .narrow-select {
     width: 90%;        
     height: 100px;     
+    padding: 5px;
+    font-size: 14px;
 }
