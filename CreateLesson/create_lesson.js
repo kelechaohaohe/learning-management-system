@@ -76,7 +76,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const user = JSON.parse(localStorage.getItem("loggedInUser"));
     if (user && user.role === "Instructor") {
         document.getElementById("owner").value = `${user.firstName} ${user.lastName}`;
-
+    }
 
     const editIndex = localStorage.getItem("editLessonIndex");
     if (editIndex !== null) {
