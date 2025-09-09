@@ -69,6 +69,7 @@ button {
     font-weight: bold;
     border: none;
     border-radius: 8px;
+    margin: 6px;
 }
 
 .button {
@@ -81,6 +82,7 @@ button {
     border: none;
     cursor: pointer;
     font-family: inherit;
+    margin: 6px;
     text-align: center;
 }
 
