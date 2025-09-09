@@ -17,12 +17,16 @@ assignmentList.addEventListener("keydown", function(eve) {
         eve.preventDefault();
         const sel=window.getSelection()
         const textNode=sel.anchorNode;
-        const val = textNode.textContent.trim();
 
-        if (val) {
-            addAssignment(val);
-            assignments.push(val);
-            textNode.textContent = "";
+        if (textNode.nodeType==3 && textNode.parentNode==assignmentList) {
+            const val = textNode.textContent.trim();
+
+            if (val) {
+                addAssignment(val);
+                assignments.push(val);
+                textNode.textContent = "";
+                setCursorToEnd(assignmentList)
+            }
         }
     }
 })
@@ -42,7 +46,6 @@ function addAssignment(text){
 
     box2.appendChild(removeBtn2);
     assignmentList.appendChild(box2);
-    setCursorToEnd(assignmentList)
 }
 
 readingList.addEventListener("keydown", function(e){
@@ -50,12 +53,14 @@ readingList.addEventListener("keydown", function(e){
         e.preventDefault();
         const selection=window.getSelection()
         const textNode=selection.anchorNode;
-        const value = textNode.textContent.trim();
-
-        if (value) {
-            addReadingItem(value);
-            readings.push(value); 
-            textNode.textContent = "";
+        if (textNode.nodeType==3 && textNode.parentNode == readingList) {
+            const value = textNode.textContent.trim();
+            if (value) {
+                addReadingItem(value);
+                readings.push(value); 
+                textNode.textContent = "";
+                setCursorToEnd(readingList)
+            }
         }
     }
 })
@@ -123,7 +128,6 @@ function addReadingItem(text){
 
     box.appendChild(removeBtn);
     readingList.appendChild(box);
-    setCursorToEnd(readingList)
 }
 
 lessonForm.addEventListener("submit", function(event){
