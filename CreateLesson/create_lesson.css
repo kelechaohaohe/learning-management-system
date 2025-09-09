@@ -113,3 +113,9 @@ input,  textarea, select{
 .tag-box button:hover, .tag-box2 button:hover {
     color: #d9534f;
 }
+
+/* Prerequisites multi-select basic styling */
+.narrow-select {
+    width: 90%;        
+    height: 100px;     
+}
