@@ -26,7 +26,6 @@ window.addEventListener("DOMContentLoaded", () => {
             document.getElementById("owner").value = lesson.owner;
             document.getElementById("ReadingList").value = lesson.readingList;
             document.getElementById("Assignments").value = lesson.assignments;
-            document.getElementById("Materials").value = lesson.materials;
 
             // Restore selected prerequisites
             if (lesson.prerequisites) {
@@ -60,7 +59,6 @@ lessonForm.addEventListener("submit", function(event){
         owner: document.getElementById("owner").value,
         readingList: document.getElementById("ReadingList").value,
         assignments: document.getElementById("Assignments").value,
-        materials: document.getElementById("Materials").value
     };
 
     let lessons = JSON.parse(localStorage.getItem("lessons")) || [];
