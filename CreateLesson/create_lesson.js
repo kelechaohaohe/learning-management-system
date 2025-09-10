@@ -101,17 +101,17 @@ window.addEventListener("DOMContentLoaded", () => {
             document.getElementById("owner").value = lesson.owner;
             document.getElementById("creditPoints").value = lesson.creditPoints;
 
-CreateLesson/create_lesson.js
-        readings.forEach(item => addReadingItem(item));
-        assignments.forEach(item => addAssignment(item));
-        // Restore selected prerequisites
-        if (lesson.prerequisites) {
-            lesson.prerequisites.split(",").forEach(id => {
-                const option = [...prereqSelect.options].find(o => o.value === id);
-                if (option) option.selected = true;
-            });
-        }
-CreateLesson/create_lesson.js
+
+            readings.forEach(item => addReadingItem(item));
+            assignments.forEach(item => addAssignment(item));
+            // Restore selected prerequisites
+            if (lesson.prerequisites) {
+                lesson.prerequisites.split(",").forEach(id => {
+                    const option = [...prereqSelect.options].find(o => o.value === id);
+                    if (option) option.selected = true;
+                });
+            }
+
 
             document.querySelector("button[type='submit']").textContent = "Update Lesson";
         }
