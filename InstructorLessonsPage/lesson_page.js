@@ -73,5 +73,6 @@ document.addEventListener("click", (e) => {
 displayLessons();
 
 createLessonButton.addEventListener("click", () => {
+    localStorage.removeItem('editLessonIndex')
     window.location.href = "../CreateLesson/create_lesson.html";
 });
