@@ -173,7 +173,7 @@ lessonForm.addEventListener("submit", function(event){
     console.log("Lesson Created:", lessonData);
     alert("Lesson created successfully!");
 
-    window.location.href = "../InstructorCoursePage/course_page.html";
+    window.location.href = "../InstructorLessonsPage/lesson_page.html";
 });
 
 function setCursorToEnd(element) {
