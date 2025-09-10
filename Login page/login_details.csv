@@ -1,0 +1,4 @@
+title,firstName,lastName,email,password,role
+Mr,John,Doe,john.doe@example.com,SomePassword123,Student
+Ms,Jane,Smith,jane.smith@example.com,SecurePass456,Instructor
+Mr,Admin,User,admin@example.com,AdminPass789,Admin
