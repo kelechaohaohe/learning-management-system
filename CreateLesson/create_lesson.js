@@ -152,7 +152,7 @@ lessonForm.addEventListener("submit", function(event){
         prerequisites: selectedPrereqs.join(","), // save as CSV string
         hours: document.getElementById("hours-per-week").value,
         owner: document.getElementById("owner").value,
-        materials: document.getElementById("creditPoints").value,
+        creditPoints: document.getElementById("creditPoints").value,
         assignments: assignments,
         readingList: readings
     };
