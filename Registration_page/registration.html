@@ -10,10 +10,19 @@
 
     <header>Learning Management System</header>
     <h1>Registration for Learning Management System</h1>
-    
+
     <main>
     <form id="registerForm" class="form-card" novalidate>
       <p class="form-title">Create an account</p>
+        <div class="form-group">
+        <label for="title">Title</label>
+        <select id="title" name="title" required>
+          <option value="" disabled selected>Select one</option>
+          <option>Mr.</option>
+          <option>Ms.</option>
+          <option>Dr.</option>
+        </select>
+      </div>
     </form>
     </main>
 
