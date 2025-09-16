@@ -19,8 +19,8 @@ function displayLessons(){
                     </div>
                 </div>
                 <h2>${lesson.title}</h2>
-                <p>${lesson.description}</p>
                 <p><strong>Lesson ID:</strong> ${lesson.id}</p>
+                <p><strong>Credit Points:</strong> ${lesson.creditPoints}</p>
                 <p><strong>Owner:</strong> ${lesson.owner}</p>
             `;
             lessonsContainer.appendChild(lessonDiv);
