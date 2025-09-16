@@ -23,3 +23,55 @@ h1 {
     font-weight: bold;
     font-size: 32px;
 }
+form {
+    background-color: white;
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 30px;
+    box-shadow: 0 6px 20px rgb(76, 76, 77);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #000000;
+    text-align: center;   
+}
+
+input, select {
+    width: 70%;
+    padding: 8px;
+    font-size: inherit;
+    display: block;
+    margin: 0 auto;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.radio-group {
+    text-align: center;
+    margin: 10px 0;
+}
+
+button {
+    display: block;
+    width: 95%;
+    padding: 14px;
+    background-color: #123261;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    margin: 0 auto;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0b2145;
+}
