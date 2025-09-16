@@ -27,11 +27,20 @@ form {
     max-width: 500px;
     margin: 50px auto;
     padding: 30px;
+    border-width: 12px;
     box-shadow: 0 6px 20px rgb(76, 76, 77);
+    
 }
 
 .form-group {
     margin-bottom: 20px;
+}
+
+p {
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 50px;
 }
 
 label {
@@ -42,19 +51,12 @@ label {
     text-align: center;   
 }
 
-input, select {
+input, textarea, select {
     width: 70%;         
     padding: 8px;
     font-size: inherit;
     display: block;     
     margin: 0 auto;    
-    border: 1px solid #ccc;
-    border-radius: 4px;
-}
-
-.radio-group {
-    text-align: center;
-    margin: 10px 0;
 }
 
 button {
@@ -67,10 +69,27 @@ button {
     font-weight: bold;
     border: none;
     border-radius: 8px;
-    margin: 0 auto;
-    cursor: pointer;
+    margin: 6px;
 }
 
-button:hover {
-    background-color: #0b2145;
+.button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    margin: 6px;
+    text-align: center;
+}
+
+.button:hover {
+    background-color: #0056b3;
+}
+
+a{
+    text-align: center;
 }
