@@ -10,7 +10,6 @@ document.addEventListener("DOMContentLoaded", () => {
             lastName: document.getElementById("lastName").value.trim(),
             email: document.getElementById("email").value.trim(),
             password: document.getElementById("password").value,
-            dob: document.getElementById("dob").value.trim(),
             role: document.querySelector("input[name='role']:checked")?.value,
         };
 
