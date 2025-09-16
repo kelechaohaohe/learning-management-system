@@ -10,8 +10,6 @@ header {
     background-color: #09244d;
     font-weight: bold;
     padding: 30px;
-    text-align: center;
-    font-size: 20px;
 }
 
 h1 {
@@ -21,12 +19,13 @@ h1 {
     text-align: center;
     background-color: #09244d;
     font-weight: bold;
-    font-size: 32px;
+    font-size: 50px;
 }
+
 form {
     background-color: white;
     max-width: 500px;
-    margin: 40px auto;
+    margin: 50px auto;
     padding: 30px;
     box-shadow: 0 6px 20px rgb(76, 76, 77);
 }
@@ -44,11 +43,11 @@ label {
 }
 
 input, select {
-    width: 70%;
+    width: 70%;         
     padding: 8px;
     font-size: inherit;
-    display: block;
-    margin: 0 auto;
+    display: block;     
+    margin: 0 auto;    
     border: 1px solid #ccc;
     border-radius: 4px;
 }
