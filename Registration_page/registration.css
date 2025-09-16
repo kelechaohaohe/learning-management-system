@@ -48,8 +48,23 @@ label {
     margin-bottom: 8px;
     font-weight: 600;
     color: #000000;
-    text-align: center;   
+    text-align: left;   
+    width: 70%;         
+    margin-left: auto;
+    margin-right: auto;
 }
+
+.radio-inline {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.radio-inline label {
+    font-weight: normal;
+    text-align: left;
+}
+
 
 input, textarea, select {
     width: 70%;         
