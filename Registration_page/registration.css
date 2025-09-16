@@ -55,15 +55,27 @@ label {
 }
 
 .radio-inline {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
+  width: 70%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center; 
+  gap: 24px;                
 }
 
 .radio-inline label {
-    font-weight: normal;
-    text-align: left;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;    
+  margin: 0;   
+  width: auto;  
+  font-weight: 600;
+  text-align: left;
 }
+
+.radio-inline input[type="radio"] {
+  margin: 0;
+}
+
 
 
 input, textarea, select {
