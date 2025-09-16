@@ -6,16 +6,38 @@
   <link rel = "stylesheet" href = "../styles.css">
 
 </head>
-<body>
+<body class = "instructor-dashboard">
     <header>
+      <div class = "header-left">
         Learning Management System
+      </div>
+
+      <div class = "header-right">
+        <div class = "user-menu">
+          <button class = "user-btn">Instructor ▾</button>
+          
+          <div class = "dropdown-content">
+            <div class="user-info">
+              <strong id="user-fullname">Instructor Name</strong><br>
+              <small>Instructor</small>
+            </div>
+            <hr>
+            <button class="dropdown-btn" id="viewProfileBtn">View Profile</button>
+            <button class="dropdown-btn" id="logoutBtn">Logout</button>
+          </div>
+        </div>
+      </div>
     </header>
+
     <h1>Instructor Dashboard</h1>
   <p id = "welcome-message"></p>
-  <center><a href = "../../CreateLesson/create_lesson.html" class = "button" id = "create_lessonBtn">Create New Lesson</a></center>
-  <center><a href = "../../InstructorLessonsPage/lesson_page.html" class = "button" id = "lesson_pageBtn">View lessons</a></center>
 
-  <center><a href="../login.html" class="button" id = "logoutBtn">Logout</a></center>
+  <div class = "dashboard-links">
+    <a href="#" class="button disabled">View Classrooms</a>
+    <a href="#" class="button disabled">View Courses</a>
+    <a href = "../../InstructorLessonsPage/lesson_page.html" class = "button" id = "lesson_pageBtn">View Lessons</a>
+  </div>
+
   <script src = "instructor.js"></script>
 
 </body>
