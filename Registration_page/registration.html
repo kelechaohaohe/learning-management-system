@@ -14,7 +14,8 @@
     <main>
     <form id="registerForm" class="form-card" novalidate>
       <p class="form-title">Create an account</p>
-        <div class="form-group">
+
+      <div class="form-group">
         <label for="title">Title</label>
         <select id="title" name="title" required>
           <option value="" disabled selected>Select one</option>
@@ -23,7 +24,7 @@
           <option>Dr.</option>
         </select>
       </div>
-      
+
       <div class="form-row">
         <div class="form-group small">
           <label for="firstName">First name</label>
@@ -32,6 +33,31 @@
         <div class="form-group small">
           <label for="lastName">Last name</label>
           <input type="text" id="lastName" name="lastName" placeholder="Last name" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="name@example.com" required />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group small">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Set a password" required minlength="6" />
+        </div>
+        <div class="form-group small">
+          <label for="confirmPassword">Confirm password</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm password" required minlength="6" />
+        </div>
+      </div>
+
+
+      <div class="form-group">
+        <label>Role</label>
+        <div class="radio-group">
+          <label><input type="radio" name="role" value="student" checked /> Student</label>
+          <label><input type="radio" name="role" value="teacher" /> Teacher</label>
         </div>
       </div>
 
