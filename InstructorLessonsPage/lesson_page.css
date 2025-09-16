@@ -7,28 +7,57 @@ body {
 }
 
 header {
-    background-color: #09244d; 
     color: white;
-    padding: 15px 30px;
-    text-align: left;
-    font-size: 1.2rem;
+    background-color: #09244d;
     font-weight: bold;
+    padding: 30px;
+}
+
+header h1 {
+    margin: 10px 0 0;
+    color: white;
+    padding: 30px;
+    text-align: center;
+    background-color: #09244d;
+    font-weight: bold;
+    font-size: 50px;
+}
+
+.create-btn {
+    padding: 12px 20px;
+    background-color: #007BFF;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+
+}
+
+.button-container {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20 px;
 }
 
 .content {
   padding: 20px;
-  text-align: center;
+  margin: 0 auto;
 }
 
 #lessons-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
     margin: 20px 0;
     padding: 20px;
     background: white;
     border-radius: 10px;
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    text-align: center;
 }
 
-#createLessonBtn{
+#createLessonBtn {
     padding: 12px 20px;
     font-size: 16px;
     background: #007BFF;
@@ -42,10 +71,18 @@ header {
 .lesson-card {
     border: 1px solid #ccc;
     padding: 15px;
-    margin: 10px 0;
     border-radius: 8px;
-    background-color: #f9f9f9;
+    margin: 10px 0;
     position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: #f9f9f9;
+    justify-content: space-between;
+}
+
+.lesson-card h2 {
+    margin-bottom: 8px;
+    font-size: 1.2rem;
 }
 
 .dots-container {
@@ -94,4 +131,9 @@ header {
     font-family: inherit;
     margin: 6px;
     text-align: center;
+}
+
+.center-button {
+    text-align: center;
+    margin-top: 20px;
 }
