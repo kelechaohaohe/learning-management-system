@@ -12,34 +12,59 @@
     </header>
     <h1>Create Lesson</h1>
     <form id="lessonForm">
-        <div class = "form-group">
-            <label for="ID">Lesson ID</label>
-            <input type="text" id="ID" name="ID" required>
-        </div>
+        <div class = "row">
+            <div class = "column">
+                <div class = "form-group">
+                    <label for="ID">Lesson ID</label>
+                    <input type="text" id="ID" name="ID" required>
+                </div>
+            
+                <div class = "form-group">
+                    <label for="hours-per-week">Estimated Hours per week</label>
+                    <select id = "hours-per-week" name="Hours" required>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                    </select>
+                </div>
+            </div>
 
-        <div class = "form-group">
-            <label for="title">Lesson Title</label>
-            <input type = "text" id = "Title" name = "Title" required>
+            <div class = "column">
+                <div class = "form-group">
+                    <label for="title">Lesson Title</label>
+                    <input type = "text" id = "Title" name = "Title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="creditPoints">Credit Points</label>
+                    <select id="creditPoints" name="creditPoints" required>
+                        <option value = "1">1cp</option>
+                        <option value = "2">2cp</option>
+                        <option value = "3">3cp</option>
+                        <option value = "4">4cp</option>
+                        <option value = "5">5cp</option>
+                        <option value = "6">6cp</option>
+                    </select>
+                </div>
+            </div>
         </div>
 
         <div class = "form-group">
             <label for="description">Lesson Description</label>
-            <input type = "text" id = "Description" name = "Description" required>
+            <textarea id = "Description" name = "Description"rows = "5" required></textarea>
         </div>
 
         <div class = "form-group">
             <label for="objective">Lesson Objectives</label>
-            <input type = "text" id = "objectives" name = "Objectives" required>
+            <textarea id = "objectives" name = "Objectives" rows = "5" required></textarea>
         </div>
 
         <div class = "form-group">
             <label for="prerequisite">Prerequisites</label>
-            <input type = "text" id = "prerequisite" name = "Prerequisite" required>
-        </div>
-
-        <div class = "form-group">
-            <label for="hours-per-week">Hours per week</label>
-            <input type="number" id="hours" name="Hours" required>
+            <select id="prerequisite" name="Prerequisites" multiple class="narrow-select"></select>
         </div>
 
         <div class = "form-group">
@@ -49,22 +74,21 @@
 
         <div class="form-group">
             <label for="ReadingList">Reading List</label>
-            <textarea id="ReadingList" name="ReadingList" ></textarea>
+            <div contenteditable="true" class="tag-input" id="ReadingList"></div>
         </div>
 
         <div class="form-group">
             <label for="Assignments">Assignments</label>
-            <textarea id="Assignments" name="Assignments" ></textarea>
-        </div>
-
-        <div class="form-group">
-            <label for="Materials">Additional Materials</label>
-            <textarea id="Materials" name="Materials"></textarea>
+            <div contenteditable="true" class="tag-input" id="Assignments"></div>
         </div>
 
         <button type="submit">Create Lesson</button>
+
         
     </form>
+    <center><a href = "../Login page/instructor/instructor.html" class = "button" id = "instructor_pageBtn">Go back to Instructor page</a></center>
+
 
 <script src="create_lesson.js"></script>
 </body>
+</html>

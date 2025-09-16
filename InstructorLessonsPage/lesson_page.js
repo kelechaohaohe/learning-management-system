@@ -2,7 +2,8 @@ const createLessonButton = document.getElementById("createLessonBtn");
 const lessonsContainer = document.getElementById("lessons-container");
 
 function displayLessons(){
-    const lessons = JSON.parse(localStorage.getItem("lessons")) || [];
+    let lessons = JSON.parse(localStorage.getItem("lessons")) || [];
+    lessons = lessons.filter(lesson => lesson !== null);
 
     if (lessons.length > 0) {
         lessonsContainer.innerHTML = "";
@@ -27,6 +28,7 @@ function displayLessons(){
     }else {
         lessonsContainer.innerHTML = "<p>No lessons yet. Click below to create one.</p>";
     }
+    
 }
 
 document.addEventListener("click", (e) => {
@@ -41,7 +43,21 @@ document.addEventListener("click", (e) => {
     if (e.target.classList.contains("delete-btn")) {
         const index = e.target.getAttribute("data-index");
         let lessons = JSON.parse(localStorage.getItem("lessons")) || [];
+        const deletedLesson = lessons[index];
+
+        // Remove the lesson
         lessons.splice(index, 1);
+
+        lessons = lessons.map(lesson => {
+            if (lesson.prerequisites){
+                const updated = lesson.prerequisites.split(",")
+                .filter(id => id !== deletedLesson.id) // remove deleted ID
+                .join(",");
+                
+                return { ...lesson, prerequisites: updated };
+            }
+            return lesson;
+        })
         localStorage.setItem("lessons", JSON.stringify(lessons));
         displayLessons();
     }
@@ -57,5 +73,6 @@ document.addEventListener("click", (e) => {
 displayLessons();
 
 createLessonButton.addEventListener("click", () => {
+    localStorage.removeItem('editLessonIndex')
     window.location.href = "../CreateLesson/create_lesson.html";
 });
