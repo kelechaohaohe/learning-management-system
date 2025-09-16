@@ -25,6 +25,16 @@ form {
 
 }
 
+textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: inherit;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
 h1 {
     text-align: center;
     margin-bottom: 25px;
@@ -66,7 +76,7 @@ button {
     border-radius: 8px;
 }
 
-input,  textarea, select{
+input, select{
     width: 90%;
     padding: 10px;
     font-size: inherit;
