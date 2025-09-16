@@ -67,6 +67,9 @@ loginForm.addEventListener("submit", (event) => {
       console.error('There was a problem with the fetch operation:', error);
       alert('Failed to load user data. Please try again later.');
     });
-
     
+});
+
+document.getElementById("registerBtn").addEventListener("click", () => {
+  window.location.href = "../Registration_page/registration.html";
 });
