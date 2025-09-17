@@ -3,10 +3,14 @@ const user = JSON.parse(localStorage.getItem("loggedInUser"));
 
 //display username
 if (user && user.role === "Instructor") {
+  // Welcome message
   document.getElementById("welcome-message").textContent =
-  `Welcome, ${user.firstName} ${user.lastName}!`;} 
-  
-  else {
+    `Welcome, ${user.firstName} ${user.lastName}!`;
+
+  // Dropdown name
+  document.getElementById("user-fullname").textContent =
+    `${user.firstName} ${user.lastName}`;
+} else {
   window.location.href = "login.html";
 }
 
