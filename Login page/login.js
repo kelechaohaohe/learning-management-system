@@ -69,7 +69,3 @@ loginForm.addEventListener("submit", (event) => {
     });
     
 });
-
-document.getElementById("registerBtn").addEventListener("click", () => {
-  window.location.href = "../Registration_page/registration.html";
-});
