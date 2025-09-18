@@ -48,6 +48,7 @@ function addAssignment(text){
     assignmentList.appendChild(box2);
 }
 
+// Handle adding readings
 readingList.addEventListener("keydown", function(e){
     if (e.key === "Enter"){
         e.preventDefault();
@@ -65,58 +66,77 @@ readingList.addEventListener("keydown", function(e){
     }
 })
 
-window.addEventListener("DOMContentLoaded", () => {
-    const lessons = JSON.parse(localStorage.getItem("lessons")) || [];
+window.addEventListener("DOMContentLoaded", async () => {
     const prereqSelect = document.getElementById("prerequisite");
+    const editLessonId = localStorage.getItem("editLessonId"); // ✅ declare first
 
-    // Fill dropdown with all lessons
-    lessons.forEach((lesson) => {
-        const option = document.createElement("option");
-        option.value = lesson.id;        // store ID
-        option.textContent = lesson.title; // show title
-        prereqSelect.appendChild(option);
-    });
+    try {
+        // Fetch all lessons from Supabase
+        const { data: lessons, error } = await supabase
+          .from("lessons")
+          .select("id, title");
+    
+        if (error) throw error;
 
-    //autofill instructor as owner
-    const user = JSON.parse(localStorage.getItem("loggedInUser"));
-    if (user && user.role === "Instructor") {
-        document.getElementById("owner").value = `${user.firstName} ${user.lastName}`;
-    }
+        lessons.forEach((lesson) => {
+            if (editLessonId && lesson.id === editLessonId) return; // skip self
 
-    const editIndex = localStorage.getItem("editLessonIndex");
-    if (editIndex !== null) {
-        const lesson = lessons[editIndex];
+            const option = document.createElement("option");
+            option.value = lesson.id;
+            option.textContent = lesson.title;
+            prereqSelect.appendChild(option);
+          });
 
-        if (lesson) {
-            const lessonId = lesson.id;
-
-            assignments = lesson.assignments || [];
-            readings = lesson.readingList || [];
-
-            document.getElementById("ID").value = lesson.id;
-            document.getElementById("Title").value = lesson.title;
-            document.getElementById("Description").value = lesson.description;
-            document.getElementById("objectives").value = lesson.objectives;
-            document.getElementById("hours-per-week").value = lesson.hours;
-            document.getElementById("owner").value = lesson.owner;
-            document.getElementById("creditPoints").value = lesson.creditPoints;
-
-
-            readings.forEach(item => addReadingItem(item));
-            assignments.forEach(item => addAssignment(item));
-            // Restore selected prerequisites
-            if (lesson.prerequisites) {
-                lesson.prerequisites.split(",").forEach(id => {
-                    const option = [...prereqSelect.options].find(o => o.value === id);
-                    if (option) option.selected = true;
-                });
-            }
-
-
-            document.querySelector("button[type='submit']").textContent = "Update Lesson";
+        // Fill owner from loggedInUser if exists
+        const user = JSON.parse(localStorage.getItem("loggedInUser"));
+        if (user && user.role === "Instructor") {
+            document.getElementById("owner").value = `${user.firstName} ${user.lastName}`;
         }
+
+         // Load the lesson for editing
+        if (editLessonId) {
+            const { data: lesson, error: fetchError } = await supabase
+            .from("lessons")
+            .select("*")
+            .eq("id", editLessonId)
+            .single();
+            
+            if (fetchError) throw fetchError;
+            console.log("Editing lesson:", lesson); // check what comes back
+            
+            if (lesson) {
+                // Fill text inputs
+                document.getElementById("ID").value = lesson.id|| "";
+                document.getElementById("Title").value = lesson.title|| "";
+                document.getElementById("Description").value = lesson.description|| "";
+                document.getElementById("objectives").value = lesson.objectives|| "";
+                document.getElementById("hours-per-week").value = lesson.hours|| "";
+                document.getElementById("owner").value = lesson.owner|| "";
+                document.getElementById("creditPoints").value = lesson.creditPoints|| "";
+
+                 // Fill reading list & assignments
+                assignments = lesson.assignments || [];
+                readings = lesson.readingList || [];
+                 
+                readings.forEach(item => addReadingItem(item));
+                assignments.forEach(item => addAssignment(item));
+                 
+                 // Restore selected prerequisites (jsonb array)
+                 if (lesson.prerequisites && Array.isArray(lesson.prerequisites)) {
+                    lesson.prerequisites.forEach(id => {
+                        const option = [...prereqSelect.options].find(o => o.value === id);
+                        if (option) option.selected = true;
+                    });
+                }
+               // Change submit button text
+        document.querySelector("button[type='submit']").textContent = "Update Lesson";
     }
+  }
+} catch (err) {
+  console.error("Error loading lessons:", err);
+}
 });
+
 
 function addReadingItem(text){
     const box = document.createElement("div");
@@ -135,7 +155,7 @@ function addReadingItem(text){
     readingList.appendChild(box);
 }
 
-lessonForm.addEventListener("submit", function(event){
+lessonForm.addEventListener("submit", async function(event){
 
     event.preventDefault();
     // Collect selected prerequisites
@@ -149,31 +169,39 @@ lessonForm.addEventListener("submit", function(event){
         title: document.getElementById("Title").value,
         description: document.getElementById("Description").value,
         objectives: document.getElementById("objectives").value,
-        prerequisites: selectedPrereqs.join(","), // save as CSV string
+        prerequisites: selectedPrereqs, // or store as array
         hours: document.getElementById("hours-per-week").value,
         owner: document.getElementById("owner").value,
         creditPoints: document.getElementById("creditPoints").value,
         assignments: assignments,
         readingList: readings
     };
+    try {
+        const editLessonId = localStorage.getItem("editLessonId");
 
-    let lessons = JSON.parse(localStorage.getItem("lessons")) || [];
+        if (editLessonId) {
+            // Update existing lesson
+            const { error } = await supabase
+                .from("lessons")
+                .update(lessonData)
+                .eq("id", editLessonId);
 
-    const editIndex = localStorage.getItem("editLessonIndex");
+            if (error) throw error;
+        } else {
+            // Insert new lesson
+            const { error } = await supabase
+                .from("lessons")
+                .insert([lessonData]);
 
-    if (editIndex !== null) {
-        lessons[editIndex] = lessonData;
-        localStorage.removeItem("editLessonIndex"); 
-    } else {
-        lessons.push(lessonData);
+            if (error) throw error;
+        }
+        alert("Lesson saved successfully!");
+        window.location.href = "../InstructorLessonsPage/lesson_page.html";
+
+    } catch (err) {
+        console.error("Error saving lesson:", err);
+        alert("Failed to save lesson. See console for details.");
     }
-
-    localStorage.setItem("lessons", JSON.stringify(lessons));
-
-    console.log("Lesson Created:", lessonData);
-    alert("Lesson created successfully!");
-
-    window.location.href = "../InstructorLessonsPage/lesson_page.html";
 });
 
 function setCursorToEnd(element) {

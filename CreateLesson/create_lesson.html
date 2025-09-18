@@ -88,7 +88,14 @@
     </form>
     <center><a href = "../Login page/instructor/instructor.html" class = "button" id = "instructor_pageBtn">Go back to Instructor page</a></center>
 
-
-<script src="create_lesson.js"></script>
+    <!-- Supabase client -->
+     <script src="https://unpkg.com/@supabase/supabase-js"></script>
+     <script>
+     const SUPABASE_URL = "https://mavdxyhwlfyzyarukwbr.supabase.co";   // replace
+     const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hdmR4eWh3bGZ5enlhcnVrd2JyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgxNjc3MjYsImV4cCI6MjA3Mzc0MzcyNn0.ZCvZ8IYV6QzXZN5dNC7NxZIXZl0YBI2ThjBLisfebYQ";              // replace
+     const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+     </script>
+     
+     <script src="create_lesson.js"></script>
 </body>
 </html>
