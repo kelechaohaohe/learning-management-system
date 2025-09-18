@@ -2,7 +2,7 @@
 const user = JSON.parse(localStorage.getItem("loggedInUser"));
 
 //display username
-if (user && user.role === "Instructor") {
+if (user && user.role === "instructor") {
   // Welcome message
   document.getElementById("welcome-message").textContent =
     `Welcome, ${user.firstName} ${user.lastName}!`;
