@@ -16,24 +16,25 @@ async function displayLessons(){
 
     if (lessons.length > 0) {
         lessons.forEach((lesson) => {
-        //lessons.forEach((lesson, index) => {
-            const lessonDiv = document.createElement("div");
-            lessonDiv.classList.add("lesson-card");
-            lessonDiv.innerHTML = `
-                <div class="dots-container">
-                    <button class="dots-btn">&#x22EE;</button>
-                    <div class="menu-content">
-                        <button class="edit-btn" data-id="${lesson.id}">Edit</button>
-                        <button class="delete-btn" data-id="${lesson.id}">Delete</button>
-                    </div>
-                </div>
-                <h2>${lesson.title}</h2>
-                <p><strong>Lesson ID:</strong> ${lesson.id}</p>
-                <p><strong>Credit Points:</strong> ${lesson.creditPoints}</p>
-                <p><strong>Owner:</strong> ${lesson.owner}</p>
-            `;
-            lessonsContainer.appendChild(lessonDiv);
-        });
+            //lessons.forEach((lesson, index) => {
+                const lessonDiv = document.createElement("div");
+                lessonDiv.classList.add("lesson-card");
+                lessonDiv.innerHTML = `
+        <div class="dots-container">
+            <button class="dots-btn">&#x22EE;</button>
+            <div class="menu-content">
+                <button class="edit-btn" data-id="${lesson.id}">Edit</button>
+                <button class="delete-btn" data-id="${lesson.id}">Delete</button>
+            </div>
+        </div>
+        <div class="lesson-header">
+            <span class="lesson-id-title">${lesson.id} - ${lesson.title}</span>
+        </div>
+        <p><strong>Credit Points:</strong> ${lesson.creditPoints}</p>
+        <p><strong>Owner:</strong> ${lesson.owner}</p>
+    `;
+                lessonsContainer.appendChild(lessonDiv);
+            });
     }else {
         lessonsContainer.innerHTML = "<p>No lessons yet. Click below to create one.</p>";
     }
