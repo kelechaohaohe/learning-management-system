@@ -2,12 +2,12 @@
 const user = JSON.parse(localStorage.getItem("loggedInUser"));
 
 //display username
-if (user && user.role === "Student") {
+if (user && user.role === "student") {
   document.getElementById("welcome-message").textContent =
   `Welcome, ${user.firstName} ${user.lastName}!`;} 
   
   else {
-  window.location.href = "login.html";
+  window.location.href = "../login.html";
 }
 
 //remove user
