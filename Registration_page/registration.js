@@ -21,16 +21,16 @@ document.addEventListener("DOMContentLoaded", () => {
             role: document.querySelector("input[name='role']:checked")?.value,
         };
 
-        const { error } = await supabase.from("users").insert([userData])
+        const { data, error } = await supabase.from("users").insert([userData]);
+
+        console.log("Supabase insert response:", { data, error });
 
         if (error) {
-        alert("❌ Registration failed: " + error.message)
-        console.error(error)
-        return
+            alert("❌ Registration failed: " + error.message);
+            return;
         }
 
-        alert("User registered successfully!");
-        
+        // Only redirect if no error
         window.location.href = "../Login page/login.html";
     })
 })
