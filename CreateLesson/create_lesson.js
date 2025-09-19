@@ -68,7 +68,7 @@ readingList.addEventListener("keydown", function(e){
 
 window.addEventListener("DOMContentLoaded", async () => {
     const prereqSelect = document.getElementById("prerequisite");
-    const editLessonId = localStorage.getItem("editLessonId"); // ✅ declare first
+    const editLessonId = localStorage.getItem("editLessonId"); // declare first
 
     try {
         // Fetch all lessons from Supabase
@@ -89,7 +89,7 @@ window.addEventListener("DOMContentLoaded", async () => {
 
         // Fill owner from loggedInUser if exists
         const user = JSON.parse(localStorage.getItem("loggedInUser"));
-        if (user && user.role === "Instructor") {
+        if (user && user.role === "instructor") {
             document.getElementById("owner").value = `${user.firstName} ${user.lastName}`;
         }
 

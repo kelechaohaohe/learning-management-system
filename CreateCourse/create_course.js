@@ -1,0 +1,80 @@
+// course.js (your separate JS file)
+window.addEventListener("DOMContentLoaded", async () => {
+    const courseForm = document.getElementById("courseForm");
+    if (!courseForm) return; // exit if form not on this page
+
+    const ownerInput = document.getElementById("owner");
+    const lessonContainer = document.getElementById("lesson");
+
+    // Load lessons dynamically
+    try {
+        const { data: lessons, error } = await supabase
+            .from("lessons")
+            .select("id, title");
+        if (error) throw error;
+
+        lessonContainer.innerHTML = "";
+        if (!lessons || lessons.length === 0) {
+            lessonContainer.innerHTML = "<p>No lessons available</p>";
+        } else {
+            lessons.forEach(lesson => {
+                const wrapper = document.createElement("div");
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.id = `lesson-${lesson.id}`;
+                checkbox.value = lesson.id;
+
+                const label = document.createElement("label");
+                label.htmlFor = checkbox.id;
+                label.textContent = lesson.title;
+
+                wrapper.appendChild(checkbox);
+                wrapper.appendChild(label);
+                lessonContainer.appendChild(wrapper);
+            });
+        }
+
+        // Fill owner from logged-in user
+        const user = JSON.parse(localStorage.getItem("loggedInUser"));
+        if (user && user.role === "instructor") {
+            ownerInput.value = `${user.firstName} ${user.lastName}`;
+        }
+    } catch (err) {
+        console.error("Error loading lessons:", err);
+    }
+
+    // Handle form submit
+    courseForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const selectedLessons = [...lessonContainer.querySelectorAll("input[type='checkbox']:checked")]
+            .map(cb => cb.value);
+
+        const courseData = {
+            id: document.getElementById("ID").value,
+            owner: ownerInput.value,
+            lesson_ids: selectedLessons
+        };
+
+        try {
+            const { data: existing } = await supabase
+                .from("courses")
+                .select("id")
+                .eq("id", courseData.id)
+                .single();
+
+            if (existing) {
+                alert("Course ID already exists.");
+                return;
+            }
+
+            const { error } = await supabase.from("courses").insert([courseData]);
+            if (error) throw error;
+
+            alert("Course created successfully!");
+            window.location.href = "../Login page/instructor/instructor.html";
+        } catch (err) {
+            console.error("Error creating course:", err);
+            alert("Failed to create course. See console for details.");
+        }
+    });
+});

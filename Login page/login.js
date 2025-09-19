@@ -1,8 +1,8 @@
 const SUPABASE_URL = "https://mavdxyhwlfyzyarukwbr.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hdmR4eWh3bGZ5enlhcnVrd2JyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgxNjc3MjYsImV4cCI6MjA3Mzc0MzcyNn0.ZCvZ8IYV6QzXZN5dNC7NxZIXZl0YBI2ThjBLisfebYQ" ;
 
-const { createClient } = supabase;   // ✅ take from global
-const supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+//  Use the global supabase object
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const loginForm = document.getElementById("loginForm");
 
@@ -17,7 +17,7 @@ loginForm.addEventListener("submit", async (event) => {
 
     try {
     // Query Supabase for the user with the given email
-      const { data: user, error } = await supabaseClient
+      const { data: user, error } = await supabase
         .from('users')        // Your table name
         .select('*')
         .eq('email', email)

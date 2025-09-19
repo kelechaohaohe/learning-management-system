@@ -118,7 +118,8 @@ button {
 }
 
 #courseForm {
-    position: relative; /* make it a reference for absolute positioning */
+    position: relative;
+    padding-top: 50px;
 }
 
 .cancel-link {
@@ -133,4 +134,33 @@ button {
 
 .cancel-link:hover {
     color: #de6161;
+}
+
+/* Lessons container */
+#lesson {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px 0;
+}
+
+/* Each checkbox wrapper */
+#lesson > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #f4f4f4;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+
+/* Checkbox input spacing */
+#lesson input[type="checkbox"] {
+    width: 1em;
+    height: 1em;
+    margin: 0; 
+    vertical-align: middle;
+    cursor: pointer;
 }
