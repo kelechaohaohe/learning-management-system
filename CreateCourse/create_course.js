@@ -1,23 +1,22 @@
-// COURSE FORM
-const courseForm = document.getElementById("courseForm");
-if (courseForm) {
+// course.js (your separate JS file)
+window.addEventListener("DOMContentLoaded", async () => {
+    const courseForm = document.getElementById("courseForm");
+    if (!courseForm) return; // exit if form not on this page
+
     const ownerInput = document.getElementById("owner");
     const lessonContainer = document.getElementById("lesson");
 
-    window.addEventListener("DOMContentLoaded", async () => {
-        try {
-            const { data: lessons, error } = await supabase
-                .from("lessons")
-                .select("id, title");
+    // Load lessons dynamically
+    try {
+        const { data: lessons, error } = await supabase
+            .from("lessons")
+            .select("id, title");
+        if (error) throw error;
 
-            if (error) throw error;
-
-            lessonContainer.innerHTML = "";
-            if (!lessons || lessons.length === 0) {
-                lessonContainer.innerHTML = "<p>No lessons available</p>";
-                return;
-            }
-
+        lessonContainer.innerHTML = "";
+        if (!lessons || lessons.length === 0) {
+            lessonContainer.innerHTML = "<p>No lessons available</p>";
+        } else {
             lessons.forEach(lesson => {
                 const wrapper = document.createElement("div");
                 const checkbox = document.createElement("input");
@@ -33,19 +32,20 @@ if (courseForm) {
                 wrapper.appendChild(label);
                 lessonContainer.appendChild(wrapper);
             });
-
-            const user = JSON.parse(localStorage.getItem("loggedInUser"));
-            if (user && user.role === "instructor") {
-                ownerInput.value = `${user.firstName} ${user.lastName}`;
-            }
-        } catch (err) {
-            console.error("Error loading lessons:", err);
         }
-    });
 
+        // Fill owner from logged-in user
+        const user = JSON.parse(localStorage.getItem("loggedInUser"));
+        if (user && user.role === "instructor") {
+            ownerInput.value = `${user.firstName} ${user.lastName}`;
+        }
+    } catch (err) {
+        console.error("Error loading lessons:", err);
+    }
+
+    // Handle form submit
     courseForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-
         const selectedLessons = [...lessonContainer.querySelectorAll("input[type='checkbox']:checked")]
             .map(cb => cb.value);
 
@@ -63,7 +63,7 @@ if (courseForm) {
                 .single();
 
             if (existing) {
-                alert("Course ID already exists. Choose a different one.");
+                alert("Course ID already exists.");
                 return;
             }
 
@@ -77,4 +77,4 @@ if (courseForm) {
             alert("Failed to create course. See console for details.");
         }
     });
-}
+});
