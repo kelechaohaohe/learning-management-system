@@ -170,3 +170,22 @@ button {
     margin: 6px;
     text-align: center;
 }
+
+#lessonForm {
+    position: relative;
+    padding-top: 50px;
+}
+
+.cancel-link {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 16px;
+    color: #000000;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.cancel-link:hover {
+    color: #de6161;
+}
