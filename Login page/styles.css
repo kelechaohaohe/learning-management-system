@@ -337,6 +337,118 @@ a{
   transition: background 0.2s;
 }
 
-.instructor-dashboard .dropdown-btn:hover {
+.student-dashboard .dropdown-btn:hover {
+  background: #f4f6f9;
+}
+
+.admin-dashboard header {
+  color: white;
+  background-color: #09244d;
+  font-weight: bold;
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-dashboard h1 {
+  margin: 0;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  background-color: #09244d;
+  font-weight: bold;
+  font-size: 40px;
+}
+
+.admin-dashboard .button {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  margin: 20px;
+  text-align: center;
+}
+
+.admin-dashboard .button:hover {
+  background-color: #0056b3;
+}
+
+.admin-dashboard .user-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.admin-dashboard .user-btn {
+  background: #09244d;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  padding: 10px;
+  font-weight: bold;
+  font-family: inherit;
+}
+
+.admin-dashboard .dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  background: white;
+  min-width: 220px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  border-radius: 10px;
+  overflow: hidden;
+  z-index: 10;
+  padding: 15px;
+}
+
+.admin-dashboard .user-info {
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+.admin-dashboard .user-info strong {
+  display: block;
+  font-size: 16px;
+  font-weight: bold;
+  color: #09244d;
+}
+
+.admin-dashboard .user-info small {
+  font-size: 14px;
+  color: #666;
+}
+
+.admin-dashboard .dropdown-content a {
+  border: 1px solid #ddd;
+}
+
+.admin-dashboard .dropdown-content a:hover {
+  background: #f4f6f9;
+}
+
+.admin-dashboard .dropdown-content.show {
+  display: block;
+}
+
+.admin-dashboard .dropdown-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 10px;
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.admin-dashboard .dropdown-btn:hover {
   background: #f4f6f9;
 }
