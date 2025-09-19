@@ -3,10 +3,14 @@ const user = JSON.parse(localStorage.getItem("loggedInUser"));
 
 //display username
 if (user && user.role === "student") {
+  // Welcome Message
   document.getElementById("welcome-message").textContent =
-  `Welcome, ${user.firstName} ${user.lastName}!`;} 
+    `Welcome, ${user.firstName} ${user.lastName}!`;
   
-  else {
+  //Dropdown Name
+  document.getElementById("user-fullname").textContent=
+    `${user.firstName} ${user.lastName}`
+} else {
   window.location.href = "../login.html";
 }
 
@@ -14,3 +18,4 @@ if (user && user.role === "student") {
 document.getElementById("logoutBtn").addEventListener("click", () => {
   localStorage.removeItem("loggedInUser");
 });
+
