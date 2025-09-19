@@ -48,6 +48,12 @@ window.addEventListener("DOMContentLoaded", async () => {
         e.preventDefault();
         const selectedLessons = [...lessonContainer.querySelectorAll("input[type='checkbox']:checked")]
             .map(cb => cb.value);
+            
+        //  Validate: at least one lesson must be selected
+        if (selectedLessons.length === 0) {
+            alert("Error: Please select at least one lesson for the course.");
+            return; // stop submission
+            }
 
         const courseData = {
             id: document.getElementById("ID").value,
