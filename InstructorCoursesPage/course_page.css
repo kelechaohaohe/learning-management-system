@@ -1,0 +1,109 @@
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+header {
+    background-color: #09244d; 
+    color: white;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+    
+h1 {
+    margin: 0;
+    color: white;
+    padding: 30px;
+    text-align: center;
+    background-color: #09244d;
+    font-weight: bold;
+    font-size: 50px;
+}
+
+.content {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+.button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 8px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: #0056b3;
+}
+
+.button-container {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+button#createCourseBtn {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+}
+
+button#createCourseBtn:hover {
+    background-color: #0056b3;
+}
+
+#courses-container {
+    gap: 20px;
+    text-align: center;
+    padding-top: 10px;
+    margin: 0;
+}
+
+.course-card {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    grid-template-columns: repeat(3, 1fr);
+    box-sizing: border-box;
+}
+
+.course-card h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    color: #123261;
+}
+
+.course-card p {
+    margin: 5px 0;
+}
+
+.center-button {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.center-button .button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 8px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.center-button .button:hover {
+    background-color: #0056b3;
+}
