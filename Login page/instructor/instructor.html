@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <title>Instructor Dashboard</title>
   <link rel = "stylesheet" href = "../styles.css">
-
 </head>
 <body class = "instructor-dashboard">
     <header>
@@ -33,9 +32,20 @@
   <p id = "welcome-message"></p>
 
   <div class = "dashboard-links">
-    <a href="#" class="button disabled">View Classrooms</a>
-    <a href="#" class="button disabled">View Courses</a>
-    <a href = "../../InstructorLessonsPage/lesson_page.html" class = "button" id = "lesson_pageBtn">View Lessons</a>
+    <div class = "card">
+      <h3>View Classrooms</h3>
+      <a href="#" class = "button disabled">Go</a>
+    </div>
+    
+    <div class = "card">
+      <h3>View Courses</h3>
+      <a href="#" class = "button disabled">Go</a>
+    </div>
+    
+    <div class = "card">
+      <h3>View Lessons</h3>
+      <a href = "../../InstructorLessonsPage/lesson_page.html" class = "button" id = "lesson_pageBtn">Go</a>
+    </div>
   </div>
 
   <script src = "instructor.js"></script>
