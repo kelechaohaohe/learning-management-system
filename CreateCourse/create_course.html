@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset = "UTF-8">
+    <title>Create Course</title>
+    <link rel = "stylesheet" href = "create_course.css">
+</head>
+
+<body>
+    <header>
+        Lesson Management System
+    </header>
+
+    <h1>Create Course</h1>
+
+    <form id = "courseForm">
+        <a href="../Login page/instructor/instructor.html" class="cancel-link">cancel</a>
+    
+            <div class = "row">
+                <div class = "column">
+                    <div class = "form-group">
+                        <label for = "ID">Course ID</label>
+                        <input type = "text" id = "ID" name = "ID" required>
+                    </div>
+                </div>
+
+                <div class = "column">
+                    <div class = "form-group">
+                        <label for = "owner-of-course">Owner of Course</label>
+                        <input type = "text" id = "owner" name = "Owner" required>
+                    </div>
+                </div>
+            </div>
+            <div class = "form-group">
+                <label for = "lesson">Lessons</label>
+                <select id = "lesson" name = "Lesson" multiple class = "narrow-select"></select>
+            </div>
+
+
+        <button type = "submit">Create Course</button>
+    </form>
+    <center><a href = "../Login page/instructor/instructor.html" class = "button" id = "instructor_pageBtn">Go back to Instructor page</a></center>
+
+    <script src="https://unpkg.com/@supabase/supabase-js"></script>
+     <script>
+     const SUPABASE_URL = "https://mavdxyhwlfyzyarukwbr.supabase.co";   // replace
+     const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hdmR4eWh3bGZ5enlhcnVrd2JyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgxNjc3MjYsImV4cCI6MjA3Mzc0MzcyNn0.ZCvZ8IYV6QzXZN5dNC7NxZIXZl0YBI2ThjBLisfebYQ";              // replace
+     const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+     </script>
+
+</body>
+</html>
