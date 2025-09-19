@@ -6,10 +6,28 @@
   <link rel = "stylesheet" href = "../styles.css">
 
 </head>
-<body class="login-page">
+<body class="student-dashboard">
     <header>
         Learning Management System
+    
+
+    <div class = "header-right">
+        <div class = "user-menu">
+          <button class = "user-btn">Student ▾</button>
+          
+          <div class = "dropdown-content">
+            <div class="user-info">
+              <strong id="user-fullname">Student Name</strong><br>
+              <small>Student</small>
+            </div>
+            <hr>
+            <button class="dropdown-btn" id="viewProfileBtn">View Profile</button>
+            <button class="dropdown-btn" id="logoutBtn">Logout</button>
+          </div>
+        </div>
+      </div>
     </header>
+
     <h1>Student Dashboard</h1>
   <p id = "welcome-message"></p>
 
