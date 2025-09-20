@@ -535,6 +535,11 @@ a{
   margin: 5px;
   font-weight: bold;
 }
+.create-classroom .form-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
 
 .create-classroom .btn-secondary:hover {
   background-color: #999;
