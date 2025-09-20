@@ -63,13 +63,22 @@
         <div class="row">
             <div class="column">
                 <div class="form-group">
-                    <label for="students">Assign Students</label>
-                    <select id="students" name="students" multiple required>
-                        <option value="student1">Student 1</option>
-                        <option value="student2">Student 2</option>
-                    </select>
+                    <fieldset>
+                        <legend>Assign Students</legend>
+                        <div id="students-container">
+                            <div class="student-box">
+                                <input type="checkbox" id="student1" value="student1">
+                                <label for="student1">Student 1</label>
+                            </div>
+                            <div class="student-box">
+                                <input type="checkbox" id="student2" value="student2">
+                                <label for="student2">Student 2</label>
+                            </div>
+                        </div>
+                    </fieldset>
                 </div>
             </div>
+        </div>
 
             <div class="column">
                 <div class="form-group">
@@ -98,7 +107,6 @@
 
         <div class="form-actions">
             <button type="submit" class="btn-primary">Create Classroom</button>
-            <a href="../InstructorClassroomsPage/classroom_page.html" class="btn-secondary">Cancel</a>
         </div>
     </form>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
