@@ -29,30 +29,30 @@ h1 {
     padding: 20px;
 }
 
-/* Card style for sections */
+
 .card {
     background-color: #fff;
-    padding: 24px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    margin-bottom: 20px;
-    transition: transform 0.2s ease;
+    padding: 16px;               
+    border-radius: 8px;          
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12); 
+    margin-bottom: 15px;         
+    transition: transform 0.15s ease;
 }
 
 .card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
 }
 
-/* Card titles */
 .card h2 {
     margin-top: 0;
-    font-size: 1.5rem;
-    font-weight: bold;
+    font-size: 1.2rem;          
+    font-weight: 600;
     color: #123261;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
 }
 
 .card p {
-    margin: 6px 0;
-    font-size: 15px;
+    margin: 4px 0;
+    font-size: 14px;          
 }
+
