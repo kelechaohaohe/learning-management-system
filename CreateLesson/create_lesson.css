@@ -189,3 +189,29 @@ button {
 .cancel-link:hover {
     color: #de6161;
 }
+
+#prerequisite {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px 0;
+}
+
+#prerequisite> div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #f4f4f4;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+
+#prerequisite input[type="checkbox"] {
+    width: 1em;
+    height: 1em;
+    margin: 0; 
+    vertical-align: middle;
+    cursor: pointer;
+}
