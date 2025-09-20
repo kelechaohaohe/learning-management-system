@@ -13,27 +13,34 @@
 
     <h1>Create Classroom</h1>
 
-    <form id="classroomForm">
+<form id="classroomForm">
     <div class="form-header">
         <a href="../InstructorClassroomsPage/classroom_page.html" class="btn-secondary cancel-link">Cancel</a>
     </div>
-        <div class="row">
-            <div class="column">
-                <div class="form-group">
-                    <label for="classroomID">Classroom ID</label>
-                    <input type="text" id="classroomID" name="classroomID" required>
-                </div>
 
-                <div class="form-group">
-                    <label for="lesson">Select Lesson</label>
-                    <select id="lesson" name="lesson" required>
-                        <option value="">-- Choose a lesson --</option>
-                        <option value="lesson1">Lesson 1</option>
-                        <option value="lesson2">Lesson 2</option>
-                        <option value="lesson3">Lesson 3</option>
-                    </select>
-                </div>
+    <div class="row">
+        <div class="column">
+            <div class="form-group">
+                <label for="classroomID">Classroom ID</label>
+                <input type="text" id="classroomID" name="classroomID" required>
             </div>
+
+            <div class="form-group">
+                <label for="lesson">Select Lesson</label>
+                <select id="lesson" name="lesson" required>
+                    <option value="">-- Choose a lesson --</option>
+                    <option value="lesson1">Lesson 1</option>
+                    <option value="lesson2">Lesson 2</option>
+                    <option value="lesson3">Lesson 3</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="owner">Owner of Classroom</label>
+                <input type="text" id="owner" name="owner" required>
+            </div>
+        </div>
+
 
             <div class="column">
                 <div class="form-group">
