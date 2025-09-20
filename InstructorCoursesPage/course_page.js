@@ -30,6 +30,18 @@ window.addEventListener("DOMContentLoaded", async () => {
             `;
             coursesContainer.appendChild(div);
 
+            const menuWrapper = document.createElement("div");
+            menuWrapper.classList.add("menu-wrapper");
+
+            // 3 dots button
+            const menuBtn = document.createElement("button");
+            menuBtn.classList.add("menu-btn");
+            menuBtn.textContent = "⋮";
+
+            // Dropdown menu
+            const menu = document.createElement("div");
+            menu.classList.add("dropdown-menu");
+
             // === Edit button (redirect to create_course.html?id=course.id) ===
             const editBtn = document.createElement("button");
             editBtn.textContent = "Edit";
@@ -62,11 +74,29 @@ window.addEventListener("DOMContentLoaded", async () => {
                 }
             });
 
-            div.appendChild(editBtn);
-            div.appendChild(deleteBtn);
+            // Add options into dropdown
+            menu.appendChild(editBtn);
+            menu.appendChild(deleteBtn);
+
+            // Toggle dropdown on 3 dots click
+            menuBtn.addEventListener("click", () => {
+                menu.classList.toggle("show");
+            });
+
+            // Close dropdown if clicking outside
+            document.addEventListener("click", (e) => {
+                if (!menuWrapper.contains(e.target)) {
+                    menu.classList.remove("show");
+                }
+            });
+
+            menuWrapper.appendChild(menuBtn);
+            menuWrapper.appendChild(menu);
+            div.appendChild(menuWrapper);
 
             coursesContainer.appendChild(div);
         });
+        
     } catch (err) {
         console.error("Error fetching courses:", err);
         coursesContainer.innerHTML = "<p>Error loading courses. See console.</p>";
