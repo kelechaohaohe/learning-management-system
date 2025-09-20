@@ -452,3 +452,77 @@ a{
 .admin-dashboard .dropdown-btn:hover {
   background: #f4f6f9;
 }
+
+
+#course-status {
+  max-width: 600px;
+  margin: 2rem 0 0 2rem;   
+  text-align: left;   
+}
+
+.course-box,
+.enroll-box {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  width: 100%;            
+  max-width: 500px; 
+}
+
+.course-box:hover,
+.enroll-box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.course-box h2,
+.enroll-box h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.course-box p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  color: #555;
+}
+
+.enroll-box .button {
+  display: inline-block;
+  margin-top: 1.2rem;
+  padding: 0.6rem 1.2rem;
+  background: #4a90e2;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.enroll-box .button:hover {
+  background: hsl(239, 86%, 45%);
+}
+.logout-container {
+  margin: 2rem 0 0 2rem;  
+  text-align: left;       
+
+.logout-container .button {
+  background: #1404c2;
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.logout-container .button:hover {
+  background: #082ce0;
+}
+}
+
