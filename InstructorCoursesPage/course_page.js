@@ -29,6 +29,43 @@ window.addEventListener("DOMContentLoaded", async () => {
                 <p><strong>Lessons Contains:</strong> ${course.lesson_ids ? course.lesson_ids.join(", ") : "None"}</p>
             `;
             coursesContainer.appendChild(div);
+
+            // === Edit button (redirect to create_course.html?id=course.id) ===
+            const editBtn = document.createElement("button");
+            editBtn.textContent = "Edit";
+            editBtn.addEventListener("click", () => {
+                window.location.href = `../CreateCourse/create_course.html?id=${course.id}`;
+            });
+
+            // === Delete button ===
+            const deleteBtn = document.createElement("button");
+            deleteBtn.textContent = "Delete";
+            deleteBtn.style.marginLeft = "10px";
+            deleteBtn.addEventListener("click", async () => {
+                if (!confirm(`Are you sure you want to delete course "${course.id}"?`)) return;
+                try {
+                    const { error: deleteError } = await supabase
+                        .from("courses")
+                        .delete()
+                        .eq("id", course.id);
+
+                    if (deleteError) throw deleteError;
+
+                    alert("Course deleted successfully!");
+                    div.remove(); // remove from DOM immediately
+                    if (coursesContainer.children.length === 0) {
+                        noCoursesMsg.style.display = "block";
+                    }
+                } catch (err) {
+                    console.error("Error deleting course:", err);
+                    alert("Failed to delete course. See console for details.");
+                }
+            });
+
+            div.appendChild(editBtn);
+            div.appendChild(deleteBtn);
+
+            coursesContainer.appendChild(div);
         });
     } catch (err) {
         console.error("Error fetching courses:", err);

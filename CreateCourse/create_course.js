@@ -6,6 +6,10 @@ window.addEventListener("DOMContentLoaded", async () => {
     const ownerInput = document.getElementById("owner");
     const lessonContainer = document.getElementById("lesson");
 
+    const params = new URLSearchParams(window.location.search);
+    const editId = params.get("id");
+
+
     // Load lessons dynamically
     try {
         const { data: lessons, error } = await supabase
@@ -32,6 +36,31 @@ window.addEventListener("DOMContentLoaded", async () => {
                 wrapper.appendChild(label);
                 lessonContainer.appendChild(wrapper);
             });
+        }
+
+        if (editId) {
+            const { data: course, error: courseError } = await supabase
+                .from("courses")
+                .select("*")
+                .eq("id", editId)
+                .single();
+
+            if (courseError) {
+                console.error("Error loading course:", courseError);
+            } else if (course) {
+                document.getElementById("ID").value = course.id;
+                document.getElementById("owner").value = course.owner;
+                document.getElementById("description").value = course.description || "";
+
+                const submitBtn = courseForm.querySelector("button[type='submit']");
+                if (submitBtn) submitBtn.textContent = "Update Course";
+
+                // Check lessons from DB
+                course.lesson_ids?.forEach(id => {
+                    const cb = document.querySelector(`#lesson input[value="${id}"]`);
+                    if (cb) cb.checked = true;
+                });
+            }
         }
 
         // Fill owner from logged-in user
@@ -63,21 +92,33 @@ window.addEventListener("DOMContentLoaded", async () => {
         };
 
         try {
-            const { data: existing } = await supabase
-                .from("courses")
-                .select("id")
-                .eq("id", courseData.id)
-                .single();
+            if (editId) {
+                
+                const { error } = await supabase
+                    .from("courses")
+                    .update(courseData)
+                    .eq("id", editId);
 
-            if (existing) {
-                alert("Course ID already exists.");
-                return;
+                if (error) throw error;
+                alert("Course updated successfully!");
+            } else {
+                const { data: existing } = await supabase
+                    .from("courses")
+                    .select("id")
+                    .eq("id", courseData.id)
+                    .single();
+
+                if (existing) {
+                    alert("Course ID already exists.");
+                    return;
+                }
+
+                const { error } = await supabase.from("courses").insert([courseData]);
+                if (error) throw error;
+
+                alert("Course created successfully!");
             }
 
-            const { error } = await supabase.from("courses").insert([courseData]);
-            if (error) throw error;
-
-            alert("Course created successfully!");
             window.location.href = "../Login page/instructor/instructor.html";
         } catch (err) {
             console.error("Error creating course:", err);
