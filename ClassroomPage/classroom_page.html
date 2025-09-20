@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Classroom</title>
+    <link rel="stylesheet" href="classroom.css">
+</head>
+
+<body class="create-classroom">
+    <header>
+        Lesson Management System
+    </header>
+
+    <h1>Create Classroom</h1>
+
+<form id="classroomForm">
+    <div class="form-header">
+        <a href="../InstructorClassroomsPage/classroom_page.html" class="btn-secondary cancel-link">Cancel</a>
+    </div>
+
+    <div class="row">
+        <div class="column">
+            <div class="form-group">
+                <label for="classroomID">Classroom ID</label>
+                <input type="text" id="classroomID" name="classroomID" required>
+            </div>
+
+            <div class="form-group">
+                <label for="lesson">Select Lesson</label>
+                <select id="lesson" name="lesson" required>
+                    <option value="">-- Choose a lesson --</option>
+                    <option value="lesson1">Lesson 1</option>
+                    <option value="lesson2">Lesson 2</option>
+                    <option value="lesson3">Lesson 3</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="owner">Owner of Classroom</label>
+                <input type="text" id="owner" name="owner" required>
+            </div>
+        </div>
+
+
+            <div class="column">
+                <div class="form-group">
+                    <label for="startDate">Start Date</label>
+                    <input type="date" id="startDate" name="startDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="endDate">End Date</label>
+                    <input type="date" id="endDate" name="endDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="duration">Duration (weeks)</label>
+                    <input type="number" id="duration" name="duration" min="1" required>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="column">
+                <div class="form-group">
+                    <label for="students">Assign Students</label>
+                    <select id="students" name="students" multiple required>
+                        <option value="student1">Student 1</option>
+                        <option value="student2">Student 2</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="column">
+                <div class="form-group">
+                    <label for="teacher">Assign Teacher</label>
+                    <select id="teacher" name="teacher" required>
+                        <option value="">-- Choose a teacher --</option>
+                        <option value="teacher1">Teacher 1</option>
+                        <option value="teacher2">Teacher 2</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="supervisorGrading">Supervisor Grading</label>
+            <select id="supervisorGrading" name="supervisorGrading" required>
+                <option value="">-- Select grade --</option>
+                <option value="enabled">A</option>
+                <option value="enabled">B</option>
+                <option value="enabled">C</option>
+                <option value="enabled">D</option>
+                <option value="enabled">E</option>
+                <option value="enabled">Fail</option>
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">Create Classroom</button>
+            <a href="../InstructorClassroomsPage/classroom_page.html" class="btn-secondary">Cancel</a>
+        </div>
+    </form>
+    <script> src="classroom.js"</script>
+</body>
+</html>
