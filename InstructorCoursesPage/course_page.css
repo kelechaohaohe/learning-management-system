@@ -45,8 +45,10 @@ h1 {
 }
 
 .button-container {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
     margin-bottom: 20px;
-    text-align: center;
 }
 
 button#createCourseBtn {
