@@ -526,3 +526,79 @@ a{
 }
 }
 
+.course-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);  
+  gap: 1.2rem;                             
+  margin: 2rem;
+}
+
+.course-card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  text-align: left;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+
+.course-card h2 {
+  margin-top: 0;
+  font-size: 1.1rem;  
+  text-align: left; 
+}
+
+.course-card p {
+  text-align: left;
+  font-size: 0.9rem;
+  color: #555;
+  margin: 0.4rem 0;
+}
+
+.course-card .enroll-btn {
+  text-align: left;
+  margin-top: 0.6rem;
+  padding: 0.4rem 0.8rem;
+  background: #4a90e2;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.course-card .enroll-btn:hover {
+  background: #357ac9;
+
+}
+
+@media (max-width: 900px) {
+  .course-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .course-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.enroll-page header {
+  text-align: center;
+  margin-top: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.enroll-page header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;          
+}
