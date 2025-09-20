@@ -58,7 +58,8 @@ window.addEventListener("DOMContentLoaded", async () => {
         const courseData = {
             id: document.getElementById("ID").value,
             owner: ownerInput.value,
-            lesson_ids: selectedLessons
+            lesson_ids: selectedLessons,
+            description: document.getElementById("description").value
         };
 
         try {
