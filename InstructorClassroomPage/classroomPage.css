@@ -29,7 +29,6 @@ h1 {
     padding: 20px;
 }
 
-
 .card {
     background-color: #fff;
     padding: 16px;               
@@ -56,16 +55,45 @@ h1 {
     font-size: 14px;          
 }
 
-button#createClassroomBtn {
+/* Create Classroom button at top-right */
+.button-container {
+    display: flex;
+    justify-content: flex-end;
+    margin: 20px;
+}
+
+#createClassroomBtn {
     padding: 12px 25px;
     font-size: 16px;
-    border: none;
     border-radius: 8px;
     background-color: #007bff;
     color: white;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#createClassroomBtn:hover {
+    background-color: #0056b3;
+}
+
+/* Go back button centering */
+.center-button {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.center-button .button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 8px;
+    background-color: #09244d;
+    color: white;
+    text-decoration: none;
     cursor: pointer;
 }
 
-button#createClassroomBtn:hover {
-    background-color: #0056b3;
+.center-button .button:hover {
+    background-color: #061a38;
 }
