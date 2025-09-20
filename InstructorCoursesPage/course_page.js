@@ -25,8 +25,8 @@ window.addEventListener("DOMContentLoaded", async () => {
             div.classList.add("course-card");
             div.innerHTML = `
                 <h3>Course ID: ${course.id}</h3>
-                <p>Owner: ${course.owner}</p>
-                <p>Lessons Contains: ${course.lesson_ids ? course.lesson_ids.join(", ") : "None"}</p>
+                <p><strong>Owner:</strong> ${course.owner}</p>
+                <p><strong>Lessons Contains:</strong> ${course.lesson_ids ? course.lesson_ids.join(", ") : "None"}</p>
             `;
             coursesContainer.appendChild(div);
         });
