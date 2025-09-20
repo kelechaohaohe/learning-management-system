@@ -2,6 +2,7 @@ const SUPABASE_URL = "https://mavdxyhwlfyzyarukwbr.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hdmR4eWh3bGZ5enlhcnVrd2JyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgxNjc3MjYsImV4cCI6MjA3Mzc0MzcyNn0.ZCvZ8IYV6QzXZN5dNC7NxZIXZl0YBI2ThjBLisfebYQ";
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+const userId = String(user.id);
 const user = JSON.parse(localStorage.getItem("loggedInUser"));
 if (!user || user.role !== "student") {
   window.location.href = "../login.html";
@@ -12,7 +13,7 @@ const listEl = document.getElementById("course-list");
 async function loadCourses() {
   const { data: courses, error } = await supabase
     .from("courses")
-    .select("id, owner, lesson_ids, Students_Enrolled");
+    .select("id, owner, lesson_ids, Students_Enrolled, description");
 
   if (error) {
     console.error(error);
@@ -44,24 +45,23 @@ async function loadCourses() {
 }
 
 async function enroll(course) {
-  try {
-    const updatedStudents = Array.isArray(course.Students_Enrolled)
-      ? [...course.Students_Enrolled, user.id]
-      : [user.id];
+  const updatedStudents = (Array.isArray(course.Students_Enrolled)
+      ? course.Students_Enrolled
+      : []
+    ).concat(userId);
 
-    const { error } = await supabase
-      .from("courses")
-      .update({ Students_Enrolled: updatedStudents })
-      .eq("id", course.id);
+  const { error } = await supabase
+    .from("courses")
+    .update({ Students_Enrolled: updatedStudents })
+    .eq("id", course.id);
 
-    if (error) throw error;
-
+  if (error) {
+    console.error(error);
+    alert("Enrollment failed.");
+  } else {
     alert(`You are now enrolled in ${course.id}`);
     window.location.href = '../student.html';
-  } catch (err) {
-    console.error(err);
-    alert("Enrollment failed. Try again.");
-  }
+  } 
 }
 
 loadCourses();
