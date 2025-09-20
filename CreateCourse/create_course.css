@@ -164,3 +164,13 @@ button {
     vertical-align: middle;
     cursor: pointer;
 }
+
+#description {
+    width: 95%; 
+    display: block;
+    margin: 0 auto 20px; 
+}
+
+label[for="description"] {
+    padding-left: 22px; 
+}
