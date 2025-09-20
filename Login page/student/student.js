@@ -45,3 +45,37 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
   window.location.href = "../login.html";
 });
 
+(async () => {
+  const container = document.getElementById("course-status");
+
+  const { data, error } = await supabase
+    .from("courses")
+    .select("id, owner, lesson_ids")
+    .contains("Students_Enrolled", [user.id]);
+
+  if (error) {
+    console.error("Error checking enrollment:", error);
+    container.textContent = "Error loading course info.";
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    // not enrolled in any course, show course enroll
+    container.innerHTML = `
+      <div class="enroll-box">
+        <h2>You are not enrolled in any course.</h2>
+        <a href="course-enrollment.html" class="button">Enroll in a Course</a>
+      </div>
+    `;
+  } else {
+    // only can be on one course 
+    const c = data[0];
+    container.innerHTML = `
+      <div class="course-box">
+        <h2>Your Course</h2>
+        <p><strong>${c.title}</strong></p>
+        <p>Owner: ${c.owner}</p>
+      </div>
+    `;
+  }
+})();
