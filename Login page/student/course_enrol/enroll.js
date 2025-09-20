@@ -57,7 +57,7 @@ async function enroll(course) {
     if (error) throw error;
 
     alert(`You are now enrolled in ${course.id}`);
-    window.location.href = "../StudentPage/student_dashboard.html";
+    window.location.href = '../student.html';
   } catch (err) {
     console.error(err);
     alert("Enrollment failed. Try again.");
