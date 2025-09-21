@@ -52,7 +52,7 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
   const { data, error } = await supabase
     .from("courses")
     .select("id, owner, lesson_ids, Students_Enrolled, description")
-    .contains("Students_Enrolled", [user.email]);
+    .contains("Students_Enrolled", JSON.stringify([user.email]));
 
   if (error) {
     console.error("Error checking enrollment:", error);
