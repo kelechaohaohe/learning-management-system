@@ -67,7 +67,7 @@ readingList.addEventListener("keydown", function(e){
 })
 
 window.addEventListener("DOMContentLoaded", async () => {
-    const prereqSelect = document.getElementById("prerequisite");
+    const prereqContainer = document.getElementById("prerequisite");
     const editLessonId = localStorage.getItem("editLessonId"); // declare first
 
     try {
@@ -81,11 +81,25 @@ window.addEventListener("DOMContentLoaded", async () => {
         lessons.forEach((lesson) => {
             if (editLessonId && lesson.id === editLessonId) return; // skip self
 
-            const option = document.createElement("option");
-            option.value = lesson.id;
-            option.textContent = lesson.title;
-            prereqSelect.appendChild(option);
-          });
+            const checkboxId = `prereq-${lesson.id}`; // unique id
+            
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.id = checkboxId;
+            checkbox.value = lesson.id;
+            
+            const label = document.createElement("label");
+            label.htmlFor = checkboxId; // link label to checkbox
+            label.textContent = lesson.title;
+            
+            const wrapper = document.createElement("div"); // keep layout clean
+            wrapper.appendChild(checkbox);
+            wrapper.appendChild(label);
+            
+            prereqContainer.appendChild(wrapper);
+        });
+        
+
 
         // Fill owner from loggedInUser if exists
         const user = JSON.parse(localStorage.getItem("loggedInUser"));
@@ -124,8 +138,8 @@ window.addEventListener("DOMContentLoaded", async () => {
                  // Restore selected prerequisites (jsonb array)
                  if (lesson.prerequisites && Array.isArray(lesson.prerequisites)) {
                     lesson.prerequisites.forEach(id => {
-                        const option = [...prereqSelect.options].find(o => o.value === id);
-                        if (option) option.selected = true;
+                        const checkbox = document.querySelector(`#prerequisite input[value="${id}"]`);
+                        if (checkbox) checkbox.checked = true;
                     });
                 }
                // Change submit button text
@@ -158,11 +172,11 @@ function addReadingItem(text){
 lessonForm.addEventListener("submit", async function(event){
 
     event.preventDefault();
-    // Collect selected prerequisites
-    const prereqSelect = document.getElementById("prerequisite");
-    const selectedPrereqs = prereqSelect.selectedOptions 
-    ? [...prereqSelect.selectedOptions].map(opt => opt.value)
-    : [];
+    // Collect selected prerequisites (checkbox version)
+    const prereqContainer = document.getElementById("prerequisite");
+    const selectedPrereqs = [
+        ...prereqContainer.querySelectorAll("input[type='checkbox']:checked")
+    ].map(cb => cb.value);
 
     const lessonData = {
         id: document.getElementById("ID").value,
