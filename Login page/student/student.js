@@ -47,11 +47,12 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
 
 (async () => {
   const container = document.getElementById("course-status");
+  const user = JSON.parse(localStorage.getItem("loggedInUser"));
 
   const { data, error } = await supabase
     .from("courses")
-    .select("id, owner, lesson_ids")
-    .contains("Students_Enrolled", [user.id]);
+    .select("id, owner, lesson_ids, Students_Enrolled, description")
+    .contains("Students_Enrolled", JSON.stringify([user.email]));
 
   if (error) {
     console.error("Error checking enrollment:", error);
@@ -73,7 +74,7 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
     container.innerHTML = `
       <div class="course-box">
         <h2>Your Course</h2>
-        <p><strong>${c.title}</strong></p>
+        <p><strong>${c.id}</strong></p>
         <p>Owner: ${c.owner}</p>
       </div>
     `;

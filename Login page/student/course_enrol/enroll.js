@@ -8,7 +8,7 @@ if (!user || user.role !== "student") {
   window.location.href = "../login.html";
 }
 
-const userId = String(user.id);
+
 
 const listEl = document.getElementById("course-list");
 
@@ -47,11 +47,16 @@ async function loadCourses() {
 }
 
 async function enroll(course) {
-  const updatedStudents = (Array.isArray(course.Students_Enrolled)
+
+  const userName = String(user.email);
+
+  const currentStudents = (Array.isArray(course.Students_Enrolled)
       ? course.Students_Enrolled
       : []
-    ).concat(userId);
+    )
 
+  const updatedStudents = currentStudents.concat(userName)
+  
   const { error } = await supabase
     .from("courses")
     .update({ Students_Enrolled: updatedStudents })
