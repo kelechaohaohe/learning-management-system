@@ -527,11 +527,21 @@ a{
 }
 
 .course-list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);  
-  gap: 5rem;              
-  justify-content: center; 
-  padding: 2rem;         
+   display: flex;
+  justify-content: center;   
+  align-items: flex-start;  
+  gap: 2rem;                
+  padding: 2rem;
+  flex-wrap: nowrap;    
+}
+
+.course-box1 {
+  background: none;
+  border: none;
+  box-shadow: none;
+  text-align: center;
+  width: fit-content;
+  height: fit-content;
 }
 
 .course-card {
