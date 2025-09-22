@@ -33,6 +33,27 @@ async function loadStudents(courseId) {
   });
 }
 
+async function loadLessons() {
+  const { data: lessons, error } = await supabase
+    .from("lessons")
+    .select("id, title");  // adjust column names
+
+  if (error) {
+    console.error("Error fetching lessons:", error);
+    return;
+  }
+
+  const lessonSelect = document.getElementById("lesson");
+  lessonSelect.innerHTML = '<option value="">-- Choose a lesson --</option>';
+
+  lessons.forEach(l => {
+    const opt = document.createElement("option");
+    opt.value = l.id;
+    opt.textContent = l.title;
+    lessonSelect.appendChild(opt);
+  });
+}
+
 async function loadTeachers() {
   const { data: teachers, error } = await supabase
     .from("users")
@@ -71,6 +92,7 @@ document.getElementById("classroomForm").addEventListener("submit", async (event
 
     const classroomID = document.getElementById("classroomID").value;
     const lesson = document.getElementById("lesson").value;
+    const owner = document.getElementById("owner").value;
     const startDate = document.getElementById("startDate").value;
     const endDate = document.getElementById("endDate").value;
     const duration = parseInt(document.getElementById("duration").value);
@@ -108,4 +130,5 @@ document.getElementById("classroomForm").addEventListener("submit", async (event
 document.addEventListener("DOMContentLoaded", async () => {
     await loadStudents();
     await loadTeachers();
+    await loadLessons();
 });
