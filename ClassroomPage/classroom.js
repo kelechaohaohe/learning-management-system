@@ -92,26 +92,21 @@ async function loadTeachers() {
 document.getElementById("classroomForm").addEventListener("submit", async (event) => {
     event.preventDefault()
 
-    const startDate1 = new Date(document.getElementById("startDate").value);
-    const endDate1 = new Date(document.getElementById("endDate").value);
-
-    //  Check that end date is after start date
-    if (endDate1 <= startDate1) {
-        alert("End date must be later than Start date!");
-        return;
-    }
-
     const classroomID = document.getElementById("classroomID").value;
     const lessons = Array.from(
       document.querySelectorAll("#lessonContainer input[type=checkbox]:checked")
     ).map(cb => cb.value);
-    const owner = document.getElementById("owner").value;
     const startDate = document.getElementById("startDate").value;
     const duration = parseInt(document.getElementById("duration").value);
     const students = Array.from(
         document.querySelectorAll("#students-container input[type=checkbox]:checked")
     ).map(cb => cb.value);
     const teacher = document.getElementById("teacher").value;
+
+    let owner = document.getElementById("owner").value;
+    if (teacher) {
+      owner = teacher;  // now works fine
+      }
 
     const { data, error } = await supabase
         .from("classrooms")
@@ -124,7 +119,6 @@ document.getElementById("classroomForm").addEventListener("submit", async (event
                 duration: duration,
                 duration: duration,
                 students: students,          // single student
-                teacher: teacher,
             }
         ]);
 
