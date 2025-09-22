@@ -137,4 +137,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     await loadStudents();
     await loadTeachers();
     await loadLessons();
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user && user.role === "instructor") {
+    document.getElementById("owner").value = `${user.firstName} ${user.lastName}`;
+  }
 });
