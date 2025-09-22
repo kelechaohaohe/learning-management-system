@@ -142,3 +142,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("owner").value = `${user.firstName} ${user.lastName}`;
   }
 });
+
+document.querySelector(".cancel-link").addEventListener("click", (e) => {
+  e.preventDefault(); // stop default navigation
+  window.history.back(); // go back to previous page
+});

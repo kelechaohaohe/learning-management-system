@@ -30,11 +30,11 @@ async function displayClassrooms() {
           </div>
         </div>
         <div class="classroom-header">
-          <span class="classroom-id-title">${classroom.classroom_id} - ${classroom.lesson}</span>
+          <span class="classroom-id-title">${classroom.classroom_id}</span>
         </div>
         <p><strong>Owner:</strong> ${classroom.owner}</p>
         <p><strong>Start Date:</strong> ${classroom.start_date}</p>
-        <p><strong>Duration (in week):</strong> ${classroom.duration}</p>
+        <p><strong>Duration:</strong> ${classroom.duration} week${classroom.duration > 1 ? "s" : ""}</p>
       `;
       classroomsContainer.appendChild(classroomDiv);
     });
