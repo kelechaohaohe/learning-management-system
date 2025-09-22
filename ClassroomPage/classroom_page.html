@@ -49,11 +49,6 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="endDate">End Date</label>
-                    <input type="date" id="endDate" name="endDate" required>
-                </div>
-
-                <div class="form-group">
                     <label for="duration">Duration (weeks)</label>
                     <input type="number" id="duration" name="duration" min="1" required>
                 </div>
@@ -84,9 +79,8 @@
                 <div class="form-group">
                     <label for="teacher">Assign Teacher</label>
                     <select id="teacher" name="teacher" required>
+                        <!-- This default option will be replaced dynamically by JS -->
                         <option value="">-- Choose a teacher --</option>
-                        <option value="teacher1">Teacher 1</option>
-                        <option value="teacher2">Teacher 2</option>
                     </select>
                 </div>
             </div>
