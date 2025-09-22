@@ -53,7 +53,7 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
   const { data, error } = await supabase
     .from("courses")
     .select("id, owner, lesson_ids, Students_Enrolled, description, Instructor")
-    .contains("Instructor", JSON.stringify([user.email]));
+    .contains("Instructor",JSON.stringify([user.email]));
 
   if (error) {
     console.error("Error checking enrollment:", error);
@@ -65,8 +65,7 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
     // not enrolled in any course, show course enroll
     container.innerHTML = `
       <div class="enroll-box">
-        <h2>You are not enrolled in any course.</h2>
-        <a href="./course_enrol/course_enrol.html" class="button">Enroll in a Course</a>
+        <h2>You are not teaching any course.</h2>
       </div>
     `;
   } else {
