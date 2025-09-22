@@ -69,15 +69,13 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
       </div>
     `;
   } else {
-    // only can be on one course 
-    const c = data[0];
-    container.innerHTML = `
+        // show all courses instructor is teaching
+    container.innerHTML = data.map(c => `
       <div class="course-box">
-        <h2>Your Course</h2>
         <p><strong>${c.id}</strong></p>
         <p>Owner: ${c.owner}</p>
       </div>
-    `;
+    `).join('');
   }
 })();
 

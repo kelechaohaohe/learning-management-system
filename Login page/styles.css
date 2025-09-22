@@ -529,8 +529,9 @@ a{
 .course-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);  
-  gap: 1.2rem;                             
-  margin: 2rem;
+  gap: 5rem;              
+  justify-content: center; 
+  padding: 2rem;         
 }
 
 .course-card {
