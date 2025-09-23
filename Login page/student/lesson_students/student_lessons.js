@@ -83,34 +83,14 @@ lessonsContainer.innerHTML += `
       ${!canAccess ? `<span class="lock-icon">🔒</span>` : ''}
     </a>
     <div class="done-box">
-      <input type="checkbox" id="done-${lesson.id}" ${isDone ? "checked" : ""}>
-      <label for="done-${lesson.id}">${isDone ? "Done" : "Mark as done"}</label>
+<input type="checkbox" id="done-${lesson.id}" 
+       ${isDone ? "checked" : ""} 
+       ${canAccess ? "" : "disabled"}>      <label for="done-${lesson.id}">${isDone ? "Done" : "Mark as done"}</label>
     </div>
   </div>
 `;
 });
 
-lessonsContainer.addEventListener("click", (e) => {
-  const link = e.target.closest(".lesson-link");
-  if (!link) return;
-
-  if (link.classList.contains("locked")) {
-    e.preventDefault();
-
-    const lessonCard = link.closest(".lesson-card");
-    const lessonId = lessonCard.dataset.lessonId;
-    const lesson = lessons.find(l => l.id === lessonId);
-
-    const missing = (lesson.prerequisites || [])
-      .map(preId => lessons.find(l => l.id === preId))
-      .filter(l => !l.completed_by?.map(norm).includes(norm(studentEmail)))
-      .map(l => l?.title || l?.id);
-
-    alert(
-      `You cannot access this lesson until you complete the following prerequisite(s):\n- ${missing.join("\n- ")}`
-    );
-  }
-});
 
 lessonsContainer.addEventListener("change", async (e) => {
   if (!e.target.matches('input[type="checkbox"]')) return;
@@ -121,6 +101,7 @@ lessonsContainer.addEventListener("change", async (e) => {
   const label = checkbox.nextElementSibling;
   const checked = checkbox.checked;
 
+  
   checkbox.disabled = true;
 
   try {
