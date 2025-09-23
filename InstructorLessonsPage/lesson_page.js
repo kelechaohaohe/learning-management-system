@@ -37,6 +37,7 @@ async function displayLessons(){
     lessonDiv.addEventListener("click", (e) => {
         if (!e.target.closest(".dots-container")) {
             localStorage.setItem("viewLessonId", lesson.id);
+            localStorage.setItem("cameFrom", "lessonList");
             window.location.href = "../LessonDetails/lesson_detail.html";
         }
     });

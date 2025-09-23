@@ -33,5 +33,27 @@ document.addEventListener("DOMContentLoaded", async () => {
       console.error("Error loading lesson details:", err);
       alert("Failed to load lesson details.");
     }
-  });
+    // Handle back button
+    const backBtn = document.getElementById("backBtn");
+    const cameFrom = localStorage.getItem("cameFrom");
+    // Change the label based on where user came from
+    if (cameFrom === "course") {
+        backBtn.textContent = "Back to Course";
+    } else {
+        backBtn.textContent = "Back to Lessons";
+    }
+    backBtn.addEventListener("click", () => {
+        
+        if (cameFrom === "course") {
+            const prevPage = localStorage.getItem("previousPage") || "../InstructorCoursesPage/course_page.html";
+            window.location.href = prevPage;
+            localStorage.removeItem("cameFrom");
+            localStorage.removeItem("previousPage");
+        } else {
+            window.location.href = "../InstructorLessonsPage/lesson_page.html";
+        }
+    });
+});
+
+
   
