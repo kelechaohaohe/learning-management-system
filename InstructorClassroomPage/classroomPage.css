@@ -24,35 +24,49 @@ h1 {
 }
 
 #classroom-container {
-    max-width: 1000px;
-    margin: 20px auto;
-    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+    padding: 0 50px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.classroom-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.classroom-id-title{
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: black;
+}
+
+.card p {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin: 5px 0;
+    color: black;
 }
 
 .card {
     background-color: #fff;
-    padding: 16px;               
-    border-radius: 8px;          
-    box-shadow: 0 2px 6px rgba(0,0,0,0.12); 
-    margin-bottom: 15px;         
-    transition: transform 0.15s ease;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    position: relative;
+    transition: transform 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .card:hover {
-    transform: translateY(-2px);
-}
-
-.card h2 {
-    margin-top: 0;
-    font-size: 1.2rem;          
-    font-weight: 600;
-    color: #123261;
-    margin-bottom: 8px;
-}
-
-.card p {
-    margin: 4px 0;
-    font-size: 14px;          
+    transform: translateY(-3px);
 }
 
 /* Create Classroom button at top-right */
@@ -88,14 +102,14 @@ h1 {
     padding: 12px 25px;
     font-size: 16px;
     border-radius: 8px;
-    background-color: #09244d;
+    background-color: #007bff;
     color: white;
     text-decoration: none;
     cursor: pointer;
 }
 
 .center-button .button:hover {
-    background-color: #061a38;
+    background-color: #0056b3;
 }
 
 .dots-btn {
