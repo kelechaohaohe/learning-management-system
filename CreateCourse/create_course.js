@@ -65,9 +65,37 @@ window.addEventListener("DOMContentLoaded", async () => {
 
         // Fill owner from logged-in user
         const user = JSON.parse(localStorage.getItem("loggedInUser"));
+        const ownerSelect = document.getElementById("owner");
+
         if (user && user.role === "instructor") {
-            ownerInput.value = `${user.firstName} ${user.lastName}`;
+            const ownerSelect = document.getElementById("owner");
+            const defaultOpt = document.createElement("option");
+            defaultOpt.value = `${user.firstName} ${user.lastName}`;
+            defaultOpt.textContent = `${user.firstName} ${user.lastName}`;
+            defaultOpt.selected = true;
+            ownerSelect.appendChild(defaultOpt);
+
+        // Load all instructors from DB
+        const { data: instructors, error: instError } = await supabase
+        .from("users")
+        .select("firstName, lastName, role")
+        .eq("role", "instructor");
+        
+        if (instError) {
+            console.error("Error loading instructors:", instError);
+        } else if (instructors) {
+            instructors.forEach(i => {
+                const fullName = `${i.firstName} ${i.lastName}`;  // avoid duplicating the logged-in instructor
+                if (fullName !== ownerSelect.value) {
+                    const opt = document.createElement("option");
+                    opt.value = fullName;
+                    opt.textContent = fullName;
+                    ownerSelect.appendChild(opt);
+                }
+            });
         }
+    }
+    
     } catch (err) {
         console.error("Error loading lessons:", err);
     }
