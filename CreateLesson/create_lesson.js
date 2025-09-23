@@ -99,13 +99,46 @@ window.addEventListener("DOMContentLoaded", async () => {
             prereqContainer.appendChild(wrapper);
         });
         
+        const ownerSelect = document.getElementById("owner");
 
-
-        // Fill owner from loggedInUser if exists
+        // First, get the logged-in user
         const user = JSON.parse(localStorage.getItem("loggedInUser"));
+        let loggedInFullName = '';
         if (user && user.role === "instructor") {
-            document.getElementById("owner").value = `${user.firstName} ${user.lastName}`;
+            loggedInFullName = `${user.firstName} ${user.lastName}`;
+            // Add logged-in user as the first/default option
+            const option = document.createElement("option");
+            option.value = loggedInFullName;
+            option.textContent = loggedInFullName;
+            option.selected = true;
+            ownerSelect.appendChild(option);
         }
+
+        // Load all other instructors from DB
+        try {
+            const { data: instructors, error: instError } = await supabase
+                .from("users")
+                .select("firstName, lastName, role")
+                .eq("role", "instructor");
+        
+            if (instError) {
+                console.error("Error loading instructors:", instError);
+            } else if (instructors) {
+                instructors.forEach(i => {
+                    const fullName = `${i.firstName} ${i.lastName}`;
+                    // Skip the logged-in instructor
+                    if (fullName !== loggedInFullName) {
+                        const opt = document.createElement("option");
+                        opt.value = fullName;
+                        opt.textContent = fullName;
+                        ownerSelect.appendChild(opt);
+                    }
+                });
+            }
+        } catch (err) {
+            console.error("Unexpected error loading instructors:", err);
+        }
+
 
          // Load the lesson for editing
         if (editLessonId) {

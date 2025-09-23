@@ -71,24 +71,25 @@ button#createCourseBtn:hover {
     margin: 0;
 }
 
+/* Slim down course card to match lesson card */
 .course-card {
   position: relative;
   background: #fff;
   border-radius: 12px;
-  padding: 20px;
-  margin: 15px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 15px; /* reduce from 20px */
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1); /* slightly smaller shadow */
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   cursor: pointer;
-  max-width: 300px;
-  display: inline-block;
-  vertical-align: top;
+  display: flex;
+  flex-direction: column;
+  gap: 6px; /* reduce gap */
 }
 
 .course-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  transform: translateY(-4px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15); /* smaller hover shadow */
 }
+
 .card-content {
   display: flex;
   flex-direction: column;
@@ -96,17 +97,16 @@ button#createCourseBtn:hover {
 }
 
 .course-title {
-  font-size: 1.6rem;
-  font-weight: 700;
+  font-size: 1.3rem; /* smaller than before */
+  font-weight: 600;
   color: #09244d;
-  margin: 0 0 5px 0;
+  margin: 0 0 4px 0;
 }
 
+
 .course-id, .course-owner, .course-credits {
-  font-size: 1rem;
-  font-weight: 500;
+  font-size: 0.95rem; /* slightly smaller */
   margin: 2px 0;
-  color: #444;
 }
 
 .course-credits {
@@ -114,11 +114,17 @@ button#createCourseBtn:hover {
   color: #007bff;
 }
 
-.course-header {
+.card-content {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  gap: 4px; /* less gap to tighten layout */
+}
+
+.course-header {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #09244d;
+  margin-bottom: 5px;
 }
 
 .course-card h3 {
@@ -132,6 +138,13 @@ button#createCourseBtn:hover {
   font-weight: 500;
   margin: 5px 0;
   color: black;
+}
+
+.course-info p {
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 3px 0;
+  color: #444;
 }
 
 .center-button {
