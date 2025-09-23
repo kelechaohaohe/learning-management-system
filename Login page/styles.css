@@ -741,6 +741,13 @@ a{
 }
 
 .lessons-page .lesson-card p {
-  margin: 0.4rem 0 0 0;
+  font-size: 1rem;
   color: #555;
+  margin: 0;}
+
+.lessons-page .lesson-card h3 {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #09244d;
+  margin: 0 0 0.5rem 0;
 }
