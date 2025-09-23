@@ -33,3 +33,31 @@ h1 {
   font-size: 1rem;
   margin: 0.5rem 0;
 }
+.courses-section {
+  margin-top: 2rem;
+}
+
+.courses-section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: #09244d;
+}
+
+.courses-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.course-card {
+  background: #f9fafc;
+  border: 1px solid #ddd;
+  padding: 1rem;
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
