@@ -56,10 +56,13 @@ async function loadLessons() {
   lessonsContainer.innerHTML = lessons
     .map(
       (l) => `
+      <div id="lessons-container">
       <div class="lesson-card">
         <h3>${l.title}</h3>
         <p>${l.description || "No description"}</p>
+        </div>
       </div>`
+      
     )
     .join("");
 }

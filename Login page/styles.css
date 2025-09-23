@@ -667,3 +667,80 @@ a{
   font-weight: 700;
   margin: 0;          
 }
+
+.lessons-page {
+  background: #f4f6f9;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #333;
+  padding: 2rem;
+}
+
+.lessons-page header {
+  background-color: #09244d;
+  color: white;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+.lessons-page #course-title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.lessons-page .button {
+  display: inline-block;
+  margin-top: 1rem;
+  background-color: #4a90e2;
+  color: white;
+  text-decoration: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.lessons-page .button:hover {
+  background-color: #357ac9;
+}
+
+.lessons-page #lessons-container {
+  max-width: none;          
+  width: 90%;               
+  margin: 0 auto;           
+  display: flex;
+  flex-direction: column;   
+  gap: 1rem;
+}
+
+.lessons-page .lesson-card {
+  width: 100%;             
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1.2rem 1.5rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  transition: background 0.2s ease;
+  display: flex;           
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lessons-page .lesson-card:hover {
+  background: #f9f9f9;
+  transform: none;         
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+
+.lessons-page .lesson-card h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #09244d;
+}
+
+.lessons-page .lesson-card p {
+  margin: 0.4rem 0 0 0;
+  color: #555;
+}
