@@ -835,3 +835,13 @@ body.lesson-detail-page {
   color: white;
   border-color: #065d09;
 }
+
+.lock-icon {
+  font-size: 40px;        
+  margin-left: 10px;     
+  color: #888;             
+}
+.lesson-link.locked {
+  opacity: 0.6;            
+  pointer-events: none;     
+}

@@ -45,7 +45,7 @@ async function loadLessons() {
 
   const { data: lessons, error: lessonsError } = await supabase
   .from("lessons")
-  .select("id, title, description, completed_by")  
+  .select("id, title, description, completed_by, prerequisites")  
   .in("id", lessonIds);
 
   if (lessonsError) {
@@ -62,20 +62,54 @@ lessons.forEach((lesson) => {
   const completedList = Array.isArray(lesson.completed_by) ? lesson.completed_by : [];
   const isDone = studentEmail && completedList.map(norm).includes(norm(studentEmail));
 
-  lessonsContainer.innerHTML += `
-    <div class="lesson-card" data-lesson-id="${lesson.id}">
-      <a href="individual_lessons.html?lessonId=${lesson.id}" class="lesson-link" style="flex:1; text-decoration:none; color:inherit;">
-        <div>
-          <h3>${lesson.title}</h3>
-          <p>${lesson.description || "No description"}</p>
-        </div>
-      </a>
-      <div class="done-box">
-        <input type="checkbox" id="done-${lesson.id}" ${isDone ? "checked" : ""}>
-        <label for="done-${lesson.id}">${isDone ? "Done" : "Mark as done"}</label>
+
+const prereqs = Array.isArray(lesson.prerequisites) ? lesson.prerequisites : [];
+const canAccess = prereqs.every(preId => {
+  const preLesson = lessons.find(l => l.id === preId);
+  if (!preLesson) return false; 
+  const preCompleted = Array.isArray(preLesson.completed_by) ? preLesson.completed_by : [];
+  return studentEmail && preCompleted.map(norm).includes(norm(studentEmail));
+});
+
+lessonsContainer.innerHTML += `
+  <div class="lesson-card" data-lesson-id="${lesson.id}">
+    <a href="${canAccess ? `individual_lessons.html?lessonId=${lesson.id}` : '#'}"
+       class="lesson-link ${canAccess ? '' : 'locked'}"
+       style="flex:1; text-decoration:none; color:inherit; display:flex; align-items:center; justify-content:space-between;">
+      <div>
+        <h3>${lesson.title}</h3>
+        <p>${lesson.description || "No description"}</p>
       </div>
+      ${!canAccess ? `<span class="lock-icon">🔒</span>` : ''}
+    </a>
+    <div class="done-box">
+      <input type="checkbox" id="done-${lesson.id}" ${isDone ? "checked" : ""}>
+      <label for="done-${lesson.id}">${isDone ? "Done" : "Mark as done"}</label>
     </div>
-  `;
+  </div>
+`;
+});
+
+lessonsContainer.addEventListener("click", (e) => {
+  const link = e.target.closest(".lesson-link");
+  if (!link) return;
+
+  if (link.classList.contains("locked")) {
+    e.preventDefault();
+
+    const lessonCard = link.closest(".lesson-card");
+    const lessonId = lessonCard.dataset.lessonId;
+    const lesson = lessons.find(l => l.id === lessonId);
+
+    const missing = (lesson.prerequisites || [])
+      .map(preId => lessons.find(l => l.id === preId))
+      .filter(l => !l.completed_by?.map(norm).includes(norm(studentEmail)))
+      .map(l => l?.title || l?.id);
+
+    alert(
+      `You cannot access this lesson until you complete the following prerequisite(s):\n- ${missing.join("\n- ")}`
+    );
+  }
 });
 
 lessonsContainer.addEventListener("change", async (e) => {
