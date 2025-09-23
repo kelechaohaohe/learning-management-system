@@ -48,7 +48,12 @@ window.addEventListener("DOMContentLoaded", async () => {
             const menu = document.createElement("div");
             menu.classList.add("dropdown-menu");
 
-            // === Edit button (redirect to create_course.html?id=course.id) ===
+            menuBtn.addEventListener("click", (e) => {
+                e.stopPropagation();  // prevent card click
+                menu.classList.toggle("show");
+            });
+
+            // === Edit button (redire ct to create_course.html?id=course.id) ===
             const editBtn = document.createElement("button");
             editBtn.textContent = "Edit";
             editBtn.addEventListener("click", (e) => {
@@ -85,11 +90,6 @@ window.addEventListener("DOMContentLoaded", async () => {
             // Add options into dropdown
             menu.appendChild(editBtn);
             menu.appendChild(deleteBtn);
-
-            // Toggle dropdown on 3 dots click
-            menuBtn.addEventListener("click", () => {
-                menu.classList.toggle("show");
-            });
 
             // Close dropdown if clicking outside
             document.addEventListener("click", (e) => {
