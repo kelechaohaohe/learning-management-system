@@ -38,13 +38,30 @@ async function displayClassrooms() {
         <p><strong>Start Date:</strong> ${classroom.start_date}</p>
         <p><strong>Duration:</strong> ${classroom.duration} week${classroom.duration > 1 ? "s" : ""}</p>
       `;
+
+      classroomDiv.addEventListener("click", (e) => {
+        // Ignore clicks on dots/edit/delete buttons
+        if (
+          e.target.classList.contains("dots-btn") ||
+          e.target.classList.contains("edit-btn") ||
+          e.target.classList.contains("delete-btn")
+        ) {
+          return;
+        }
+        localStorage.setItem("viewClassroomId", classroom.classroom_id);
+        window.location.href = "../ClassroomDetails/classroom_detail.html";
+      });
+
       classroomsContainer.appendChild(classroomDiv);
     });
+  } else {
+    noClassroomMsg.style.display = "block";
   }
 }
 
 // Handle clicks (dots menu, edit, delete)
 document.addEventListener("click", async (e) => {
+  
   if (e.target.classList.contains("dots-btn")) {
     const menu = e.target.nextElementSibling;
     menu.style.display = menu.style.display === "flex" ? "none" : "flex";
