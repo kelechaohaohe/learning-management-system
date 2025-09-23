@@ -12,6 +12,25 @@ header {
     padding: 30px;
 }
 
+.btn-secondary {
+  background-color: #ccc;
+  color: black;
+  padding: 10px 20px;
+  text-decoration: none;
+  margin: 5px;
+  font-weight: bold;
+}
+
+.form-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.btn-secondary:hover {
+  background-color: #999;
+}
+
 h1 {
     margin: 0;
     color: white;
@@ -75,8 +94,6 @@ label {
 .radio-inline input[type="radio"] {
   margin: 0;
 }
-
-
 
 input, textarea, select {
     width: 70%;         
