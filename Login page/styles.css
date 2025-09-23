@@ -845,3 +845,51 @@ body.lesson-detail-page {
   opacity: 0.6;            
   pointer-events: none;     
 }
+
+/* Student List Container */
+#student-list-box {
+  margin-top: 40px;
+  width: 90%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#student-list-box h2 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  color: #333;
+  text-align: center;
+}
+
+#student-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 0;
+  list-style: none;
+  justify-content: center;
+}
+
+#student-list li {
+  background-color: #fff;
+  padding: 15px 20px;
+  border-radius: 12px;
+  min-width: 220px;
+  max-width: 250px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: default;
+}
+
+#student-list li strong {
+  display: block;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+  color: #111;
+}
+
+#student-list li small {
+  color: #666;
+  font-size: 0.9rem;
+}
