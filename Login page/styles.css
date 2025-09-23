@@ -810,3 +810,38 @@ body.lesson-detail-page {
   font-size: 2rem;
   padding: 3px;
 }
+
+
+.done-box {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.done-box input[type="checkbox"] {
+  display: none;
+}
+
+.done-box label {
+  padding: 6px 10px;
+  border: 1px solid #888;
+  border-radius: 6px;
+  background: #f3f3f3;
+  user-select: none;
+}
+
+.done-box input[type="checkbox"]:checked + label {
+  background: #056608;
+  color: white;
+  border-color: #065d09;
+}
+
+.lock-icon {
+  font-size: 40px;        
+  margin-left: 10px;     
+  color: #888;             
+}
+.lesson-link.locked {
+  opacity: 0.6;            
+  pointer-events: none;     
+}

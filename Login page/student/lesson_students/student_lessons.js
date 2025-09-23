@@ -44,9 +44,9 @@ async function loadLessons() {
   }
 
   const { data: lessons, error: lessonsError } = await supabase
-    .from("lessons")
-    .select("id, title, description")
-    .in("id", lessonIds);
+  .from("lessons")
+  .select("id, title, description, completed_by, prerequisites")  
+  .in("id", lessonIds);
 
   if (lessonsError) {
     lessonsContainer.textContent = "Error loading lessons.";
@@ -54,15 +54,88 @@ async function loadLessons() {
     return;
   }
 
-  lessons.forEach((lesson) => {
-  lessonsContainer.innerHTML += `
-    <a href="individual_lessons.html?lessonId=${lesson.id}" class="lesson-link">
-      <div class="lesson-card">
+const user = JSON.parse(localStorage.getItem("loggedInUser"));
+const studentEmail = user?.email;
+const norm = (s) => (typeof s === "string" ? s.trim().toLowerCase() : "");
+
+lessons.forEach((lesson) => {
+  const completedList = Array.isArray(lesson.completed_by) ? lesson.completed_by : [];
+  const isDone = studentEmail && completedList.map(norm).includes(norm(studentEmail));
+
+
+const prereqs = Array.isArray(lesson.prerequisites) ? lesson.prerequisites : [];
+const canAccess = prereqs.every(preId => {
+  const preLesson = lessons.find(l => l.id === preId);
+  if (!preLesson) return false; 
+  const preCompleted = Array.isArray(preLesson.completed_by) ? preLesson.completed_by : [];
+  return studentEmail && preCompleted.map(norm).includes(norm(studentEmail));
+});
+
+lessonsContainer.innerHTML += `
+  <div class="lesson-card" data-lesson-id="${lesson.id}">
+    <a href="${canAccess ? `individual_lessons.html?lessonId=${lesson.id}` : '#'}"
+       class="lesson-link ${canAccess ? '' : 'locked'}"
+       style="flex:1; text-decoration:none; color:inherit; display:flex; align-items:center; justify-content:space-between;">
+      <div>
         <h3>${lesson.title}</h3>
         <p>${lesson.description || "No description"}</p>
       </div>
+      ${!canAccess ? `<span class="lock-icon">🔒</span>` : ''}
     </a>
-  `;
+    <div class="done-box">
+<input type="checkbox" id="done-${lesson.id}" 
+       ${isDone ? "checked" : ""} 
+       ${canAccess ? "" : "disabled"}>      <label for="done-${lesson.id}">${isDone ? "Done" : "Mark as done"}</label>
+    </div>
+  </div>
+`;
 });
 
+
+lessonsContainer.addEventListener("change", async (e) => {
+  if (!e.target.matches('input[type="checkbox"]')) return;
+
+  const checkbox = e.target;
+  const lessonCard = checkbox.closest(".lesson-card");
+  const lessonId = lessonCard.dataset.lessonId;
+  const label = checkbox.nextElementSibling;
+  const checked = checkbox.checked;
+
+  
+  checkbox.disabled = true;
+
+  try {
+    const { data: lessonRow, error } = await supabase
+      .from("lessons")
+      .select("completed_by")
+      .eq("id", lessonId)
+      .single();
+
+    if (error) throw error;
+
+    const current = Array.isArray(lessonRow.completed_by) ? lessonRow.completed_by : [];
+    let updated;
+    if (checked) {
+      updated = current.includes(studentEmail) ? current : [...current, studentEmail];
+    } else {
+      updated = current.filter((e) => e !== studentEmail);
+    }
+
+    const { error: updateErr } = await supabase
+      .from("lessons")
+      .update({ completed_by: updated })
+      .eq("id", lessonId);
+
+    if (updateErr) throw updateErr;
+
+    label.textContent = checked ? "Done" : "Mark as done";
+
+  } catch (err) {
+    console.error("Error updating completed_by:", err);
+    checkbox.checked = !checked;
+    alert("Could not update completion. Check console.");
+  } finally {
+    checkbox.disabled = false;
+  }
+});
 }
