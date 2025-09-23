@@ -78,15 +78,17 @@ async function loadTeachers() {
     return;
   }
 
-  
-  const teacherSelect = document.getElementById("teacher");
-  teacherSelect.innerHTML = '<option value="">-- Choose a teacher --</option>';
+  const teacherSelect = document.getElementById("owner");
 
+  // Always reset with a disabled placeholder
+  teacherSelect.innerHTML = '<option value="" disabled selected>-- Choose owner of classroom --</option>';
+
+  // Add instructors as options
   teachers.forEach(t => {
     const fullName = `${t.firstName} ${t.lastName}`;
     const opt = document.createElement("option");
     opt.value = t.email;
-    opt.textContent = `${fullName} (${t.email})`;
+    opt.textContent = fullName;
     teacherSelect.appendChild(opt);
   });
 }
@@ -228,18 +230,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     // fetch classroom if editing
     if (editId) {
       await loadClassroomForEdit(editId);
-    }
-
-    // Prefill owner if instructor
-    const user = JSON.parse(localStorage.getItem("loggedInUser"));
-    if (user && user.role === "instructor") {
-      document.getElementById("owner").value = `${user.firstName} ${user.lastName}`;
+    } else {
+      
+      const user = JSON.parse(localStorage.getItem("loggedInUser"));
+      if (user && user.role === "instructor") {
+        document.getElementById("owner").value = user.email;
+      }
     }
   } catch (err) {
     console.error("Error during page load:", err);
   }
-});
-
-document.querySelector(".cancel-link").addEventListener("click", (e) => {
-  window.history.back(); // go back to previous page
 });
