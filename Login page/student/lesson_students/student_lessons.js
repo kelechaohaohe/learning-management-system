@@ -129,6 +129,7 @@ lessonsContainer.addEventListener("change", async (e) => {
     if (updateErr) throw updateErr;
 
     label.textContent = checked ? "Done" : "Mark as done";
+    window.location.reload();
 
   } catch (err) {
     console.error("Error updating completed_by:", err);
