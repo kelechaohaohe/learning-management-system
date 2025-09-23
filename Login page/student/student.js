@@ -79,5 +79,44 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
       </div>
     `;
   }
+
+})();
+(async () => {
+  const container = document.getElementById("course-status");
+  const user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+  const { data, error } = await supabase
+    .from("courses")
+    .select("id, owner, lesson_ids, Students_Enrolled, description")
+    .contains("Students_Enrolled", JSON.stringify([user.email]));
+
+  if (error) {
+    console.error("Error checking enrollment:", error);
+    container.textContent = "Error loading course info.";
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    container.innerHTML = `
+      <div class="enroll-box">
+        <h2>You are not enrolled in any course.</h2>
+        <a href="./course_enrol/course_enrol.html" class="button">Enroll in a Course</a>
+      </div>
+    `;
+  } else {
+    const c = data[0];   
+    container.innerHTML = `
+      <div class="course-box" id="course-card" style="cursor:pointer">
+        <h2>Your Course</h2>
+        <p><strong>${c.id}</strong></p>
+        <p>Owner: ${c.owner}</p>
+        <small>Click to view lessons</small>
+      </div>
+    `;
+
+    document.getElementById("course-card").addEventListener("click", () => {
+      window.location.href = `./lesson_students/student_lessons.html?courseId=${encodeURIComponent(c.id)}`;
+    });
+  }
 })();
 
