@@ -34,26 +34,37 @@ async function loadStudents(courseId) {
 }
 
 async function loadLessons() {
-  const { data: lessons, error } = await supabase
-    .from("lessons")
-    .select("id, title");  // adjust column names
+  const lessonContainer = document.getElementById("lessonContainer");
+  lessonContainer.innerHTML = "";
 
-  if (error) {
-    console.error("Error fetching lessons:", error);
-    return;
+  try {
+    const { data: lessons, error } = await supabase
+      .from("lessons")
+      .select("id, title");
+
+    if (error) throw error;
+
+    lessons.forEach((lesson) => {
+      const wrapper = document.createElement("div");
+      wrapper.classList.add("lesson-box");
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.id = `lesson-${lesson.id}`;
+      checkbox.value = lesson.id;
+
+      const label = document.createElement("label");
+      label.htmlFor = checkbox.id;
+      label.textContent = lesson.title;
+
+      wrapper.appendChild(checkbox);
+      wrapper.appendChild(label);
+      lessonContainer.appendChild(wrapper);
+    });
+  } catch (err) {
+    console.error("Error loading lessons:", err);
   }
-
-  const lessonSelect = document.getElementById("lesson");
-  lessonSelect.innerHTML = '<option value="">-- Choose a lesson --</option>';
-
-  lessons.forEach(l => {
-    const opt = document.createElement("option");
-    opt.value = l.id;
-    opt.textContent = l.title;
-    lessonSelect.appendChild(opt);
-  });
 }
-
 async function loadTeachers() {
   const { data: teachers, error } = await supabase
     .from("users")
@@ -81,38 +92,33 @@ async function loadTeachers() {
 document.getElementById("classroomForm").addEventListener("submit", async (event) => {
     event.preventDefault()
 
-    const startDate1 = new Date(document.getElementById("startDate").value);
-    const endDate1 = new Date(document.getElementById("endDate").value);
-
-    // ✅ Check that end date is after start date
-    if (endDate1 <= startDate1) {
-        alert("End date must be later than Start date!");
-        return;
-    }
-
     const classroomID = document.getElementById("classroomID").value;
-    const lesson = document.getElementById("lesson").value;
-    const owner = document.getElementById("owner").value;
+    const lessons = Array.from(
+      document.querySelectorAll("#lessonContainer input[type=checkbox]:checked")
+    ).map(cb => cb.value);
     const startDate = document.getElementById("startDate").value;
-    const endDate = document.getElementById("endDate").value;
     const duration = parseInt(document.getElementById("duration").value);
     const students = Array.from(
         document.querySelectorAll("#students-container input[type=checkbox]:checked")
     ).map(cb => cb.value);
     const teacher = document.getElementById("teacher").value;
 
+    let owner = document.getElementById("owner").value;
+    if (teacher) {
+      owner = teacher;  // now works fine
+      }
+
     const { data, error } = await supabase
         .from("classrooms")
         .insert([
             {
                 classroom_id: classroomID,
-                lesson: lesson,
+                lessons: lessons,
                 owner: owner,
                 start_date: startDate,
-                end_date: endDate,
+                duration: duration,
                 duration: duration,
                 students: students,          // single student
-                teacher: teacher,
             }
         ]);
 
@@ -131,4 +137,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     await loadStudents();
     await loadTeachers();
     await loadLessons();
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user && user.role === "instructor") {
+    document.getElementById("owner").value = `${user.firstName} ${user.lastName}`;
+  }
+});
+
+document.querySelector(".cancel-link").addEventListener("click", (e) => {
+  e.preventDefault(); // stop default navigation
+  window.history.back(); // go back to previous page
 });

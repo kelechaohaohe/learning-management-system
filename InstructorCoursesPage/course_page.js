@@ -30,6 +30,12 @@ window.addEventListener("DOMContentLoaded", async () => {
             `;
             coursesContainer.appendChild(div);
 
+            // === Make whole card clickable (except menu buttons) ===
+            div.addEventListener("click", () => {
+                localStorage.setItem("viewCourseId", course.id);
+                window.location.href = "../CourseDetails/course_detail.html";
+            });
+
             const menuWrapper = document.createElement("div");
             menuWrapper.classList.add("menu-wrapper");
 
@@ -45,7 +51,8 @@ window.addEventListener("DOMContentLoaded", async () => {
             // === Edit button (redirect to create_course.html?id=course.id) ===
             const editBtn = document.createElement("button");
             editBtn.textContent = "Edit";
-            editBtn.addEventListener("click", () => {
+            editBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
                 window.location.href = `../CreateCourse/create_course.html?id=${course.id}`;
             });
 
@@ -53,7 +60,8 @@ window.addEventListener("DOMContentLoaded", async () => {
             const deleteBtn = document.createElement("button");
             deleteBtn.textContent = "Delete";
             deleteBtn.style.marginLeft = "10px";
-            deleteBtn.addEventListener("click", async () => {
+            deleteBtn.addEventListener("click", async (e) => {
+                e.stopPropagation();
                 if (!confirm(`Are you sure you want to delete course "${course.id}"?`)) return;
                 try {
                     const { error: deleteError } = await supabase

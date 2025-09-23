@@ -30,11 +30,33 @@
     </header>
 
     <h1>Instructor Dashboard</h1>
-  <p id = "welcome-message"></p>
+    <p id = "welcome-message"></p>
+    <main class="dashboard-cards">
+      <!-- Classroom Card -->
+      <div class="dash-card">
+        <h2>Classrooms</h2>
+        <p>Manage and view your classrooms here.</p>
+        <a href="../../InstructorClassroomPage/classroomPage.html" class="button">View Classrooms</a>
+      </div>
+
+      <!-- Courses Card -->
+      <div class="dash-card">
+        <h2>Courses</h2>
+        <p>View and manage all your courses.</p>
+        <a href="../../InstructorCoursesPage/course_page.html" class="button">View Courses</a>
+      </div>
+
+      <!-- Lessons Card -->
+      <div class="dash-card">
+        <h2>Lessons</h2>
+        <p>Organize and edit your lessons.</p>
+        <a href="../../InstructorLessonsPage/lesson_page.html" class="button">View Lessons</a>
+      </div>
+    </main>
   <center><div id = "course-box1" class = "course-box1">
 
-  <h2>Your Courses</h2>
-  <div id="course-status" class="course-list"></div>
+  <!-- <h2>Your Courses</h2>
+  <div id="course-status" class="course-list"></div> -->
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script>
@@ -44,14 +66,6 @@
   </script>
   </div>
   </center>
-
-  <div class = "dashboard-links">
-    <a href="#" class="button disabled">View Classrooms</a>
-    <a href="../../InstructorCoursesPage/course_page.html" class="button" id="course_pageBtn">View Courses</a>
-    <a href = "../../InstructorLessonsPage/lesson_page.html" class = "button" id = "lesson_pageBtn">View Lessons</a>
-    
-  </div>
-
 
   <script src = "instructor.js"></script>
 
