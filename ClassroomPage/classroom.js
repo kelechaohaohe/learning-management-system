@@ -6,10 +6,15 @@ const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const studentsContainer = document.getElementById("students-container");
 const teacherSelect = document.getElementById("teacher");
 
+function getQueryParam(param) {
+  const urlParams = new URLSearchParams(window.location.search);
+  return urlParams.get(param);
+}
+const editId = getQueryParam("id");
 // -------------------------
 // 2. Load Students from DB
 // -------------------------
-async function loadStudents(courseId) {
+async function loadStudents() {
   const { data: students, error } = await supabase
     .from("users")
     .select("firstName, lastName, email")
@@ -34,37 +39,34 @@ async function loadStudents(courseId) {
 }
 
 async function loadLessons() {
-  const lessonContainer = document.getElementById("lessonContainer");
-  lessonContainer.innerHTML = "";
-
-  try {
-    const { data: lessons, error } = await supabase
-      .from("lessons")
-      .select("id, title");
-
-    if (error) throw error;
-
-    lessons.forEach((lesson) => {
-      const wrapper = document.createElement("div");
-      wrapper.classList.add("lesson-box");
-
-      const checkbox = document.createElement("input");
-      checkbox.type = "checkbox";
-      checkbox.id = `lesson-${lesson.id}`;
-      checkbox.value = lesson.id;
-
-      const label = document.createElement("label");
-      label.htmlFor = checkbox.id;
-      label.textContent = lesson.title;
-
-      wrapper.appendChild(checkbox);
-      wrapper.appendChild(label);
-      lessonContainer.appendChild(wrapper);
-    });
-  } catch (err) {
-    console.error("Error loading lessons:", err);
+  const { data: lessons, error } = await supabase.from("lessons").select("*");
+  if (error) {
+    console.error("Error fetching lessons:", error);
+    return;
   }
+
+  const container = document.getElementById("lessonContainer");
+  container.innerHTML = ""; // clear old
+
+  lessons.forEach(lesson => {
+    const box = document.createElement("div");
+    box.classList.add("lesson-box");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.id = `lesson-${lesson.id}`;
+    checkbox.value = lesson.id; 
+
+    const label = document.createElement("label");
+    label.setAttribute("for", checkbox.id);
+    label.textContent = lesson.title; 
+
+    box.appendChild(checkbox);
+    box.appendChild(label);
+    container.appendChild(box);
+  });
 }
+
 async function loadTeachers() {
   const { data: teachers, error } = await supabase
     .from("users")
@@ -89,6 +91,70 @@ async function loadTeachers() {
   });
 }
 
+// -------------------------
+// Load classroom if editing
+// -------------------------
+async function loadClassroomForEdit(editId) {
+  const submitBtn = document.querySelector("#classroomForm button[type=submit]");
+  const { data, error } = await supabase
+    .from("classrooms")
+    .select("*")
+    .eq("id", editId)
+    .single();
+
+  if (error) {
+    console.error("Error fetching classroom:", error);
+    return;
+  }
+
+  // Prefill inputs
+  document.getElementById("classroomID").value = data.classroom_id;
+  document.getElementById("startDate").value = data.start_date;
+  document.getElementById("duration").value = data.duration;
+  document.getElementById("owner").value = data.owner;
+
+  // Prefill lessons
+  let lessonIds = [];
+
+  // Handle both string and array cases
+  if (Array.isArray(data.lessons)) {
+    lessonIds = data.lessons;
+  } else if (typeof data.lessons === "string") {
+    try {
+      lessonIds = JSON.parse(data.lessons);
+    } catch (e) {
+      console.error("Error parsing lessons string:", data.lessons, e);
+    }
+  }
+
+  console.log("Prefilling lessons:", lessonIds);
+
+  lessonIds.forEach(lessonId => {
+    const cb = document.getElementById(`lesson-${lessonId}`);
+    if (cb) {
+      cb.checked = true;
+    } else {
+      console.warn("Checkbox not found for lesson:", lessonId);
+    }
+  });
+
+  // Prefill students
+  if (Array.isArray(data.students)) {
+    data.students.forEach((studentEmail) => {
+      const cb = document.getElementById(`student-${studentEmail}`);
+      if (cb) cb.checked = true;
+    });
+  }
+
+  // Prefill teacher
+  if (data.owner) {
+    teacherSelect.value = data.owner;
+  }
+
+  // Change button text
+  submitBtn.textContent = "Update Classroom";
+}
+
 document.getElementById("classroomForm").addEventListener("submit", async (event) => {
     event.preventDefault()
 
@@ -106,27 +172,43 @@ document.getElementById("classroomForm").addEventListener("submit", async (event
     let owner = document.getElementById("owner").value;
     if (teacher) {
       owner = teacher;  // now works fine
-      }
-
-    const { data, error } = await supabase
+    }
+    
+    let result;
+    if (editId) {
+      // 🔹 UPDATE if editing
+      result = await supabase
         .from("classrooms")
-        .insert([
-            {
-                classroom_id: classroomID,
-                lessons: lessons,
-                owner: owner,
-                start_date: startDate,
-                duration: duration,
-                duration: duration,
-                students: students,          // single student
-            }
-        ]);
-
+        .update({
+          classroom_id: classroomID,
+          lessons,
+          owner,
+          start_date: startDate,
+          duration,
+          students
+        })
+        .eq("id", editId);  // match by primary key
+    } else {
+      result = await supabase
+          .from("classrooms")
+          .insert([
+              {
+                  classroom_id: classroomID,
+                  lessons: lessons,
+                  owner: owner,
+                  start_date: startDate,
+                  duration: duration,
+                  students: students,          // single student
+              }
+          ]);
+      }
+    const { data, error } = result;
+    
     if (error) {
         alert("Error creating classroom: " + error.message);
         console.error(error);
     } else {
-        alert("Classroom created successfully!");
+        alert(editId? "Classroom updates successfully!" : "Classroom created successfully!");
         console.log(data);
         // redirect to classroom list page
         window.location.href = "../InstructorClassroomPage/classroomPage.html";
@@ -134,12 +216,27 @@ document.getElementById("classroomForm").addEventListener("submit", async (event
 });
 
 document.addEventListener("DOMContentLoaded", async () => {
-    await loadStudents();
-    await loadTeachers();
-    await loadLessons();
+  try {
+    // Run in parallel
+    await Promise.all([
+      loadStudents(),
+      loadTeachers(),
+      loadLessons()
+    ]);
+
+    // Only after lessons/students/teachers are loaded,
+    // fetch classroom if editing
+    if (editId) {
+      await loadClassroomForEdit(editId);
+    }
+
+    // Prefill owner if instructor
     const user = JSON.parse(localStorage.getItem("loggedInUser"));
     if (user && user.role === "instructor") {
-    document.getElementById("owner").value = `${user.firstName} ${user.lastName}`;
+      document.getElementById("owner").value = `${user.firstName} ${user.lastName}`;
+    }
+  } catch (err) {
+    console.error("Error during page load:", err);
   }
 });
 

@@ -14,9 +14,11 @@ async function fetchClassrooms() {
 // Display classrooms in the container
 async function displayClassrooms() {
   const classrooms = await fetchClassrooms();
+  const noClassroomMsg = document.getElementById("no-classroom-msg")
   classroomsContainer.innerHTML = "";
 
   if (classrooms.length > 0) {
+    noClassroomMsg.style.display = "none";
     classrooms.forEach((classroom) => {
       const classroomDiv = document.createElement("div");
       classroomDiv.classList.add("card");
@@ -38,8 +40,6 @@ async function displayClassrooms() {
       `;
       classroomsContainer.appendChild(classroomDiv);
     });
-  } else {
-    classroomsContainer.innerHTML = "<p>No classrooms yet. Click below to create one.</p>";
   }
 }
 
@@ -66,16 +66,9 @@ document.addEventListener("click", async (e) => {
   // Edit classroom
   if (e.target.classList.contains("edit-btn")) {
     const classroomId = e.target.getAttribute("data-id");
-    localStorage.setItem("editClassroomId", classroomId);
-    window.location.href = "../ClassroomPage/classroom_page.html";
+    window.location.href = `../ClassroomPage/classroom_page.html?id=${classroomId}`;
   }
 });
 
 // Initial load
 displayClassrooms();
-
-// Create new classroom
-createClassroomButton.addEventListener("click", () => {
-  localStorage.removeItem("editClassroomId");
-  window.location.href = "../CreateClassroom/create_classroom.html";
-});
