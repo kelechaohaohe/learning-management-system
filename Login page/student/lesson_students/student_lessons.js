@@ -15,6 +15,8 @@ if (!courseId) {
   lessonsContainer.textContent = "Missing courseId in URL.";
 } else {
   loadLessons();
+
+
 }
 
 async function loadLessons() {
@@ -52,17 +54,15 @@ async function loadLessons() {
     return;
   }
 
-  // show lessons
-  lessonsContainer.innerHTML = lessons
-    .map(
-      (l) => `
-      <div id="lessons-container">
+  lessons.forEach((lesson) => {
+  lessonsContainer.innerHTML += `
+    <a href="individual_lessons.html?lessonId=${lesson.id}" class="lesson-link">
       <div class="lesson-card">
-        <h3>${l.title}</h3>
-        <p>${l.description || "No description"}</p>
-        </div>
-      </div>`
-      
-    )
-    .join("");
+        <h3>${lesson.title}</h3>
+        <p>${lesson.description || "No description"}</p>
+      </div>
+    </a>
+  `;
+});
+
 }

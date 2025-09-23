@@ -751,3 +751,8 @@ a{
   color: #09244d;
   margin: 0 0 0.5rem 0;
 }
+
+  .lesson-link {
+  text-decoration: none;
+  color: inherit;
+  display: block; }
