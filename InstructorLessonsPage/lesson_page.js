@@ -33,8 +33,16 @@ async function displayLessons(){
         <p><strong>Credit Points:</strong> ${lesson.creditPoints}</p>
         <p><strong>Owner:</strong> ${lesson.owner}</p>
     `;
-                lessonsContainer.appendChild(lessonDiv);
-            });
+    // Make entire card clickable except the menu buttons
+    lessonDiv.addEventListener("click", (e) => {
+        if (!e.target.closest(".dots-container")) {
+            localStorage.setItem("viewLessonId", lesson.id);
+            window.location.href = "../LessonDetails/lesson_detail.html";
+        }
+    });
+
+    lessonsContainer.appendChild(lessonDiv);
+});
     }else {
         lessonsContainer.innerHTML = "<p>No lessons yet. Click below to create one.</p>";
     }
@@ -42,6 +50,7 @@ async function displayLessons(){
 }
 
 document.addEventListener("click", async(e) => {
+    // Toggle dropdown menu
     if (e.target.classList.contains("dots-btn")) {
         const menu = e.target.nextElementSibling; 
         menu.style.display = menu.style.display === "flex" ? "none" : "flex";
