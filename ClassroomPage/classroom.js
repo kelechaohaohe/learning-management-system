@@ -144,6 +144,5 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 
 document.querySelector(".cancel-link").addEventListener("click", (e) => {
-  e.preventDefault(); // stop default navigation
   window.history.back(); // go back to previous page
 });

@@ -15,7 +15,7 @@
 
 <form id="classroomForm">
     <div class="form-header">
-        <a href="#" class="btn-secondary cancel-link">Cancel</a>
+        <a href="../InstructorClassroomPage/classroomPage.html" class="btn-secondary cancel-link">Cancel</a>
     </div>
 
     <div class="row">
@@ -26,10 +26,13 @@
             </div>
 
             <div class="form-group">
-                <label for="lessonContainer">Select Lesson</label>
-                <!-- Container where JS will render checkboxes -->
-                <div id="lessonContainer" class="lesson-boxes"></div>
-              </div>
+                <fieldset>
+                    <legend>Select Lesson</legend>
+                    <div id="lessonContainer">
+
+                    </div>
+                </fieldset>
+            </div>
 
             <div class="form-group">
                 <label for="owner">Owner of Classroom</label>
@@ -38,60 +41,40 @@
         </div>
 
 
-            <div class="column">
-                <div class="form-group">
-                    <label for="startDate">Start Date</label>
-                    <input type="date" id="startDate" name="startDate" required>
-                </div>
+        <div class="column">
+            <div class="form-group">
+                <label for="startDate">Start Date</label>
+                <input type="date" id="startDate" name="startDate" required>
+            </div>
 
-                <div class="form-group">
-                    <label for="duration">Duration (weeks)</label>
-                    <input type="number" id="duration" name="duration" min="1" required>
-                </div>
+            <div class="form-group">
+                <label for="duration">Duration (weeks)</label>
+                <input type="number" id="duration" name="duration" min="1" required>
             </div>
         </div>
+    </div>
 
-        <div class="row">
-            <div class="column">
-                <div class="form-group">
-                    <fieldset>
-                        <legend>Assign Students</legend>
-                        <div id="students-container">
-                            <div class="student-box">
-                                <input type="checkbox" id="student1" value="student1">
-                                <label for="student1">Student 1</label>
-                            </div>
-                            <div class="student-box">
-                                <input type="checkbox" id="student2" value="student2">
-                                <label for="student2">Student 2</label>
-                            </div>
-                        </div>
-                    </fieldset>
+        <div class="form-group">
+            <fieldset>
+                <legend>Assign Students</legend>
+                <div id="students-container">
+                    <div class="student-box">
+                        <input type="checkbox" id="student1" value="student1">
+                        <label for="student1">Student 1</label>
+                    </div>
+                    <div class="student-box">
+                        <input type="checkbox" id="student2" value="student2">
+                        <label for="student2">Student 2</label>
+                    </div>
                 </div>
-            </div>
-        </div>
-
-            <div class="column">
-                <div class="form-group">
-                    <label for="teacher">Assign Teacher</label>
-                    <select id="teacher" name="teacher" >
-                        <!-- This default option will be replaced dynamically by JS -->
-                        <option value="">-- Choose a teacher --</option>
-                    </select>
-                </div>
-            </div>
+            </fieldset>
         </div>
 
         <div class="form-group">
-            <label for="supervisorGrading">Supervisor Grading</label>
-            <select id="supervisorGrading" name="supervisorGrading" required>
-                <option value="">-- Select grade --</option>
-                <option value="enabled">A</option>
-                <option value="enabled">B</option>
-                <option value="enabled">C</option>
-                <option value="enabled">D</option>
-                <option value="enabled">E</option>
-                <option value="enabled">Fail</option>
+            <label for="teacher">Assign Teacher</label>
+            <select id="teacher" name="teacher" >
+                <!-- This default option will be replaced dynamically by JS -->
+                <option value="">-- Choose a teacher --</option>
             </select>
         </div>
 

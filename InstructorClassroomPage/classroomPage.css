@@ -97,3 +97,37 @@ h1 {
 .center-button .button:hover {
     background-color: #061a38;
 }
+
+.dots-btn {
+    font-size: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.dots-container {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.menu-content {
+    display: none;
+    position: absolute;
+    top: 25px;
+    right: 0;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.menu-content button {
+    padding: 5px 10px;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: none;
+    cursor: pointer;
+}

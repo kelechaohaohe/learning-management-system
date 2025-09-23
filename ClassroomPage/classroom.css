@@ -5,453 +5,6 @@ body {
     color: #333;
 }
 
-.login-page header {
-    color: white;
-    background-color: #09244d;
-    font-weight: bold;
-    padding: 30px;
-}
-
-.login-page h1 {
-    margin: 0;
-    color: white;
-    padding: 30px;
-    text-align: center;
-    background-color: #09244d;
-    font-weight: bold;
-    font-size: 50px;
-}
-
-.login-page form {
-    background-color: white;
-    max-width: 500px;
-    margin: 50px auto;
-    padding: 30px;
-    border-width: 12px;
-    box-shadow: 0 6px 20px rgb(76, 76, 77);
-    
-}
-
-.form-group {
-    margin-bottom: 20px;
-}
-
-p {
-    text-align: center;
-    font-size: 30px;
-    font-weight: bold;
-    margin-bottom: 50px;
-}
-
-label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: 600;
-    color: #000000;
-    text-align: center;   
-}
-
-input, textarea, select {
-    width: 70%;         
-    padding: 8px;
-    font-size: inherit;
-    display: block;     
-    margin: 0 auto;    
-}
-
-.login-page button {
-    display: block;
-    width: 95%;
-    padding: 14px;
-    background-color: #123261;
-    color: white;
-    font-size: 20px;
-    font-weight: bold;
-    border: none;
-    border-radius: 8px;
-    margin: 6px;
-}
-
-.button {
-    display: inline-block;
-    padding: 10px 20px;
-    background-color: #007bff;
-    color: white;
-    text-decoration: none;
-    border-radius: 5px;
-    border: none;
-    cursor: pointer;
-    font-family: inherit;
-    margin: 6px;
-    text-align: center;
-}
-
-.button:hover {
-    background-color: #0056b3;
-}
-
-a{
-    text-align: center;
-}
-
-.instructor-dashboard header {
-  color: white;
-  background-color: #09244d;
-  font-weight: bold;
-  padding: 20px 30px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.instructor-dashboard h1 {
-  margin: 0;
-  color: white;
-  padding: 20px;
-  text-align: center;
-  background-color: #09244d;
-  font-weight: bold;
-  font-size: 40px;
-}
-
-.instructor-dashboard .dashboard-links {
-  text-align: center;
-  margin: 40px 0;
-}
-
-.instructor-dashboard .button {
-  display: inline-block;
-  padding: 10px 20px;
-  background-color: #007bff;
-  color: white;
-  text-decoration: none;
-  border-radius: 5px;
-  border: none;
-  cursor: pointer;
-  font-family: inherit;
-  margin: 20px;
-  text-align: center;
-}
-
-.instructor-dashboard .button:hover {
-  background-color: #0056b3;
-}
-
-.instructor-dashboard .user-menu {
-  position: relative;
-  display: inline-block;
-}
-
-.instructor-dashboard .user-btn {
-  background: #09244d;
-  color: white;
-  border: none;
-  cursor: pointer;
-  font-size: 20px;
-  padding: 10px;
-  font-weight: bold;
-  font-family: inherit;
-}
-
-.instructor-dashboard .dropdown-content {
-  display: none;
-  position: absolute;
-  right: 0;
-  background: white;
-  min-width: 220px;
-  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
-  border-radius: 10px;
-  overflow: hidden;
-  z-index: 10;
-  padding: 15px;
-}
-
-.instructor-dashboard .user-info {
-  text-align: left;
-  margin-bottom: 10px;
-}
-
-.instructor-dashboard .user-info strong {
-  display: block;
-  font-size: 16px;
-  font-weight: bold;
-  color: #09244d;
-}
-
-.instructor-dashboard .user-info small {
-  font-size: 14px;
-  color: #666;
-}
-
-.instructor-dashboard .dropdown-content a {
-  border: 1px solid #ddd;
-}
-
-.instructor-dashboard .dropdown-content a:hover {
-  background: #f4f6f9;
-}
-
-.instructor-dashboard .dropdown-content.show {
-  display: block;
-}
-
-.instructor-dashboard .dropdown-btn {
-  width: 100%;
-  background: none;
-  border: none;
-  text-align: left;
-  padding: 10px;
-  font-size: 15px;
-  cursor: pointer;
-  border-radius: 6px;
-  transition: background 0.2s;
-}
-
-.instructor-dashboard .dropdown-btn:hover {
-  background: #f4f6f9;
-}
-
-.register-link {
-    text-align: center;
-    font-size: 18px;
-    margin-top: 20px;
-    font-weight: normal;
-}
-
-.register-link a {
-    color: #007bff;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.register-link a:hover {
-    text-decoration: underline;
-    color: #0056b3;
-}
-
-.student-dashboard header {
-  color: white;
-  background-color: #09244d;
-  font-weight: bold;
-  padding: 20px 30px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.student-dashboard h1 {
-  margin: 0;
-  color: white;
-  padding: 20px;
-  text-align: center;
-  background-color: #09244d;
-  font-weight: bold;
-  font-size: 40px;
-}
-
-.student-dashboard .button {
-  display: inline-block;
-  padding: 10px 20px;
-  background-color: #007bff;
-  color: white;
-  text-decoration: none;
-  border-radius: 5px;
-  border: none;
-  cursor: pointer;
-  font-family: inherit;
-  margin: 20px;
-  text-align: center;
-}
-
-.student-dashboard .button:hover {
-  background-color: #0056b3;
-}
-
-.student-dashboard .user-menu {
-  position: relative;
-  display: inline-block;
-}
-
-.student-dashboard .user-btn {
-  background: #09244d;
-  color: white;
-  border: none;
-  cursor: pointer;
-  font-size: 20px;
-  padding: 10px;
-  font-weight: bold;
-  font-family: inherit;
-}
-
-.student-dashboard .dropdown-content {
-  display: none;
-  position: absolute;
-  right: 0;
-  background: white;
-  min-width: 220px;
-  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
-  border-radius: 10px;
-  overflow: hidden;
-  z-index: 10;
-  padding: 15px;
-}
-
-.student-dashboard .user-info {
-  text-align: left;
-  margin-bottom: 10px;
-}
-
-.student-dashboard .user-info strong {
-  display: block;
-  font-size: 16px;
-  font-weight: bold;
-  color: #09244d;
-}
-
-.student-dashboard .user-info small {
-  font-size: 14px;
-  color: #666;
-}
-
-.student-dashboard .dropdown-content a {
-  border: 1px solid #ddd;
-}
-
-.student-dashboard .dropdown-content a:hover {
-  background: #f4f6f9;
-}
-
-.student-dashboard .dropdown-content.show {
-  display: block;
-}
-
-.student-dashboard .dropdown-btn {
-  width: 100%;
-  background: none;
-  border: none;
-  text-align: left;
-  padding: 10px;
-  font-size: 15px;
-  cursor: pointer;
-  border-radius: 6px;
-  transition: background 0.2s;
-}
-
-.student-dashboard .dropdown-btn:hover {
-  background: #f4f6f9;
-}
-
-.admin-dashboard header {
-  color: white;
-  background-color: #09244d;
-  font-weight: bold;
-  padding: 20px 30px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.admin-dashboard h1 {
-  margin: 0;
-  color: white;
-  padding: 20px;
-  text-align: center;
-  background-color: #09244d;
-  font-weight: bold;
-  font-size: 40px;
-}
-
-.admin-dashboard .button {
-  display: inline-block;
-  padding: 10px 20px;
-  background-color: #007bff;
-  color: white;
-  text-decoration: none;
-  border-radius: 5px;
-  border: none;
-  cursor: pointer;
-  font-family: inherit;
-  margin: 20px;
-  text-align: center;
-}
-
-.admin-dashboard .button:hover {
-  background-color: #0056b3;
-}
-
-.admin-dashboard .user-menu {
-  position: relative;
-  display: inline-block;
-}
-
-.admin-dashboard .user-btn {
-  background: #09244d;
-  color: white;
-  border: none;
-  cursor: pointer;
-  font-size: 20px;
-  padding: 10px;
-  font-weight: bold;
-  font-family: inherit;
-}
-
-.admin-dashboard .dropdown-content {
-  display: none;
-  position: absolute;
-  right: 0;
-  background: white;
-  min-width: 220px;
-  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
-  border-radius: 10px;
-  overflow: hidden;
-  z-index: 10;
-  padding: 15px;
-}
-
-.admin-dashboard .user-info {
-  text-align: left;
-  margin-bottom: 10px;
-}
-
-.admin-dashboard .user-info strong {
-  display: block;
-  font-size: 16px;
-  font-weight: bold;
-  color: #09244d;
-}
-
-.admin-dashboard .user-info small {
-  font-size: 14px;
-  color: #666;
-}
-
-.admin-dashboard .dropdown-content a {
-  border: 1px solid #ddd;
-}
-
-.admin-dashboard .dropdown-content a:hover {
-  background: #f4f6f9;
-}
-
-.admin-dashboard .dropdown-content.show {
-  display: block;
-}
-
-.admin-dashboard .dropdown-btn {
-  width: 100%;
-  background: none;
-  border: none;
-  text-align: left;
-  padding: 10px;
-  font-size: 15px;
-  cursor: pointer;
-  border-radius: 6px;
-  transition: background 0.2s;
-}
-
-.admin-dashboard .dropdown-btn:hover {
-  background: #f4f6f9;
-}
 .create-classroom header {
   color: white;
   background-color: #09244d;
@@ -493,10 +46,11 @@ a{
 }
 
 .create-classroom label {
-  display: block;
-  margin-bottom: 6px;
-  font-weight: bold;
-  color: #09244d;
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #111;
+    padding-left: 3%;
 }
 
 .create-classroom input,
@@ -514,13 +68,16 @@ a{
 }
 
 .create-classroom .btn-primary {
-  background-color: #123261;
-  color: white;
-  padding: 10px 20px;
-  font-weight: bold;
-  border: none;
-  margin: 5px;
-  cursor: pointer;
+    display: block;
+    width: 95%;
+    padding: 14px;
+    background-color: #123261;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    margin: 0 auto 20px; 
 }
 
 .create-classroom .btn-primary:hover {
@@ -535,6 +92,7 @@ a{
   margin: 5px;
   font-weight: bold;
 }
+
 .create-classroom .form-header {
   display: flex;
   justify-content: flex-end;
@@ -571,22 +129,30 @@ a{
     cursor: pointer;
 }
 
+#lessonContainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px 0;
+}
 
+/* Each checkbox wrapper */
+#lessonContainer > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #f4f4f4;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/* Checkbox input spacing */
+#lessonContainer input[type="checkbox"] {
+    width: 1em;
+    height: 1em;
+    margin: 0; 
+    vertical-align: middle;
+    cursor: pointer;
+}
