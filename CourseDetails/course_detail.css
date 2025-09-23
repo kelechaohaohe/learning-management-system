@@ -6,20 +6,21 @@ body {
 }
 
 header {
-    color: white;
-    background-color: #09244d;
-    font-weight: bold;
-    padding: 30px;
+  background-color: #09244d; 
+  color: white;
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  font-weight: bold;
 }
-
+    
 h1 {
-    margin: 0;
-    color: white;
-    padding: 30px;
-    text-align: center;
-    background-color: #09244d;
-    font-weight: bold;
-    font-size: 50px;
+  margin: 0;
+  color: white;
+  padding: 30px;
+  text-align: center;
+  background-color: #09244d;
+  font-weight: bold;
+  font-size: 50px;
 }
 
 .content {

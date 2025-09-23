@@ -6,21 +6,20 @@ body {
 }
 
 header {
-    background-color: #09244d; 
-    color: white;
-    padding: 15px 30px;
-    font-size: 1.2rem;
-    font-weight: bold;
+  background-color: #09244d; 
+  color: white;
+  padding: 30px;
+  font-weight: bold;
 }
     
 h1 {
-    margin: 0;
-    color: white;
-    padding: 30px;
-    text-align: center;
-    background-color: #09244d;
-    font-weight: bold;
-    font-size: 50px;
+  margin: 0;
+  color: white;
+  padding: 30px;
+  text-align: center;
+  background-color: #09244d;
+  font-weight: bold;
+  font-size: 50px;
 }
 
 .content {
@@ -89,20 +88,23 @@ button#createCourseBtn:hover {
 }
 
 .course-header {
-  font-size: 1.5rem;
-  font-weight: bold;
-  margin-bottom: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
 }
 
-.course-card h2 {
-    margin-top: 0;
-    font-size: 1.2rem;
-    color: #123261;
+.course-card h3 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: black;
 }
 
 .course-card p {
-    margin: 6px 0;
-    font-size: 15px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 5px 0;
+  color: black;
 }
 
 .center-button {

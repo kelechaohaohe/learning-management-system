@@ -7,12 +7,21 @@ body {
 }
 
 header {
-    background-color: #09244d; 
-    color: white;
-    padding: 15px 30px;
-    text-align: left;
-    font-size: 1.2rem;
-    font-weight: bold;
+  background-color: #09244d; 
+  color: white;
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+    
+h1 {
+  margin: 0;
+  color: white;
+  padding: 30px;
+  text-align: center;
+  background-color: #09244d;
+  font-weight: bold;
+  font-size: 50px;
 }
 
 form {
@@ -35,13 +44,6 @@ textarea {
     resize: vertical;
     margin: 0 auto 20px; 
     display: block; 
-}
-
-h1 {
-    text-align: center;
-    margin-bottom: 25px;
-    color: #091f40;
-    font-size: 2rem;
 }
 
 .form-group {
@@ -103,6 +105,10 @@ button {
     margin: 0 auto 20px; 
 }
 
+button:hover{
+    background-color: #0b2245;
+}
+
 .button {
     display: inline-block;
     padding: 10px 20px;
@@ -117,23 +123,33 @@ button {
     text-align: center;
 }
 
+.button:hover{
+    background-color: #0056b3;
+}
+
 #courseForm {
     position: relative;
     padding-top: 50px;
 }
 
 .cancel-link {
-    position: absolute;
-    top: 15px;
-    right: 20px;
-    font-size: 16px;
-    color: #000000;
-    text-decoration: underline;
-    cursor: pointer;
+    background-color: #ccc;
+    color: black;
+    padding: 10px 20px;
+    text-decoration: none;
+    margin: 5px;
+    border-radius: 8px;
+    font-weight: bold;
 }
 
 .cancel-link:hover {
-    color: #de6161;
+    background-color: #999;
+}
+
+.form-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
 }
 
 /* Lessons container */
@@ -166,11 +182,26 @@ button {
 }
 
 #description {
-    width: 95%; 
+    width: 100%; 
     display: block;
     margin: 0 auto 20px; 
+    border-radius: 8px;
 }
 
 label[for="description"] {
-    padding-left: 22px; 
+    padding-left: 7px; 
+}
+
+fieldset {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+legend {
+    padding: 0 10px;
+    color: #111;
+    font-family: inherit;
+    text-align: justify;
 }
