@@ -37,20 +37,51 @@ document.addEventListener("DOMContentLoaded", async () => {
       // Fetch lessons using the IDs
       const { data: lessons, error: lessonsError } = await supabase
         .from("lessons")
-        .select("*")
+        .select("id, title, description, creditPoints")
         .in("id", lessonIds);
 
       if (lessonsError) throw lessonsError;
 
       // Create bullet list
       const ul = document.createElement("ul");
+      let totalCredits = 0;
+
       lessons.forEach(lesson => {
         const li = document.createElement("li");
-        li.textContent = lesson.id + (lesson.title ? ` - ${lesson.description}` : "");
+        const link = document.createElement("a");
+        link.href = "#";  // placeholder
+        link.textContent = lesson.id + (lesson.title ? ` - ${lesson.title}` : "");
+        
+        // Make the entire link clickable and fill the li
+        link.style.display = "block";
+        link.style.textDecoration = "none"; 
+        link.style.color = "#09244d"; // adjust to your theme
+        link.style.padding = "5px 0";
+        
+        link.addEventListener("mouseover", () => {
+          link.style.textDecoration = "underline";
+          link.style.cursor = "pointer";
+        });
+        link.addEventListener("mouseout", () => {
+          link.style.textDecoration = "none";
+        });
+        
+        link.addEventListener("click", () => {
+          localStorage.setItem("viewLessonId", lesson.id);
+          localStorage.setItem("cameFrom", "course"); 
+          window.location.href = "../LessonDetails/lesson_detail.html"; // check filename
+          });
+
+        li.appendChild(link);
         ul.appendChild(li);
+        totalCredits += lesson.creditPoints || 0;
       });
 
+
       lessonsList.appendChild(ul);
+
+      // Display total credit points
+      document.getElementById("total-credits").textContent = totalCredits;
     }
 
   } catch (err) {
