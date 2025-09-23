@@ -46,10 +46,11 @@ body {
 }
 
 .create-classroom label {
-  display: block;
-  margin-bottom: 6px;
-  font-weight: bold;
-  color: #09244d;
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #111;
+    padding-left: 3%;
 }
 
 .create-classroom input,
@@ -67,13 +68,16 @@ body {
 }
 
 .create-classroom .btn-primary {
-  background-color: #123261;
-  color: white;
-  padding: 10px 20px;
-  font-weight: bold;
-  border: none;
-  margin: 5px;
-  cursor: pointer;
+    display: block;
+    width: 95%;
+    padding: 14px;
+    background-color: #123261;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    margin: 0 auto 20px; 
 }
 
 .create-classroom .btn-primary:hover {
@@ -88,6 +92,7 @@ body {
   margin: 5px;
   font-weight: bold;
 }
+
 .create-classroom .form-header {
   display: flex;
   justify-content: flex-end;
@@ -124,22 +129,37 @@ body {
     cursor: pointer;
 }
 
+/* .lesson-boxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px 0;
+} */
 
+#lessonContainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px 0;
+}
 
+/* Each checkbox wrapper */
+#lessonContainer > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #f4f4f4;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/* Checkbox input spacing */
+#lessonContainer input[type="checkbox"] {
+    width: 1em;
+    height: 1em;
+    margin: 0; 
+    vertical-align: middle;
+    cursor: pointer;
+}
