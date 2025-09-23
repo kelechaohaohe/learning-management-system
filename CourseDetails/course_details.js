@@ -37,20 +37,27 @@ document.addEventListener("DOMContentLoaded", async () => {
       // Fetch lessons using the IDs
       const { data: lessons, error: lessonsError } = await supabase
         .from("lessons")
-        .select("*")
+        .select("id, title, description, creditPoints")
         .in("id", lessonIds);
 
       if (lessonsError) throw lessonsError;
 
       // Create bullet list
       const ul = document.createElement("ul");
+      let totalCredits = 0;
+      
       lessons.forEach(lesson => {
         const li = document.createElement("li");
         li.textContent = lesson.id + (lesson.title ? ` - ${lesson.description}` : "");
         ul.appendChild(li);
+        totalCredits += lesson.creditPoints || 0;
       });
 
+
       lessonsList.appendChild(ul);
+
+      // Display total credit points
+      document.getElementById("total-credits").textContent = totalCredits;
     }
 
   } catch (err) {

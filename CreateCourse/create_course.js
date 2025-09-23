@@ -49,6 +49,7 @@ window.addEventListener("DOMContentLoaded", async () => {
                 console.error("Error loading course:", courseError);
             } else if (course) {
                 document.getElementById("ID").value = course.id;
+                document.getElementById("title").value = course.title || "";  
                 document.getElementById("owner").value = course.owner;
                 document.getElementById("description").value = course.description || "";
 
@@ -114,6 +115,7 @@ window.addEventListener("DOMContentLoaded", async () => {
 
         const courseData = {
             id: document.getElementById("ID").value,
+            title: document.getElementById("title").value,
             owner: ownerInput.value,
             lesson_ids: selectedLessons,
             description: document.getElementById("description").value

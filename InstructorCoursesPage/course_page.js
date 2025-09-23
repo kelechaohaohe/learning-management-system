@@ -19,15 +19,33 @@ window.addEventListener("DOMContentLoaded", async () => {
             noCoursesMsg.style.display = "none";
         }
 
-        // Render each course
-        courses.forEach(course => {
+        for (const course of courses) {
             const div = document.createElement("div");
             div.classList.add("course-card");
+  
+            let totalCredits = 0;
+            try {
+                const { data: lessons, error: lessonError } = await supabase
+                .from("lessons")
+                .select("creditPoints")
+                .in("id", course.lesson_ids);
+                
+                if (lessonError) throw lessonError;
+                
+                if (lessons && lessons.length > 0) {
+                    totalCredits = lessons.reduce((sum, l) => sum + (l.creditPoints || 0), 0);
+                }
+            } catch (err) {
+                console.error(`Error fetching lessons for course ${course.id}:`, err);
+            }
             div.innerHTML = `
-                <h3>Course ID: ${course.id}</h3>
-                <p><strong>Owner:</strong> ${course.owner}</p>
-                <p><strong>Lessons Contains:</strong> ${course.lesson_ids ? course.lesson_ids.join(", ") : "None"}</p>
-            `;
+                <div class="card-content">
+                     <h2 class="course-title">${course.title || "Untitled Course"}</h2>
+                     <p class="course-id"><strong>ID:</strong> ${course.id}</p>
+                     <p class="course-owner"><strong>Owner:</strong> ${course.owner}</p>
+                     <p class="course-credits"><strong>Total Credit Points:</strong> ${totalCredits}</p>
+                </div>
+                 `;
             coursesContainer.appendChild(div);
 
             // === Make whole card clickable (except menu buttons) ===
@@ -102,7 +120,8 @@ window.addEventListener("DOMContentLoaded", async () => {
             div.appendChild(menuWrapper);
 
             coursesContainer.appendChild(div);
-        });
+        }
+    
         
     } catch (err) {
         console.error("Error fetching courses:", err);
