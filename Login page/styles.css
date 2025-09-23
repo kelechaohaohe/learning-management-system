@@ -756,3 +756,57 @@ a{
   text-decoration: none;
   color: inherit;
   display: block; }
+
+body.lesson-detail-page {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f9fafc;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+.lesson-detail-page header {
+  background-color: #031a35;
+  color: #fff;
+  padding: 20px;
+  text-align: left;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.lesson-detail-page header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+/* Left-aligned compact box for basic info */
+.lesson-basic-info {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+
+  /* size & placement */
+  width:1200px;          /* adjust to taste */
+  margin: 40px auto 10px auto;   
+  padding: 16px 20px;
+
+  /* alignment */
+  text-align: left;      /* ensure text is left aligned */
+}
+
+.lesson-basic-info p {
+  margin: 4px 0;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.lesson-main-details {
+  font-size: 3rem;
+  text-align: center;
+  padding: 1px;
+}
+
+.list-item{
+  font-size: 2rem;
+  padding: 3px;
+}
