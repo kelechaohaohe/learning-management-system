@@ -28,6 +28,15 @@
 
         <div class="column">
             <div class="form-group">
+                <label for="classroomTitle">Classroom Title</label>
+                <input type="text" id="classroomTitle" name="classroomTitle" required>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="column">
+            <div class="form-group">
                 <label for="startDate">Start Date</label>
                 <input type="date" id="startDate" name="startDate" required>
             </div>
@@ -41,22 +50,11 @@
         </div>
     </div>
 
-    <div class="row">
-        <div class="column">
-            <div class="form-group">
-                <label for="owner">Owner of Classroom</label>
-                <input type="text" id="owner" name="owner" required>
-            </div>
-        </div>
-
-        <div class="column">
-            <div class="form-group">
-                <label for="teacher">Assign Teacher</label>
-                <select id="teacher" name="teacher">
-                    <option value="">-- Choose a teacher --</option>
-                </select>
-            </div>
-        </div>
+    <div class="form-group">
+        <label for="owner">Owner of Classroom</label>
+        <select id="owner" name="owner">
+            <option value="">-- Choose owner of classroom --</option>
+        </select>
     </div>
 
     <div class="row">
@@ -90,7 +88,11 @@
         <div class="form-actions">
             <button type="submit" class="btn-primary">Create Classroom</button>
         </div>
-    </form>
+</form>
+
+<center><a href = "../Login page/instructor/instructor.html" class = "button" id = "instructor_pageBtn">Go back to Instructor page</a></center>
+
+    
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="classroom.js"></script>
 </body>
