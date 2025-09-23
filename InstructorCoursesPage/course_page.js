@@ -64,7 +64,6 @@ window.addEventListener("DOMContentLoaded", async () => {
             // === Delete button ===
             const deleteBtn = document.createElement("button");
             deleteBtn.textContent = "Delete";
-            deleteBtn.style.marginLeft = "10px";
             deleteBtn.addEventListener("click", async (e) => {
                 e.stopPropagation();
                 if (!confirm(`Are you sure you want to delete course "${course.id}"?`)) return;
