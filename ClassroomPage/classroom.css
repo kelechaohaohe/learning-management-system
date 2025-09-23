@@ -129,13 +129,6 @@ body {
     cursor: pointer;
 }
 
-/* .lesson-boxes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 10px 0;
-} */
-
 #lessonContainer {
     display: flex;
     flex-wrap: wrap;
