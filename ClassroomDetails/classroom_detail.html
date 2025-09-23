@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Classroom Details</title>
+  <link rel="stylesheet" href="classroom_detail.css">
+</head>
+
+<body>
+    <header>
+        Learning Management System
+    </header>
+
+    <h1>Classroom Details</h1>
+    <main class="content">
+        <h2 id="classroom-title">Title</h2>
+        <div class="classroom-meta">
+            <p><strong>ID:</strong> <span id="classroom-id"></span></p>
+            <p><strong>Description:</strong> <span id="classroom-description"></span></p>
+        </div>
+        <section class="courses-section">
+            <h2>Courses in this Classroom</h2>
+            <div id="courses-list" class="courses-list">
+                <p>No courses yet.</p>
+            </div>
+        </section>
+        <div class="center-button">
+        <a href="../InstructorClassroomsPage/classroom_page.html" class="button">Back to Classrooms</a>
+        </div>
+
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.26.0/dist/umd/supabase.min.js"></script>
+     <script>
+     const SUPABASE_URL = "https://mavdxyhwlfyzyarukwbr.supabase.co";   
+     const SUPABASE_KEY = "eyJhbGciOiJI..."; 
+     const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+     </script>
+     <script src="classroom_details.js"></script>
+
+</body>
+</html>
