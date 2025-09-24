@@ -33,29 +33,31 @@
       titleEl.textContent = lesson.title;
       contentEl.innerHTML = `
         <div class="lesson-basic-info">
+          <p><strong>ID:</strong> ${lesson.id}</p>
+          <p><strong>Prerequisites:</strong> ${
+            Array.isArray(lesson.prerequisites) && lesson.prerequisites.length
+              ? lesson.prerequisites.join(", ")
+              : "None"
+          }</p>
+          <p><strong>Owner:</strong> ${lesson.owner || "Not specified"}</p>
+          <p><strong>Credit Points:</strong> ${lesson.creditPoints || "N/A"}</p>
+          <p><strong>Description:</strong> ${lesson.description || "No description available."}</p>
 
-        <p>ID: ${lesson.id}</p>
-        <p>Prerequisites: ${
-          Array.isArray(lesson.prerequisites) && lesson.prerequisites.length
-            ? lesson.prerequisites.join(", ")
-            : "None"
-        }</p>
-        <p>Owner: ${lesson.owner || "Not specified"}</p>
-        <p>Credit Points:${lesson.creditPoints || "N/A"}</p>
-        <p>Description: ${lesson.description || "No description available."}</p>
-        </div>
-        <div class="lesson-main-details">
+          <div class="lesson-main-details">
+            <p><strong>Assignments</strong></p>
+            ${
+              Array.isArray(lesson.assignments) && lesson.assignments.length
+                ? `<ul>${lesson.assignments.map(a => `<li>${a}</li>`).join("")}</ul>`
+                : "No assignments."
+            }
 
-        <div>Assignments:<br>${
-          Array.isArray(lesson.assignments) && lesson.assignments.length
-            ? lesson.assignments.map(a => `<div class="list-item"><li>${a}</li></div>`).join("")
-            : "No assignments."
-        }</div>
-        <div>Reading List:<br>${
-          Array.isArray(lesson.readingList) && lesson.readingList.length
-            ? lesson.readingList.map(r => `<div class="list-item"><li>${r}</li></div>`).join("")
-            : "No reading list."
-        }</div>
+            <p><strong>Reading List</strong></p>
+            ${
+              Array.isArray(lesson.readingList) && lesson.readingList.length
+                ? `<ul>${lesson.readingList.map(r => `<li>${r}</li>`).join("")}</ul>`
+                : "No reading list."
+            }
+          </div>
         </div>
       `;
     }

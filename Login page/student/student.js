@@ -103,8 +103,7 @@ async function unenroll(courseId,userEmail) {
     const c = data[0];   
     container.innerHTML = `
       <div class="course-box" id="course-card" style="cursor:pointer">
-        <h2>Your Course</h2>
-        <p><strong>${c.id}</strong></p>
+        <p class="course-id"><strong>${c.id}</strong></p>
         <p>Owner: ${c.owner}</p>
         <small>Click to view lessons</small><br>
         
