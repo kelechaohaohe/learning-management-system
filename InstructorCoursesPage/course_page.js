@@ -38,8 +38,11 @@ window.addEventListener("DOMContentLoaded", async () => {
             } catch (err) {
                 console.error(`Error fetching lessons for course ${course.id}:`, err);
             }
+
+            const draftStatus = course["Draft Mode"] ? '<span class="draft-badge">Draft</span>' : '';
             div.innerHTML = `
                 <div class="card-content">
+                    ${draftStatus}
                      <h2 class="course-title">${course.title || "Untitled Course"}</h2>
                      <p class="course-id"><strong>ID:</strong> ${course.id}</p>
                      <p class="course-owner"><strong>Owner:</strong> ${course.owner}</p>
@@ -47,6 +50,33 @@ window.addEventListener("DOMContentLoaded", async () => {
                 </div>
                  `;
             coursesContainer.appendChild(div);
+
+            if (course["Draft Mode"]) {
+                const publishBtn = document.createElement("button");
+                publishBtn.textContent = "Publish";
+                publishBtn.classList.add("publish-btn");
+                div.querySelector(".card-content").appendChild(publishBtn);
+
+                publishBtn.addEventListener("click", async (e) => {
+                    e.stopPropagation();
+                    if (confirm(`Publish course "${course.title}"? This will make it visible to students.`)) {
+                    try {
+                        const { error: publishError } = await supabase
+                            .from("courses")
+                            .update({ "Draft Mode": false })
+                            .eq("id", course.id);
+                        if (publishError) throw publishError;
+
+                        alert(`Course "${course.title}" published!`);
+                        publishBtn.remove();
+                        div.querySelector(".draft-badge").remove();
+                    } catch (err) {
+                        console.error("Error publishing course:", err);
+                        alert("Failed to publish course. See console for details.");
+                    }
+                }
+            });
+            }
 
             // === Make whole card clickable (except menu buttons) ===
             div.addEventListener("click", () => {
