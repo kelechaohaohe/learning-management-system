@@ -94,6 +94,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         const li = document.createElement("li");
         li.textContent = `${lesson.id} - ${lesson.description || ""}`;
         li.style.cursor = "pointer";
+        li.classList.add("lesson-item");
 
         li.addEventListener("click", () => {
           localStorage.setItem("viewLessonId", lesson.id); 
