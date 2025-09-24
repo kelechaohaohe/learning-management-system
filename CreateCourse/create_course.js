@@ -154,7 +154,7 @@ window.addEventListener("DOMContentLoaded", async () => {
                 }
             }
 
-            window.location.href = "../Login page/instructor/instructor.html";
+            window.location.href = "../InstructorCoursesPage/course_page.html";
         } catch (err) {
             console.error("Error creating course:", err);
             alert("Failed to create course. See console for details.");
