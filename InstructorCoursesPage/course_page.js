@@ -51,6 +51,33 @@ window.addEventListener("DOMContentLoaded", async () => {
                  `;
             coursesContainer.appendChild(div);
 
+            if (course["Draft Mode"]) {
+                const publishBtn = document.createElement("button");
+                publishBtn.textContent = "Publish";
+                publishBtn.classList.add("publish-btn");
+                div.querySelector(".card-content").appendChild(publishBtn);
+
+                publishBtn.addEventListener("click", async (e) => {
+                    e.stopPropagation();
+                    if (confirm(`Publish course "${course.title}"? This will make it visible to students.`)) {
+                    try {
+                        const { error: publishError } = await supabase
+                            .from("courses")
+                            .update({ "Draft Mode": false })
+                            .eq("id", course.id);
+                        if (publishError) throw publishError;
+
+                        alert(`Course "${course.title}" published!`);
+                        publishBtn.remove();
+                        div.querySelector(".draft-badge").remove();
+                    } catch (err) {
+                        console.error("Error publishing course:", err);
+                        alert("Failed to publish course. See console for details.");
+                    }
+                }
+            });
+            }
+
             // === Make whole card clickable (except menu buttons) ===
             div.addEventListener("click", () => {
                 localStorage.setItem("viewCourseId", course.id);
