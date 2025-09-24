@@ -69,8 +69,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         link.addEventListener("click", () => {
           localStorage.setItem("viewLessonId", lesson.id);
           localStorage.setItem("cameFrom", "course"); 
-          window.location.href = "../LessonDetails/lesson_detail.html"; // check filename
-          });
+          localStorage.setItem("previousPage", "../CourseDetails/course_detail.html");
+          window.location.href = "../LessonDetails/lesson_detail.html";
+        });
 
         li.appendChild(link);
         ul.appendChild(li);
