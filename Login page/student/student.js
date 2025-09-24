@@ -45,42 +45,37 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
   window.location.href = "../login.html";
 });
 
-(async () => {
-  const container = document.getElementById("course-status");
-  const user = JSON.parse(localStorage.getItem("loggedInUser"));
-
-  const { data, error } = await supabase
+async function unenroll(courseId,userEmail) {
+  const { data: course, error: courseError } = await supabase
     .from("courses")
-    .select("id, owner, lesson_ids, Students_Enrolled, description")
-    .contains("Students_Enrolled", JSON.stringify([user.email]));
+    .select("Students_Enrolled")
+    .eq("id", courseId)
+    .single();
 
-  if (error) {
-    console.error("Error checking enrollment:", error);
-    container.textContent = "Error loading course info.";
+  if (fetchError) {
+    console.error("Error fetching course:", courseError);
+    alert("Failed to unenroll. See console for details.");
     return;
   }
 
-  if (!data || data.length === 0) {
-    // not enrolled in any course, show course enroll
-    container.innerHTML = `
-      <div class="enroll-box">
-        <h2>You are not enrolled in any course.</h2>
-        <a href="./course_enrol/course_enrol.html" class="button">Enroll in a Course</a>
-      </div>
-    `;
-  } else {
-    // only can be on one course 
-    const c = data[0];
-    container.innerHTML = `
-      <div class="course-box">
-        <h2>Your Course</h2>
-        <p><strong>${c.id}</strong></p>
-        <p>Owner: ${c.owner}</p>
-      </div>
-    `;
+  const currentStudents = course.Students_Enrolled || [];
+
+  const updatedStudents = currentStudents.filter(email => email !== userEmail);
+
+  const { error: updateError } = await supabase
+    .from("courses")
+    .update({ Students_Enrolled: updatedStudents })
+    .eq("id", courseId);
+
+  if (updateError) {
+    console.error("Error unenrolling from course:", updateError);
+    alert("Failed to unenroll. See console for details.");
+    return;
   }
 
-})();
+  alert("Successfully unenrolled from course.");
+}
+
 (async () => {
   const container = document.getElementById("course-status");
   const user = JSON.parse(localStorage.getItem("loggedInUser"));
@@ -110,13 +105,22 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
         <h2>Your Course</h2>
         <p><strong>${c.id}</strong></p>
         <p>Owner: ${c.owner}</p>
-        <small>Click to view lessons</small>
+        <small>Click to view lessons</small><br>
+        <center><button id="unenroll-btn" class="unenroll-btn">Unenroll</button></center>
       </div>
+      
     `;
 
     document.getElementById("course-card").addEventListener("click", () => {
       window.location.href = `./lesson_students/student_lessons.html?courseId=${encodeURIComponent(c.id)}`;
     });
+
+    document.getElementById("unenroll-btn").addEventListener("click", () => {
+      if (confirm(`Are you sure you want to unenroll from ${c.id}?`)){
+        unenroll(c.id, user.email);}
+    });
+
+    document.getElementById()
   }
 })();
 
