@@ -39,9 +39,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     // Change the label based on where user came from
     if (cameFrom === "course") {
         backBtn.textContent = "Back to Course";
+    } else if (cameFrom === "classroom") {
+        backBtn.textContent = "Back to Classroom";
     } else {
         backBtn.textContent = "Back to Lessons";
     }
+
     backBtn.addEventListener("click", () => {
         
         if (cameFrom === "course") {
@@ -49,6 +52,14 @@ document.addEventListener("DOMContentLoaded", async () => {
             window.location.href = prevPage;
             localStorage.removeItem("cameFrom");
             localStorage.removeItem("previousPage");
+        } else if (cameFrom === "classroom") {
+            const classroomId = localStorage.getItem("viewClassroomId");
+            if (classroomId) {
+                window.location.href = "../ClassroomDetails/classroom_detail.html";
+            } else {
+                window.location.href = "../InstructorClassroomPage/classroomPage.html";
+            }
+            localStorage.removeItem("cameFrom");
         } else {
             window.location.href = "../InstructorLessonsPage/lesson_page.html";
         }
