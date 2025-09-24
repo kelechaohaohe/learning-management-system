@@ -228,3 +228,21 @@ button#createCourseBtn:hover {
   padding: 3px 6px;
   border-radius: 4px;
 }
+
+.publish-btn {
+    display: block;
+    width: 95%; /* Adjust width for consistency */
+    padding: 14px;
+    background-color: #123261; /* Dark blue color */
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    margin: 0 auto 20px; /* Center the button and add margin at the bottom */
+}
+
+/* Optional: Add hover effect for better user experience */
+.publish-btn:hover {
+    background-color: #0d2140; /* A slightly darker blue on hover */
+}
