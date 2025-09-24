@@ -8,10 +8,14 @@
 
 <body>
     <header>
-        Lesson Management System
+        Learning Management System
     </header>
     <h1>Create Lesson</h1>
     <form id="lessonForm">
+        <div class="form-header">
+            <a href="../InstructorLessonsPage/lesson_page.html" class="cancel-link">cancel</a>
+        </div>
+
         <div class = "row">
             <div class = "column">
                 <div class = "form-group">
@@ -54,22 +58,28 @@
 
         <div class = "form-group">
             <label for="description">Lesson Description</label>
-            <input type = "text" id = "Description" name = "Description" required>
+            <textarea id = "Description" name = "Description"rows = "5" required></textarea>
         </div>
 
         <div class = "form-group">
             <label for="objective">Lesson Objectives</label>
-            <input type = "text" id = "objectives" name = "Objectives" required>
+            <textarea id = "objectives" name = "Objectives" rows = "5" required></textarea>
         </div>
 
         <div class = "form-group">
-            <label for="prerequisite">Prerequisites</label>
-            <select id="prerequisite" name="Prerequisites" multiple class="narrow-select"></select>
+            <fieldset>
+            <legend>Prerequisites</legend>
+            <div id="prerequisite"></div>
+            </fieldset>
         </div>
 
-        <div class = "form-group">
-            <label for="owner-of-lesson">Owner of Lesson</label>
-            <input type="text" id="owner" name="Owner" required>
+        <div class = "column">
+            <div class="form-group">
+                <label for="owner">Owner of Lesson</label>
+                <select id="owner" name="owner" required>
+                  <!-- Will be filled dynamically -->
+                </select>
+              </div>
         </div>
 
         <div class="form-group">
@@ -88,7 +98,14 @@
     </form>
     <center><a href = "../Login page/instructor/instructor.html" class = "button" id = "instructor_pageBtn">Go back to Instructor page</a></center>
 
-
-<script src="create_lesson.js"></script>
+    <!-- Supabase client -->
+     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.26.0/dist/umd/supabase.min.js"></script>
+     <script>
+     const SUPABASE_URL = "https://mavdxyhwlfyzyarukwbr.supabase.co";   // replace
+     const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hdmR4eWh3bGZ5enlhcnVrd2JyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgxNjc3MjYsImV4cCI6MjA3Mzc0MzcyNn0.ZCvZ8IYV6QzXZN5dNC7NxZIXZl0YBI2ThjBLisfebYQ";              // replace
+     const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+     </script>
+     
+     <script src="create_lesson.js"></script>
 </body>
 </html>
