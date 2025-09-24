@@ -15,7 +15,7 @@ const listEl = document.getElementById("course-list");
 async function loadCourses() {
   const { data: courses, error } = await supabase
     .from("courses")
-    .select("id, owner, lesson_ids, Students_Enrolled, description")
+    .select("id, owner, lesson_ids, Students_Enrolled, description,Instructor,title")
     .eq("Draft Mode", false);
 
   if (error) {
@@ -29,7 +29,39 @@ async function loadCourses() {
     return;
   }
 
-  courses.forEach(course => {
+  
+
+  const coursePromises = courses.map(async (course) => {
+    const enrolled = Array.isArray(course.Students_Enrolled) && course.Students_Enrolled.includes(user.email);
+    if (!enrolled) {
+      let totalCredits = 0;
+
+      if (course.lesson_ids && course.lesson_ids.length > 0) {
+        const { data: lessons, error: lessonError } = await supabase
+          .from("lessons")
+          .select("creditpoints")
+          .in("id", course.lesson_ids);
+
+      if (lessonError) {
+        console.error(`Error fetching lessons for course ${course.id}:`, lessonError);
+      } else if(lessons){
+        totalCredits = lessons.reduce((sum, lesson) => sum + (lesson.creditPoints || 0), 0);
+      }
+    }
+
+    return {...course, totalCredits };
+    }
+    return null;
+  });
+
+
+  const coursewithCredits = await Promise.all(coursePromises);
+
+  const finalcourseData = coursewithCredits.filter(c => c !== null);
+
+  listEl.innerHTML = "";
+
+  finalcourseData.forEach(course => {
     const enrolled = Array.isArray(course.Students_Enrolled) &&
                      course.Students_Enrolled.includes(user.id);
     if (!enrolled) {
@@ -37,7 +69,9 @@ async function loadCourses() {
       div.className = "course-card";
       div.innerHTML = `
         <h2>${course.id}</h2>
+        <p><strong>Title:</strong> ${course.title}</p>
         <p><strong>Owner:</strong> ${course.owner}</p>
+        <p><strong>Total Credit Points:</strong> ${course.totalCredits || 0}</p>
         <p>${course.description || "No description provided."}</p>
         <button class="enroll-btn">Enroll</button>
       `;
