@@ -83,7 +83,7 @@ async function unenroll(courseId,userEmail) {
 
   const { data, error } = await supabase
     .from("courses")
-    .select("id, owner, lesson_ids, Students_Enrolled, description")
+    .select("id, owner, lesson_ids, Students_Enrolled, description,Instructor,title")
     .contains("Students_Enrolled", JSON.stringify([user.email]));
 
   if (error) {
@@ -101,10 +101,24 @@ async function unenroll(courseId,userEmail) {
     `;
   } else {
     const c = data[0];   
+    let totalCredits = 0;
+    if (c.lesson_ids && c.lesson_ids.length > 0) {
+      const { data: lessons, error: lessonError } = await supabase
+        .from("lessons")
+        .select("creditPoints")
+        .in("id", c.lesson_ids);
+
+      if (lessonError) {
+        console.error(`Error fetching lessons for course ${c.id}:`, lessonError);
+      } else if(lessons){
+        totalCredits = lessons.reduce((sum, lesson) => sum + (lesson.creditPoints || 0), 0);
+      }
     container.innerHTML = `
       <div class="course-box" id="course-card" style="cursor:pointer">
         <p class="course-id"><strong>${c.id}</strong></p>
-        <p>Owner: ${c.owner}</p>
+        <p><strong>Title:</strong> ${c.title || "Untitled Course"}</p>
+        <p><strong>Total Credit Points:</strong> ${totalCredits}</p>
+        <p><strong>Owner:</strong> ${c.owner}</p>
         <small>Click to view lessons</small><br>
         
       </div>
@@ -121,6 +135,7 @@ async function unenroll(courseId,userEmail) {
         unenroll(c.id, user.email);}
     });
   }
+}
 })();
 
 
