@@ -38,6 +38,7 @@ async function loadCourses() {
       div.innerHTML = `
         <h2>${course.id}</h2>
         <p><strong>Owner:</strong> ${course.owner}</p>
+        <p>${course.description || "No description provided."}</p>
         <button class="enroll-btn">Enroll</button>
       `;
 
