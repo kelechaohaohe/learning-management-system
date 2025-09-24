@@ -72,7 +72,6 @@ async function loadCourses() {
         <p><strong>Title:</strong> ${course.title}</p>
         <p><strong>Owner:</strong> ${course.owner}</p>
         <p><strong>Total Credit Points:</strong> ${course.totalCredits || 0}</p>
-        <p>${course.description || "No description provided."}</p>
         <button class="enroll-btn">Enroll</button>
       `;
 
