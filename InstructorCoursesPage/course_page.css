@@ -217,16 +217,20 @@ button#createCourseBtn:hover {
 }
 
 .draft-badge {
-  position : absolute;
-  top: 10px;
-  left: 10px;
-  color: #b0b0b0; /* Light gray color */
-  font-size: 0.9em;
-  font-weight: bold;
+  position: absolute;
+  top: 12px;
+  left: 12px;
+
+  background: linear-gradient(135deg, #f5f5f5, #e0e0e0); /* subtle gradient */
+  color: #555;             /* darker gray for readability */
+  font-size: 0.8rem;
+  font-weight: 600;
   text-transform: uppercase;
-  background-color: rgba(0, 0, 0, 0.1);
-  padding: 3px 6px;
-  border-radius: 4px;
+
+  padding: 4px 10px;
+  border-radius: 999px;    /* pill shape */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* soft shadow */
+  letter-spacing: 0.5px;   /* subtle spacing for cleaner look */
 }
 
 .publish-btn {
@@ -239,6 +243,7 @@ button#createCourseBtn:hover {
     font-weight: bold;
     border: none;
     border-radius: 8px;
+    cursor: pointer;
     margin: 0 auto 20px; /* Center the button and add margin at the bottom */
 }
 
