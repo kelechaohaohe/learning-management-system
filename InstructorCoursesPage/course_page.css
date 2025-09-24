@@ -83,6 +83,7 @@ button#createCourseBtn:hover {
   display: flex;
   flex-direction: column;
   gap: 6px; /* reduce gap */
+
 }
 
 .course-card:hover {
@@ -213,4 +214,17 @@ button#createCourseBtn:hover {
 /* Show menu when toggled */
 .dropdown-menu.show {
     display: flex;
+}
+
+.draft-badge {
+  position : absolute;
+  top: 10px;
+  left: 10px;
+  color: #b0b0b0; /* Light gray color */
+  font-size: 0.9em;
+  font-weight: bold;
+  text-transform: uppercase;
+  background-color: rgba(0, 0, 0, 0.1);
+  padding: 3px 6px;
+  border-radius: 4px;
 }
