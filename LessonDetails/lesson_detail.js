@@ -48,8 +48,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     backBtn.addEventListener("click", () => {
         
         if (cameFrom === "course") {
-            const prevPage = localStorage.getItem("previousPage") || "../InstructorCoursesPage/course_page.html";
-            window.location.href = prevPage;
+            const prevPage = localStorage.getItem("previousPage");
+            if (prevPage) {
+                window.location.href = prevPage; // go back to the exact page (could be classroom or course)
+            } 
             localStorage.removeItem("cameFrom");
             localStorage.removeItem("previousPage");
         } else if (cameFrom === "classroom") {

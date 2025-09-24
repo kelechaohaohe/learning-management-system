@@ -48,6 +48,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         };
     });
     document.getElementById("classroom-id").textContent = classroom.classroom_id;
+    document.getElementById("classroom-title").textContent = classroom.title || "Untitled Classroom";
     document.getElementById("classroom-owner").textContent =
         userMap[classroom.owner]?.name || classroom.owner;
     document.getElementById("classroom-start-date").textContent = classroom.start_date;
@@ -92,6 +93,15 @@ document.addEventListener("DOMContentLoaded", async () => {
       lessons.forEach(lesson => {
         const li = document.createElement("li");
         li.textContent = `${lesson.id} - ${lesson.description || ""}`;
+        li.style.cursor = "pointer";
+        li.classList.add("lesson-item");
+
+        li.addEventListener("click", () => {
+          localStorage.setItem("viewLessonId", lesson.id); 
+          localStorage.setItem("cameFrom", "classroom");
+          window.location.href = "../LessonDetails/lesson_detail.html"; 
+        });
+
         ul.appendChild(li);
       });
 
