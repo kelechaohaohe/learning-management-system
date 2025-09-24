@@ -38,8 +38,11 @@ window.addEventListener("DOMContentLoaded", async () => {
             } catch (err) {
                 console.error(`Error fetching lessons for course ${course.id}:`, err);
             }
+
+            const draftStatus = course["Draft Mode"] ? '<span class="draft-badge">Draft</span>' : '';
             div.innerHTML = `
                 <div class="card-content">
+                    ${draftStatus}
                      <h2 class="course-title">${course.title || "Untitled Course"}</h2>
                      <p class="course-id"><strong>ID:</strong> ${course.id}</p>
                      <p class="course-owner"><strong>Owner:</strong> ${course.owner}</p>
