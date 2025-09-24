@@ -72,7 +72,7 @@ input, textarea, select {
     margin: 6px;
 }
 
-.button {
+.button , .unenroll-btn{
     display: inline-block;
     padding: 10px 20px;
     background-color: #007bff;
