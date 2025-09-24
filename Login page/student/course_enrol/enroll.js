@@ -39,7 +39,7 @@ async function loadCourses() {
       if (course.lesson_ids && course.lesson_ids.length > 0) {
         const { data: lessons, error: lessonError } = await supabase
           .from("lessons")
-          .select("creditpoints")
+          .select("creditPoints")
           .in("id", course.lesson_ids);
 
       if (lessonError) {
