@@ -34,6 +34,8 @@ async function displayClassrooms() {
         <div class="classroom-header">
           <span class="classroom-id-title">${classroom.classroom_id}</span>
         </div>
+        <p><strong>ID:</strong> ${classroom.classroom_id}</p>
+        <p><strong>Title:</strong> ${classroom.title}</p>
         <p><strong>Owner:</strong> ${classroom.owner}</p>
         <p><strong>Start Date:</strong> ${classroom.start_date}</p>
         <p><strong>Duration:</strong> ${classroom.duration} week${classroom.duration > 1 ? "s" : ""}</p>
