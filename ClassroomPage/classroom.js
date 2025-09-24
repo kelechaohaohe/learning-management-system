@@ -111,6 +111,7 @@ async function loadClassroomForEdit(editId) {
 
   // Prefill inputs
   document.getElementById("classroomID").value = data.classroom_id;
+  document.getElementById("classroomTitle").value = data.title || "";
   document.getElementById("startDate").value = data.start_date;
   document.getElementById("duration").value = data.duration;
   document.getElementById("owner").value = data.owner;
@@ -161,6 +162,7 @@ document.getElementById("classroomForm").addEventListener("submit", async (event
     event.preventDefault()
 
     const classroomID = document.getElementById("classroomID").value;
+    const classroomTitle = document.getElementById("classroomTitle").value;
     const lessons = Array.from(
       document.querySelectorAll("#lessonContainer input[type=checkbox]:checked")
     ).map(cb => cb.value);
@@ -169,12 +171,7 @@ document.getElementById("classroomForm").addEventListener("submit", async (event
     const students = Array.from(
         document.querySelectorAll("#students-container input[type=checkbox]:checked")
     ).map(cb => cb.value);
-    const teacher = document.getElementById("teacher").value;
-
-    let owner = document.getElementById("owner").value;
-    if (teacher) {
-      owner = teacher;  // now works fine
-    }
+    const owner = document.getElementById("owner").value;
     
     let result;
     if (editId) {
@@ -183,6 +180,7 @@ document.getElementById("classroomForm").addEventListener("submit", async (event
         .from("classrooms")
         .update({
           classroom_id: classroomID,
+          title: classroomTitle,
           lessons,
           owner,
           start_date: startDate,
@@ -196,6 +194,7 @@ document.getElementById("classroomForm").addEventListener("submit", async (event
           .insert([
               {
                   classroom_id: classroomID,
+                  title: classroomTitle, 
                   lessons: lessons,
                   owner: owner,
                   start_date: startDate,
