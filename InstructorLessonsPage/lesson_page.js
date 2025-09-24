@@ -1,37 +1,57 @@
 const createLessonButton = document.getElementById("createLessonBtn");
 const lessonsContainer = document.getElementById("lessons-container");
 
-function displayLessons(){
-    let lessons = JSON.parse(localStorage.getItem("lessons")) || [];
-    lessons = lessons.filter(lesson => lesson !== null);
+async function fetchLessons() {
+    const { data, error } = await supabase.from("lessons").select("*");
+    if (error) {
+      console.error("Error fetching lessons:", error);
+      return [];
+    }
+    return data;
+  }
+
+async function displayLessons(){
+    const lessons = await fetchLessons();
+    lessonsContainer.innerHTML = "";
 
     if (lessons.length > 0) {
-        lessonsContainer.innerHTML = "";
-        lessons.forEach((lesson, index) => {
-            const lessonDiv = document.createElement("div");
-            lessonDiv.classList.add("lesson-card");
-            lessonDiv.innerHTML = `
-                <div class="dots-container">
-                    <button class="dots-btn">&#x22EE;</button>
-                    <div class="menu-content">
-                        <button class="edit-btn" data-index="${index}">Edit</button>
-                        <button class="delete-btn" data-index="${index}">Delete</button>
-                    </div>
-                </div>
-                <h2>${lesson.title}</h2>
-                <p>${lesson.description}</p>
-                <p><strong>Lesson ID:</strong> ${lesson.id}</p>
-                <p><strong>Owner:</strong> ${lesson.owner}</p>
-            `;
-            lessonsContainer.appendChild(lessonDiv);
-        });
+        lessons.forEach((lesson) => {
+            //lessons.forEach((lesson, index) => {
+                const lessonDiv = document.createElement("div");
+                lessonDiv.classList.add("lesson-card");
+                lessonDiv.innerHTML = `
+        <div class="dots-container">
+            <button class="dots-btn">&#x22EE;</button>
+            <div class="menu-content">
+                <button class="edit-btn" data-id="${lesson.id}">Edit</button>
+                <button class="delete-btn" data-id="${lesson.id}">Delete</button>
+            </div>
+        </div>
+        <div class="lesson-header">
+            <span class="lesson-id-title">${lesson.id} - ${lesson.title}</span>
+        </div>
+        <p><strong>Credit Points:</strong> ${lesson.creditPoints}</p>
+        <p><strong>Owner:</strong> ${lesson.owner}</p>
+    `;
+    // Make entire card clickable except the menu buttons
+    lessonDiv.addEventListener("click", (e) => {
+        if (!e.target.closest(".dots-container")) {
+            localStorage.setItem("viewLessonId", lesson.id);
+            localStorage.setItem("cameFrom", "lessonList");
+            window.location.href = "../LessonDetails/lesson_detail.html";
+        }
+    });
+
+    lessonsContainer.appendChild(lessonDiv);
+});
     }else {
         lessonsContainer.innerHTML = "<p>No lessons yet. Click below to create one.</p>";
     }
     
 }
 
-document.addEventListener("click", (e) => {
+document.addEventListener("click", async(e) => {
+    // Toggle dropdown menu
     if (e.target.classList.contains("dots-btn")) {
         const menu = e.target.nextElementSibling; 
         menu.style.display = menu.style.display === "flex" ? "none" : "flex";
@@ -41,31 +61,19 @@ document.addEventListener("click", (e) => {
 
 
     if (e.target.classList.contains("delete-btn")) {
-        const index = e.target.getAttribute("data-index");
-        let lessons = JSON.parse(localStorage.getItem("lessons")) || [];
-        const deletedLesson = lessons[index];
-
-        // Remove the lesson
-        lessons.splice(index, 1);
-
-        lessons = lessons.map(lesson => {
-            if (lesson.prerequisites){
-                const updated = lesson.prerequisites.split(",")
-                .filter(id => id !== deletedLesson.id) // remove deleted ID
-                .join(",");
-                
-                return { ...lesson, prerequisites: updated };
-            }
-            return lesson;
-        })
-        localStorage.setItem("lessons", JSON.stringify(lessons));
-        displayLessons();
+        const lessonId = e.target.getAttribute("data-id");
+        const { error } = await supabase.from("lessons").delete().eq("id", lessonId);
+        if (error) {
+            console.error("Error deleting lesson:", error);
+        } else {
+            await displayLessons();
+        }
     }
 
 
     if (e.target.classList.contains("edit-btn")){
-        const index = e.target.getAttribute("data-index");
-        localStorage.setItem("editLessonIndex", index);
+        const lessonId = e.target.getAttribute("data-id");
+        localStorage.setItem("editLessonId", lessonId); // use consistent key
         window.location.href = "../CreateLesson/create_lesson.html";
     }
 });
@@ -73,6 +81,6 @@ document.addEventListener("click", (e) => {
 displayLessons();
 
 createLessonButton.addEventListener("click", () => {
-    localStorage.removeItem('editLessonIndex')
+    localStorage.removeItem('editLessonId')
     window.location.href = "../CreateLesson/create_lesson.html";
 });

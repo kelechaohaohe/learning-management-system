@@ -1,46 +1,31 @@
-// Function to parse the CSV data
-function parseCSV(csvText) {
-  const lines = csvText.trim().split('\n');
-  const headers = lines[0].split(',').map(header => header.trim());
-  const users = lines.slice(1).map(line => {
-    const values = line.split(',').map(value => value.trim());
-    const user = {};
-    headers.forEach((header, index) => {
-      user[header] = values[index];
-    });
-    return user;
-  });
-  return users;
-}
+const SUPABASE_URL = "https://mavdxyhwlfyzyarukwbr.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hdmR4eWh3bGZ5enlhcnVrd2JyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgxNjc3MjYsImV4cCI6MjA3Mzc0MzcyNn0.ZCvZ8IYV6QzXZN5dNC7NxZIXZl0YBI2ThjBLisfebYQ" ;
 
-// Fetch the CSV file and handle login logic
+//  Use the global supabase object
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
 const loginForm = document.getElementById("loginForm");
 
-loginForm.addEventListener("submit", (event) => {
-  event.preventDefault();
+loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-  const emailInput = document.getElementById("Email");
-  const passwordInput = document.getElementById("Password");
+    const emailInput = document.getElementById("Email");
+    const passwordInput = document.getElementById("Password");
 
-  const email = emailInput.value.trim();
-  const password = passwordInput.value.trim();
+    const email = emailInput.value.trim();
+    const password = passwordInput.value.trim();
 
-  // Fetch the CSV file
-    fetch('./login_details.csv')
-    .then(response => {
-  
-      if (!response.ok) {
-        throw new Error('Network response was not ok');
-      }
-      return response.text()
-    
-    })
-    .then(csvText => {
-      // Parse the CSV and get the users
-      const users = parseCSV(csvText);
-      
-      // Find user by email
-      const user = users.find(u => u.email === email);
+    try {
+    // Query Supabase for the user with the given email
+      const { data: user, error } = await supabase
+        .from('users')        // Your table name
+        .select('*')
+        .eq('email', email)
+        .limit(1)
+        .single();
+
+      if (error) throw error;
+
       if (!user) {
         alert("Email not found!");
         emailInput.value = "";
@@ -57,16 +42,15 @@ loginForm.addEventListener("submit", (event) => {
         return;
       }
 
-      
+      // Save logged-in user and redirect
       localStorage.setItem("loggedInUser", JSON.stringify(user));
-      if (user.role === "Student") window.location.href = "./student/student.html";
-      else if (user.role === "Instructor") window.location.href = "./instructor/instructor.html";
-      else if (user.role === "Admin") window.location.href = "./admin/admin.html";
-    })
-    .catch(error => {
-      console.error('There was a problem with the fetch operation:', error);
-      alert('Failed to load user data. Please try again later.');
-    });
+      if (user.role === "student") window.location.href = "student/student.html";
+      else if (user.role === "instructor") window.location.href = "instructor/instructor.html";
+      else if (user.role === "admin") window.location.href = "admin/admin.html";
 
-    
+    } catch (error) {
+      console.error(error);
+      alert("Login failed. Please try again.");
+    }
+
 });
