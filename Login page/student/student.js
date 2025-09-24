@@ -52,7 +52,7 @@ async function unenroll(courseId,userEmail) {
     .eq("id", courseId)
     .single();
 
-  if (fetchError) {
+  if (courseError) {
     console.error("Error fetching course:", courseError);
     alert("Failed to unenroll. See console for details.");
     return;
@@ -74,6 +74,7 @@ async function unenroll(courseId,userEmail) {
   }
 
   alert("Successfully unenrolled from course.");
+  window.location.reload();
 }
 
 (async () => {
@@ -106,8 +107,9 @@ async function unenroll(courseId,userEmail) {
         <p><strong>${c.id}</strong></p>
         <p>Owner: ${c.owner}</p>
         <small>Click to view lessons</small><br>
-        <center><button id="unenroll-btn" class="unenroll-btn">Unenroll</button></center>
+        
       </div>
+      <center><button id="unenroll-btn" class="unenroll-btn">Unenroll</button></center>
       
     `;
 
@@ -119,8 +121,6 @@ async function unenroll(courseId,userEmail) {
       if (confirm(`Are you sure you want to unenroll from ${c.id}?`)){
         unenroll(c.id, user.email);}
     });
-
-    document.getElementById()
   }
 })();
 
