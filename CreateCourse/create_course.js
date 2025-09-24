@@ -9,6 +9,9 @@ window.addEventListener("DOMContentLoaded", async () => {
     const params = new URLSearchParams(window.location.search);
     const editId = params.get("id");
 
+    const saveAndCloseButton = document.getElementById("save-and-close");
+    const createCourseButton = document.getElementById("create-course");
+
 
     // Load lessons dynamically
     try {
@@ -76,62 +79,60 @@ window.addEventListener("DOMContentLoaded", async () => {
             defaultOpt.selected = true;
             ownerSelect.appendChild(defaultOpt);
 
-        // Load all instructors from DB
-        const { data: instructors, error: instError } = await supabase
-        .from("users")
-        .select("firstName, lastName, role")
-        .eq("role", "instructor");
-        
-        if (instError) {
-            console.error("Error loading instructors:", instError);
-        } else if (instructors) {
-            instructors.forEach(i => {
-                const fullName = `${i.firstName} ${i.lastName}`;  // avoid duplicating the logged-in instructor
-                if (fullName !== ownerSelect.value) {
-                    const opt = document.createElement("option");
-                    opt.value = fullName;
-                    opt.textContent = fullName;
-                    ownerSelect.appendChild(opt);
-                }
-            });
+            // Load all instructors from DB
+            const { data: instructors, error: instError } = await supabase
+            .from("users")
+            .select("firstName, lastName, role")
+            .eq("role", "instructor");
+            
+            if (instError) {
+                console.error("Error loading instructors:", instError);
+            } else if (instructors) {
+                instructors.forEach(i => {
+                    const fullName = `${i.firstName} ${i.lastName}`;  // avoid duplicating the logged-in instructor
+                    if (fullName !== ownerSelect.value) {
+                        const opt = document.createElement("option");
+                        opt.value = fullName;
+                        opt.textContent = fullName;
+                        ownerSelect.appendChild(opt);
+                    }
+                });
+            }
         }
-    }
     
     } catch (err) {
         console.error("Error loading lessons:", err);
     }
 
-    // Handle form submit
-    courseForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
+
+    // Handle Save & Close button
+    async function handleSave(isDraft) {
         const selectedLessons = [...lessonContainer.querySelectorAll("input[type='checkbox']:checked")]
             .map(cb => cb.value);
-            
+
         //  Validate: at least one lesson must be selected
         if (selectedLessons.length === 0) {
             alert("Error: Please select at least one lesson for the course.");
             return; // stop submission
-            }
+        }
 
         const courseData = {
             id: document.getElementById("ID").value,
             title: document.getElementById("title").value,
             owner: ownerInput.value,
             lesson_ids: selectedLessons,
-            description: document.getElementById("description").value
+            description: document.getElementById("description").value,
+            "Draft Mode": isDraft
         };
-
         try {
             if (editId) {
-                
                 const { error } = await supabase
                     .from("courses")
                     .update(courseData)
                     .eq("id", editId);
-
                 if (error) throw error;
                 alert("Course updated successfully!");
-            } else {
+            }else {
                 const { data: existing } = await supabase
                     .from("courses")
                     .select("id")
@@ -146,7 +147,11 @@ window.addEventListener("DOMContentLoaded", async () => {
                 const { error } = await supabase.from("courses").insert([courseData]);
                 if (error) throw error;
 
-                alert("Course created successfully!");
+                if (!isDraft) {
+                    alert("Course created successfully!");
+                }else {
+                    alert("Course saved as draft.");
+                }
             }
 
             window.location.href = "../Login page/instructor/instructor.html";
@@ -154,5 +159,15 @@ window.addEventListener("DOMContentLoaded", async () => {
             console.error("Error creating course:", err);
             alert("Failed to create course. See console for details.");
         }
+    }
+
+    saveAndCloseButton.addEventListener("click", (e) => {
+        e.preventDefault();
+        handleSave(true); // is a draft
     });
+    createCourseButton.addEventListener("click", (e) => {
+        e.preventDefault();
+        handleSave(false); // not a draft
+    });
+
 });
