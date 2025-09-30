@@ -221,15 +221,15 @@ button#createCourseBtn:hover {
   top: 12px;
   left: 12px;
 
-  background: linear-gradient(135deg, #f5f5f5, #e0e0e0); /* subtle gradient */
-  color: #555;             /* darker gray for readability */
+  background: linear-gradient(135deg, #fff453, #cfc400); /* subtle gradient */
+  color: #555555;             /* darker gray for readability */
   font-size: 0.8rem;
   font-weight: 600;
   text-transform: uppercase;
 
   padding: 4px 10px;
   border-radius: 999px;    /* pill shape */
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* soft shadow */
+  box-shadow: 0 2px 4px rgba(217, 211, 155, 0.1); /* soft shadow */
   letter-spacing: 0.5px;   /* subtle spacing for cleaner look */
 }
 
@@ -237,7 +237,7 @@ button#createCourseBtn:hover {
     display: block;
     width: 60%; /* Adjust width for consistency */
     padding: 10px;
-    background-color: #123261; /* Dark blue color */
+    background-color: #51a309; /* Dark blue color */
     color: white;
     font-size: 20px;
     font-weight: bold;
@@ -249,5 +249,22 @@ button#createCourseBtn:hover {
 
 /* Optional: Add hover effect for better user experience */
 .publish-btn:hover {
-    background-color: #0d2140; /* A slightly darker blue on hover */
+    background-color: #326604; /* A slightly darker blue on hover */
+}
+
+.archive-btn {
+  margin-top: 10px;
+  padding: 6px 14px;
+  background: #9e9e9e;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.archive-btn:hover {
+  background: #7a7a7a;
 }
