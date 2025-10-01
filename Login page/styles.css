@@ -1175,3 +1175,23 @@ main {
 .dash-card .button:hover {
   background-color: #1c2836;
 }
+/* Dropdown for Lessons under Courses */
+.course-dropdown {
+  margin-top: 15px;
+  text-align: left;
+}
+
+.course-dropdown select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  background-color: #fff;
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+
+.course-dropdown select:hover {
+  border-color: #2d3e50;
+}
