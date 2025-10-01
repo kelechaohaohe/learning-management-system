@@ -14,10 +14,6 @@ if (user && user.role === "instructor") {
   window.location.href = "login.html";
 }
 
-//remove user
-document.getElementById("logoutBtn").addEventListener("click", () => {
-  localStorage.removeItem("loggedInUser");
-});
 
 // Dropdown toggle
 const userBtn = document.querySelector(".user-btn");
@@ -38,6 +34,12 @@ window.addEventListener("click", (e) => {
 document.getElementById("viewProfileBtn").addEventListener("click", () => {
   alert("Profile page not yet created!");
 });
+
+// View Student
+document.getElementById("viewStudentBtn").addEventListener("click", () => {
+  window.location.href = "../../InstructorStudentsPage/student_page.html";
+});
+
 
 // Logout
 document.getElementById("logoutBtn").addEventListener("click", () => {
