@@ -556,6 +556,33 @@ h2 {
   color: #333;
 }
 
+.admin-dashboard .instructors-card table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.admin-dashboard .instructors-card th,
+.admin-dashboard .instructors-card td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+  font-size: 15px;
+}
+
+.admin-dashboard .instructors-card th {
+  background-color: #09244d;
+  color: white;
+}
+
+.admin-dashboard .instructors-card tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.admin-dashboard .instructors-card tr:hover {
+  background-color: #f1f1f1;
+}
+
 
 
 #course-status {
