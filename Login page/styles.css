@@ -507,6 +507,83 @@ h2 {
   background: #f4f6f9;
 }
 
+.admin-dashboard .card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px auto;
+  width: 80%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.admin-dashboard .card h2 {
+  color: #09244d;
+  margin-bottom: 15px;
+}
+
+.admin-dashboard .profile-info p {
+  font-size: 16px;
+  margin: 8px 0;
+  color: #333;
+}
+
+.admin-dashboard .back-btn {
+  display: block;
+  margin: 30px 30px 30px auto;
+  background-color: #007bff;
+}
+
+.admin-dashboard .back-btn:hover {
+  background-color: #0056b3;
+}
+
+.admin-dashboard .enquiries-card {
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  color: #09244d;
+}
+
+.admin-dashboard .classrooms-card ul {
+  list-style-type: disc;
+  padding-left: 20px;
+  margin: 0;
+}
+
+.admin-dashboard .classrooms-card li {
+  font-size: 16px;
+  margin: 6px 0;
+  color: #333;
+}
+
+.admin-dashboard .instructors-card table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.admin-dashboard .instructors-card th,
+.admin-dashboard .instructors-card td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+  font-size: 15px;
+}
+
+.admin-dashboard .instructors-card th {
+  background-color: #09244d;
+  color: white;
+}
+
+.admin-dashboard .instructors-card tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.admin-dashboard .instructors-card tr:hover {
+  background-color: #f1f1f1;
+}
+
+
 
 #course-status {
   max-width: 600px;
