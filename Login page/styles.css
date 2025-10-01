@@ -521,6 +521,22 @@ h2 {
   margin-bottom: 15px;
 }
 
+.admin-dashboard .profile-info p {
+  font-size: 16px;
+  margin: 8px 0;
+  color: #333;
+}
+
+.admin-dashboard .back-btn {
+  display: block;
+  margin: 30px 30px 30px auto;
+  background-color: #007bff;
+}
+
+.admin-dashboard .back-btn:hover {
+  background-color: #0056b3;
+}
+
 
 #course-status {
   max-width: 600px;
