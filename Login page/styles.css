@@ -980,7 +980,9 @@ body.lesson-detail-page {
   font-size: 18px;
   margin: 12px 0;
   color: #333;
+  text-align: left;   
 }
+
 
 .profile-footer {
   max-width: 600px;
