@@ -19,6 +19,11 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
   localStorage.removeItem("loggedInUser");
 });
 
+// View Profile
+document.getElementById("viewProfileBtn").addEventListener("click", () => {
+  window.location.href = "student_profile.html";
+});
+
 // Dropdown toggle
 const userBtn = document.querySelector(".user-btn")
 const dropdown = document.querySelector(".dropdown-content")
@@ -32,11 +37,6 @@ window.addEventListener("click", (e) => {
   if (!userBtn.contains(e.target) && !dropdown.contains(e.target)) {
     dropdown.classList.remove("show");
   }
-});
-
-// View Profile
-document.getElementById("viewProfileBtn").addEventListener("click", () => {
-  alert("Profile page not yet created!");
 });
 
 // Logout

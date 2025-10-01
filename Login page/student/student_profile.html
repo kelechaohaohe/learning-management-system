@@ -9,7 +9,7 @@
 <header class="profile-header-bar">
   <button class="header-btn" id="editProfileBtn">Edit Profile</button>
   <span class="lms-title">Learning Management System</span>
-  <button class="header-btn" onclick="window.location.href='student-dashboard.html'">Back</button>
+  <button class="header-btn" id="backBtn">Back</button>
 </header>
 
 <div class="profile-container">
@@ -29,6 +29,14 @@
 <div class="profile-container">
   <h2 class="card-title">Lessons Enrolled</h2>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script>
+    const SUPABASE_URL = "https://mavdxyhwlfyzyarukwbr.supabase.co";
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hdmR4eWh3bGZ5enlhcnVrd2JyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgxNjc3MjYsImV4cCI6MjA3Mzc0MzcyNn0.ZCvZ8IYV6QzXZN5dNC7NxZIXZl0YBI2ThjBLisfebYQ";
+    const supabase = window.supabase.createClient('https://mavdxyhwlfyzyarukwbr.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hdmR4eWh3bGZ5enlhcnVrd2JyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgxNjc3MjYsImV4cCI6MjA3Mzc0MzcyNn0.ZCvZ8IYV6QzXZN5dNC7NxZIXZl0YBI2ThjBLisfebYQ');
+  </script>
+  <script src="student_profile.js"></script>
 
 </body>
 </html>
