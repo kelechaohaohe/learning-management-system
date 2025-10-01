@@ -8,29 +8,37 @@
 
 <header class="profile-header-bar">
   <button class="header-btn" id="editProfileBtn">Edit Profile</button>
-  Learning Management System
+  <span class="lms-title">Learning Management System</span>
   <button class="header-btn" onclick="window.location.href='student-dashboard.html'">Back</button>
 </header>
 
+<h1 id="studentName">John Doe</h1>
 
-  <h1>Student Profile</h1>
-    <div class="profile-container">
-    <div class="profile-header">
-        <h2>Student</h2>
-        <button class="button" id="editProfileBtn">Edit Profile</button>
-    </div>
+<div class="profile-container">
+  <div class="profile-details">
+    <p><strong>Email:</strong> john.doe@example.com</p>
+    <p><strong>Classroom ID:</strong> CLS1024</p>
+    <p><strong>Date of Birth:</strong> 15 March 2002</p>
+  </div>
+</div>
 
-    <div class="profile-details">
-        <p><strong>Email ID:</strong> student@example.com</p>
-        <p><strong>Classrooms Enrolled:</strong> 3</p>
-        <p><strong>Courses Enrolled:</strong> 5</p>
-    </div>
-    </div>
+<div class="profile-container">
+  <h2>Courses Enrolled</h2>
+  <ul>
+    <li>Introduction to Programming</li>
+    <li>Data Structures</li>
+    <li>Database Systems</li>
+  </ul>
+</div>
 
-    <div class="profile-footer">
-    <button class="button" onclick="window.location.href='student-dashboard.html'">Back</button>
-    </div>
-
+<div class="profile-container">
+  <h2>Lessons Enrolled</h2>
+  <ul>
+    <li>Lesson 1: Variables and Data Types</li>
+    <li>Lesson 2: Arrays and Linked Lists</li>
+    <li>Lesson 3: SQL Basics</li>
+  </ul>
+</div>
 
 </body>
 </html>
