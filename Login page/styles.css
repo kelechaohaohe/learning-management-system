@@ -953,3 +953,37 @@ body.lesson-detail-page {
 .back-btn .button:hover {
   background-color: #0056b3;
 }
+
+/* Profile Page Styling */
+.profile-container {
+  max-width: 600px;
+  margin: 40px auto;
+  background: #fff;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.profile-header h2 {
+  color: #09244d;
+  font-size: 28px;
+}
+
+.profile-details p {
+  font-size: 18px;
+  margin: 12px 0;
+  color: #333;
+}
+
+.profile-footer {
+  max-width: 600px;
+  margin: 20px auto;
+  text-align: right;
+}
