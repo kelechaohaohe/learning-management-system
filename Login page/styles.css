@@ -507,6 +507,20 @@ h2 {
   background: #f4f6f9;
 }
 
+.admin-dashboard .card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px auto;
+  width: 80%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.admin-dashboard .card h2 {
+  color: #09244d;
+  margin-bottom: 15px;
+}
+
 
 #course-status {
   max-width: 600px;
