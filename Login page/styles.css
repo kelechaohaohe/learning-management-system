@@ -987,3 +987,30 @@ body.lesson-detail-page {
   margin: 20px auto;
   text-align: right;
 }
+.profile-header-bar {
+  background-color: #09244d;
+  color: #fff;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 20px;
+  font-weight: bold;
+  border-bottom: 3px solid #00142b;
+}
+
+.header-btn {
+  background: #fff;
+  color: #09244d;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.header-btn:hover {
+  background: #f1f1f1;
+}
