@@ -1103,3 +1103,17 @@ body.lesson-detail-page {
   text-align: center;
   font-weight: bold;
 }
+
+.instructor-dashboard {
+  font-family: Arial, sans-serif;
+  background-color: #f8f9fa;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background-color: #2d3e50;
+  color: white;
+  padding: 15px;
+  font-size: 20px;
+}
