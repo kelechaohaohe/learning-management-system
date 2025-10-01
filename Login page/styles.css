@@ -1137,3 +1137,41 @@ main {
   padding: 20px;
   text-align: center;
 }
+/* Dashboard Cards */
+.dash-card {
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  padding: 20px;
+  margin: 15px;
+  display: inline-block;
+  width: 250px;
+  vertical-align: top;
+  text-align: center;
+}
+
+.dash-card h2 {
+  margin-bottom: 10px;
+  font-size: 20px;
+  color: #2d3e50;
+}
+
+.dash-card p {
+  font-size: 14px;
+  color: #555;
+}
+
+.dash-card .button {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 14px;
+  background-color: #2d3e50;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.dash-card .button:hover {
+  background-color: #1c2836;
+}
