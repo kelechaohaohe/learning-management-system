@@ -1196,3 +1196,29 @@ main {
   bottom: 20px;
   right: 30px;
 }
+.admin-dashboard .classrooms-card table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.admin-dashboard .classrooms-card th,
+.admin-dashboard .classrooms-card td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+  font-size: 15px;
+}
+
+.admin-dashboard .classrooms-card th {
+  background-color: #09244d;
+  color: white;
+}
+
+.admin-dashboard .classrooms-card tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.admin-dashboard .classrooms-card tr:hover {
+  background-color: #f1f1f1;
+}
