@@ -17,8 +17,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       const fullName = `${user.firstName} ${user.lastName}`;
       const { data: courses, error: courseError } = await supabase
         .from("courses")
-        .select("id, title, owner,lessons_ids")
-        .contains("owner", fullName);
+        .select("id, title, owner,lesson_ids")
+        .eq("owner", fullName);
   
       if (courseError) throw courseError;
   
@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const { data: classrooms, error: classError } = await supabase
       .from("classrooms")
       .select("id")
-      .contains("owner", user.email);
+      .eq("owner", user.email);
 
     if (classError) throw classError;
 
