@@ -3,13 +3,74 @@ const classroomsContainer = document.getElementById("classroom-container");
 
 // Fetch all classrooms
 async function fetchClassrooms() {
-  const { data, error } = await supabase.from("classrooms").select("*");
+  const { data, error } = await supabase.from("classrooms").select("*").order("Archived", { ascending: true });
   if (error) {
     console.error("Error fetching classrooms:", error);
     return [];
   }
   return data;
 }
+
+function addArchiveButton(div, classroom) {
+    const archiveBtn = document.createElement("button");
+    archiveBtn.textContent = "Archive";
+    archiveBtn.classList.add("archive-btn");
+    div.appendChild(archiveBtn);
+
+    archiveBtn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        if (!confirm(`Archive classroom "${classroom.title}"?`)) return;
+        try {
+            const { error } = await supabase
+                .from("classrooms")
+                .update({ Archived: true })
+                .eq("id", classroom.id);
+            if (error) throw error;
+
+            alert(`Classroom "${classroom.title}" archived!`);
+            archiveBtn.remove();
+
+            const badge = document.createElement("span");
+            badge.classList.add("archive-badge");
+            badge.textContent = "Archived";
+            div.appendChild(badge);
+
+            addUnarchiveButton(div, classroom);
+        } catch (err) {
+            console.error("Error archiving classroom:", err);
+            alert("Failed to archive classroom. See console.");
+        }
+    });
+}
+
+// Add Unarchive button
+function addUnarchiveButton(div, classroom) {
+    const unarchiveBtn = document.createElement("button");
+    unarchiveBtn.textContent = "Unarchive";
+    unarchiveBtn.classList.add("unarchive-btn");
+    div.appendChild(unarchiveBtn);
+
+    unarchiveBtn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        if (!confirm(`Unarchive classroom "${classroom.title}"?`)) return;
+        try {
+            const { error } = await supabase
+                .from("classrooms")
+                .update({ Archived: false })
+                .eq("id", classroom.id);
+            if (error) throw error;
+
+            alert(`Classroom "${classroom.title}" unarchived!`);
+            unarchiveBtn.remove();
+            div.querySelector(".archive-badge")?.remove();
+            addArchiveButton(div, classroom);
+        } catch (err) {
+            console.error("Error unarchiving classroom:", err);
+            alert("Failed to unarchive classroom. See console.");
+        }
+    });
+}
+
 
 // Display classrooms in the container
 async function displayClassrooms() {
@@ -40,6 +101,53 @@ async function displayClassrooms() {
         <p><strong>Start Date:</strong> ${classroom.start_date}</p>
         <p><strong>Duration:</strong> ${classroom.duration} week${classroom.duration > 1 ? "s" : ""}</p>
       `;
+
+      // === Draft → Publish button ===
+      if (classroom["Draft Mode"] && !classroom["Archived"]) {
+        const draftBadge = document.createElement("span");
+        draftBadge.classList.add("draft-badge");
+        draftBadge.textContent = "Draft";
+        classroomDiv.appendChild(draftBadge);
+
+        const publishBtn = document.createElement("button");
+        publishBtn.textContent = "Publish";
+        publishBtn.classList.add("publish-btn");
+        classroomDiv.appendChild(publishBtn);
+
+        publishBtn.addEventListener("click", async (e) => {
+          e.stopPropagation();
+          if (!confirm(`Publish classroom "${classroom.title}"?`)) return;
+          try {
+            const { error } = await supabase
+              .from("classrooms")
+              .update({ "Draft Mode": false })
+              .eq("id", classroom.id);
+            if (error) throw error;
+
+            alert(`Classroom "${classroom.title}" published!`);
+            publishBtn.remove();
+            draftBadge.remove();
+            addArchiveButton(classroomDiv, classroom);
+          } catch (err) {
+            console.error("Error publishing classroom:", err);
+            alert("Failed to publish classroom. See console.");
+          }
+        });
+      }
+
+      // === Published → Archive button ===
+      if (!classroom["Draft Mode"] && !classroom["Archived"]) {
+        addArchiveButton(classroomDiv, classroom);
+      }
+
+      // === Archived → show badge + Unarchive button ===
+      if (classroom["Archived"]) {
+        const archivedBadge = document.createElement("span");
+        archivedBadge.classList.add("archive-badge");
+        archivedBadge.textContent = "Archived";
+        cardContent.appendChild(archivedBadge);
+        addUnarchiveButton(classroomDiv, classroom);
+      }
 
       classroomDiv.addEventListener("click", (e) => {
         // Ignore clicks on dots/edit/delete buttons
