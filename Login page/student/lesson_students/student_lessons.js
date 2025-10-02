@@ -46,7 +46,8 @@ async function loadLessons() {
   const { data: lessons, error: lessonsError } = await supabase
   .from("lessons")
   .select("id, title, description, completed_by, prerequisites")  
-  .in("id", lessonIds);
+  .in("id", lessonIds)
+  .eq("Archived", false);
 
   if (lessonsError) {
     lessonsContainer.textContent = "Error loading lessons.";
