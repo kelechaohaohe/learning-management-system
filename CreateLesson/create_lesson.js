@@ -139,6 +139,16 @@ window.addEventListener("DOMContentLoaded", async () => {
             console.error("Unexpected error loading instructors:", err);
         }
 
+        // Button listeners
+        saveAndCloseButton.addEventListener("click", (e) => {
+            e.preventDefault();
+            handleSave(true); // draft
+        });
+        
+        createLessonButton.addEventListener("click", (e) => {
+            e.preventDefault();
+            handleSave(false); // publish
+        });
 
          // Load the lesson for editing
         if (editLessonId) {
@@ -183,6 +193,53 @@ window.addEventListener("DOMContentLoaded", async () => {
   console.error("Error loading lessons:", err);
 }
 });
+
+async function handleSave(isDraft) {
+        const lessonData = {
+            id: document.getElementById("ID").value,
+            title: document.getElementById("title").value,
+            owner: ownerInput.value,
+            description: document.getElementById("description").value,
+            "Draft Mode": isDraft
+        };
+
+        try {
+            if (editId) {
+                const { error } = await supabase
+                    .from("lessons")
+                    .update(lessonData)
+                    .eq("id", editId);
+                if (error) throw error;
+                alert("Lesson updated successfully!");
+            } else {
+                const { data: existing } = await supabase
+                    .from("lessons")
+                    .select("id")
+                    .eq("id", lessonData.id)
+                    .single();
+
+                if (existing) {
+                    alert("Lesson ID already exists.");
+                    return;
+                }
+
+                const { error } = await supabase.from("lessons").insert([lessonData]);
+                if (error) throw error;
+
+                if (!isDraft) {
+                    alert("Lesson created successfully!");
+                } else {
+                    alert("Lesson saved as draft.");
+                }
+            }
+
+            window.location.href = "../LessonsPage/lessons_page.html";
+        } catch (err) {
+            console.error("Error saving lesson:", err);
+            alert("Failed to save lesson. See console for details.");
+        }
+    }
+
 
 
 function addReadingItem(text){
