@@ -5,9 +5,7 @@ if (!user || user.role !== "student") {
   window.location.href = "../login.html";
 }
 
-// ==========================
 // Populate Profile Details
-// ==========================
 const profileDetails = document.querySelector(".profile-details");
 profileDetails.innerHTML = `
   <p><strong>Name:</strong> ${user.firstName} ${user.lastName}</p>
@@ -16,9 +14,7 @@ profileDetails.innerHTML = `
   <p><strong>Date of Birth:</strong> ${user.dob || "Not Provided"}</p>
 `;
 
-// ==========================
 // Handle Buttons
-// ==========================
 
 // Back button -> go back to dashboard
 document.getElementById("backBtn").addEventListener("click", () => {
@@ -30,16 +26,14 @@ document.getElementById("editProfileBtn").addEventListener("click", () => {
   alert("Edit profile feature coming soon!");
 });
 
-// ==========================
 // Fetch Courses Enrolled
-// ==========================
 (async () => {
   const { data: courses, error } = await supabase
     .from("courses")
     .select("id, title, owner, lesson_ids")
     .contains("Students_Enrolled", JSON.stringify([user.email]));
 
-  const container = document.querySelectorAll(".profile-container")[1]; // Courses Enrolled section
+  const container = document.getElementById("courses-list");
 
   if (error) {
     console.error("Error fetching courses:", error);
@@ -60,10 +54,9 @@ document.getElementById("editProfileBtn").addEventListener("click", () => {
     });
   }
 
-  // ========================
   // Fetch Lessons Enrolled
-  // ========================
-  const lessonsContainer = document.querySelectorAll(".profile-container")[2]; // Lessons Enrolled section
+
+  const lessonsContainer = document.getElementById("lessons-list");
   let lessonIds = [];
   courses.forEach(c => {
     if (c.lesson_ids) lessonIds = lessonIds.concat(c.lesson_ids);
