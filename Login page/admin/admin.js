@@ -35,7 +35,7 @@ window.addEventListener("click", (e) => {
 
 // View Profile
 document.getElementById("viewProfileBtn").addEventListener("click", () => {
-  alert("Profile page not yet created!");
+  window.location.href = "admin_profile.html";
 });
 
 // Logout
