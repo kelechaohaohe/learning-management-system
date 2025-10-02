@@ -32,6 +32,28 @@ body {
     
 }
 
+.login-links {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.register-link,
+.forgot-password {
+  margin: 5px 0;   /* reduce spacing between them */
+  font-size: 14px;
+}
+
+.register-link a,
+.forgot-password a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.register-link a:hover,
+.forgot-password a:hover {
+  text-decoration: underline;
+}
+
 .form-group {
     margin-bottom: 20px;
 }
@@ -263,7 +285,6 @@ a{
 .register-link {
     text-align: center;
     font-size: 18px;
-    margin-top: 20px;
     font-weight: normal;
 }
 
