@@ -32,7 +32,7 @@ window.addEventListener("click", (e) => {
 
 // View Profile
 document.getElementById("viewProfileBtn").addEventListener("click", () => {
-  alert("Profile page not yet created!");
+  window.location.href = "instructor_profile.html";
 });
 
 // View Student
