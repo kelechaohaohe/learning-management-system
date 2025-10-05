@@ -56,6 +56,7 @@ function addArchiveButton(div, course) {
             div.querySelector(".card-content").appendChild(archivedBadge);
 
             archiveBtn.remove();
+            addUnarchiveButton(div, course);
         } catch (err) {
             console.error("Error archiving course:", err);
             alert("Failed to archive course. See console for details.");

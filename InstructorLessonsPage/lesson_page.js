@@ -68,6 +68,12 @@ function addUnarchiveButton(div, item, tableName) {
 
 async function displayLessons(){
     const lessons = await fetchLessons();
+
+    lessons.sort((a, b) => {
+        if (a.Archived === b.Archived) return 0;
+        return a.Archived ? 1 : -1; // Archived → later
+    });
+    
     lessonsContainer.innerHTML = "";
 
     if (lessons.length > 0) {
