@@ -78,6 +78,11 @@ async function displayClassrooms() {
   const noClassroomMsg = document.getElementById("no-classroom-msg")
   classroomsContainer.innerHTML = "";
 
+  classrooms.sort((a, b) => {
+    if (a.Archived === b.Archived) return 0;
+    return a.Archived ? 1 : -1; // Archived true → push to bottom
+  });
+
   if (classrooms.length > 0) {
     noClassroomMsg.style.display = "none";
     classrooms.forEach((classroom) => {
@@ -145,7 +150,7 @@ async function displayClassrooms() {
         const archivedBadge = document.createElement("span");
         archivedBadge.classList.add("archive-badge");
         archivedBadge.textContent = "Archived";
-        cardContent.appendChild(archivedBadge);
+        classroomDiv.appendChild(archivedBadge);
         addUnarchiveButton(classroomDiv, classroom);
       }
 
