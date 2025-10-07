@@ -97,6 +97,10 @@ form.addEventListener('submit', async (event) => {
 
     alert(`Password has been reset!`);
     form.reset();
+    // Redirect to login page after short delay
+    setTimeout(() => {
+      window.location.href = '../Login page/login.html';
+    }, 100);
 
   } catch (err) {
     console.error(err);
