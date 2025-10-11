@@ -44,9 +44,9 @@ loginForm.addEventListener("submit", async (event) => {
 
       // Save logged-in user and redirect
       localStorage.setItem("loggedInUser", JSON.stringify(user));
-      if (user.role === "student") window.location.href = "student/student.html";
-      else if (user.role === "instructor") window.location.href = "instructor/instructor.html";
-      else if (user.role === "admin") window.location.href = "admin/admin.html";
+      if (user.role === "student") window.location.href = "Login Page/student/student.html";
+      else if (user.role === "instructor") window.location.href = "Login Page/instructor/instructor.html";
+      else if (user.role === "admin") window.location.href = "Login Page/admin/admin.html";
 
     } catch (error) {
       console.error(error);
@@ -54,3 +54,5 @@ loginForm.addEventListener("submit", async (event) => {
     }
 
 });
+
+'Login Page/student/student_profile.html'
