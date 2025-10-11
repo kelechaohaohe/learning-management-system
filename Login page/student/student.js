@@ -42,7 +42,7 @@ window.addEventListener("click", (e) => {
 // Logout
 document.getElementById("logoutBtn").addEventListener("click", () => {
   localStorage.removeItem("loggedInUser");
-  window.location.href = "/login.html";
+  window.location.href = "/index.html";
 });
 
 async function unenroll(courseId,userEmail) {
