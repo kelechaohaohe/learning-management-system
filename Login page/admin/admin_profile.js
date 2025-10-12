@@ -16,46 +16,47 @@ document.addEventListener("DOMContentLoaded", async () => {
     `;
   
     try {
-
-      const { data: classrooms, error: classroomsError } = await supabase
-        .from("classrooms")
-        .select("classroom_id, title, owner");
-  
-      if (classroomsError) throw classroomsError;
-
-      // Update classroom count
-      document.querySelector(".classrooms-card h2").textContent =
-      `Active Classrooms: ${classrooms?.length || 0}`;
-
-  
-      // Fill classroom table
-      const classroomTableBody = document.querySelector(".classrooms-card table tbody");
-      classrooms?.forEach((c) => {
-        const row = document.createElement("tr");
-        row.innerHTML = `
-            <td>${c.classroom_id}</td>
-            <td>${c.title || "-"}</td>
-            <td>${c.owner || "-"}</td>
-        `;
-        classroomTableBody.appendChild(row);
-        });
-  
-      // 3. Get instructors list
-      const { data: instructors, error: instructorsError } = await supabase
+      // Fetch all users from the users table
+      const { data: users, error } = await supabase
         .from("users")
-        .select("firstName, lastName, email, role")
-        .eq("role", "instructor");
+        .select("title, firstName, lastName, email, role");
   
-      if (instructorsError) throw instructorsError;
+      if (error) throw error;
+
+      // Exclude the currently logged-in admin
+      const filteredUsers = users.filter(u => u.email !== user.email);
+
+      // Sort: instructors first, then admins, then students
+      const sortedUsers = filteredUsers.sort((a, b) => {
+        const order = { instructor: 1, admin: 2, student: 3 };
+        const roleDiff = order[a.role] - order[b.role];
+        if (roleDiff !== 0) return roleDiff;
+
+        // Same role → sort alphabetically
+        const lastNameA = (a.lastName || "").toLowerCase();
+        const lastNameB = (b.lastName || "").toLowerCase();
+        const lastNameCompare = lastNameA.localeCompare(lastNameB);
+        if (lastNameCompare !== 0) return lastNameCompare;
+
+        const firstNameA = (a.firstName || "").toLowerCase();
+        const firstNameB = (b.firstName || "").toLowerCase();
+        return firstNameA.localeCompare(firstNameB);
+      });
   
-      const table = document.querySelector(".instructors-card table");
-      instructors.forEach((inst) => {
+      // Fill Registered Users table
+      const tableBody = document.querySelector("#registrationsTable tbody");
+      tableBody.innerHTML = ""; // clear existing
+  
+      sortedUsers.forEach((u) => {
         const row = document.createElement("tr");
         row.innerHTML = `
-          <td>${inst.firstName} ${inst.lastName}</td>
-          <td>${inst.email}</td>
+          <td>${u.title || "-"}</td>
+          <td>${u.firstName || "-"}</td>
+          <td>${u.lastName || "-"}</td>
+          <td>${u.email || "-"}</td>
+          <td>${u.role || "-"}</td>
         `;
-        table.appendChild(row);
+        tableBody.appendChild(row);
       });
   
     } catch (err) {
