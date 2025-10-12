@@ -607,7 +607,40 @@ a{
 .admin-dashboard .instructors-card tr:hover {
   background-color: #f1f1f1;
 }
+.admin-dashboard .registrations-card table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
 
+.admin-dashboard .registrations-card th,
+.admin-dashboard .registrations-card td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+  font-size: 15px;
+}
+
+.admin-dashboard .registrations-card th {
+  background-color: #09244d; 
+  color: white;
+  text-transform: uppercase;
+}
+
+.admin-dashboard .registrations-card tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.admin-dashboard .registrations-card tr:hover {
+  background-color: #f1f1f1;
+}
+
+.admin-dashboard .registrations-card h2 {
+  color: #09244d;
+  margin-bottom: 15px;
+  font-size: 22px;
+  text-align: left;
+}
 
 
 #course-status {
