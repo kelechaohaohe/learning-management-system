@@ -154,15 +154,27 @@ document.addEventListener("DOMContentLoaded", async () => {
         const grade = select.value;
 
         try {
-          const { error } = await supabase
+          const { data: existing } = await supabase
             .from("grades")
-            .upsert([
-              {
-                classroom_id: classroomId,
-                student_email: email,
-                grade: grade
-              }
-            ]);
+            .select("id")
+            .eq("classroom_id", classroomId)
+            .eq("student_email", email)
+            .single();
+
+          let error;
+
+          if (existing) {
+            // update
+            ({ error } = await supabase
+              .from("grades")
+              .update({ grade })
+              .eq("id", existing.id));
+          } else {
+            // insert
+            ({ error } = await supabase
+              .from("grades")
+              .insert([{ classroom_id: classroomId, student_email: email, grade }]));
+          }
 
           if (error) throw error;
           console.log(`Grade saved for ${email}: ${grade}`);
