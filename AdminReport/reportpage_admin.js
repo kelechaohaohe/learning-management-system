@@ -73,8 +73,6 @@ async function loadAdminReport() {
         updateStat(".report-section:nth-of-type(1) p:nth-of-type(1) span", totalCourses);
         updateStat(".report-section:nth-of-type(1) p:nth-of-type(2) span", activeCourses);
         updateStat(".report-section:nth-of-type(1) p:nth-of-type(3) span", archivedCourses);
-        updateStat(".report-section:nth-of-type(1) p:nth-of-type(4) span", averageLessonsPerCourse);
-        updateStat(".report-section:nth-of-type(1) p:nth-of-type(5) span", averageCreditPerLesson);
 
         updateStat(".report-section:nth-of-type(2) p:nth-of-type(1) span", totalClassrooms);
         updateStat(".report-section:nth-of-type(2) p:nth-of-type(2) span", activeClassrooms);
@@ -84,6 +82,9 @@ async function loadAdminReport() {
         updateStat(".report-section:nth-of-type(3) p:nth-of-type(1) span", totalUsers);
         updateStat(".report-section:nth-of-type(3) p:nth-of-type(2) span", instructors);
         updateStat(".report-section:nth-of-type(3) p:nth-of-type(3) span", students);
+
+        updateStat(".report-section:nth-of-type(4) p:nth-of-type(1) span", lessons.length);
+        updateStat(".report-section:nth-of-type(4) p:nth-of-type(2) span", averageCreditPerLesson);
 
     } catch (err) {
         console.error("Error loading report:", err);
