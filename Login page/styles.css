@@ -135,14 +135,13 @@ a{
 .instructor-dashboard .header-right {
   display: flex;
   align-items: center;
-  gap: 25px; /* Space between toggle and user dropdown */
-  position: relative;
+  gap: 20px; /* space between toggle and Instructor button */
 }
 
-/* Step 2.3: Fix dropdown layering */
+/* Ensure dropdown sits above other items when open */
 .instructor-dashboard .user-menu {
   position: relative;
-  z-index: 200; /* Keeps dropdown on top of toggle */
+  z-index: 10;
 }
 
 /* Step 2.4: Dropdown content alignment fix */
@@ -153,7 +152,6 @@ a{
   z-index: 300;
 }
 
-/* Step 2.5: Optional: Center icons vertically in theme toggle */
 .instructor-dashboard .theme-toggle {
   display: flex;
   align-items: center;
@@ -1229,12 +1227,6 @@ body.lesson-detail-page {
   padding: 0;
 }
 
-.instructor-dashboard header {
-  background-color: #09244d; 
-  color: white;
-  padding: 30px;
-  font-weight: bold;
-}
 
 .instructor-dashboard h1 {
   margin: 0;
