@@ -9,38 +9,37 @@
 
 </head>
 <body class = "instructor-dashboard">
-  <header>
-    <div class="header-left">
-      Learning Management System
-    </div>
-
-    <!-- ADD: wrapper for right-side items -->
-    <div class="header-right">
-      <div class="theme-toggle">
-        <i class="fa-solid fa-sun"></i>
-        <label class="switch">
-          <input type="checkbox">
-          <span class="slider"></span>
-        </label>
-        <i class="fa-solid fa-moon"></i>
+    <header>
+      <div class = "header-left">
+        Learning Management System
       </div>
+      <div class="header-right">
+        <div class="theme-toggle">
+            <i class="fa-solid fa-sun"></i>
+            <label class="switch">
+              <input type="checkbox">
+              <span class="slider"></span>
+            </label>
+            <i class="fa-solid fa-moon"></i>
+        </div>
 
-      <div class="user-menu">
-        <button class="user-btn">Instructor ▾</button>
-        <div class="dropdown-content">
-          <div class="user-info">
-            <strong id="user-fullname">Instructor Name</strong><br>
-            <small>Instructor</small>
+        <div class="user-menu">
+          <button class="user-btn">Instructor ▾</button>
+          
+          <div class="dropdown-content">
+            <div class="user-info">
+              <strong id="user-fullname">Instructor Name</strong><br>
+              <small>Instructor</small>
+            </div>
+            <hr>
+            <button class="dropdown-btn" id="viewProfileBtn">View Profile</button>
+            <button class="dropdown-btn" id="viewStudentBtn">View Students</button>
+            <button class="dropdown-btn" id="logoutBtn">Logout</button>
           </div>
-          <hr>
-          <button class="dropdown-btn" id="viewProfileBtn">View Profile</button>
-          <button class="dropdown-btn" id="viewStudentBtn">View Students</button>
-          <button class="dropdown-btn" id="logoutBtn">Logout</button>
         </div>
       </div>
-    </div>
-  </header>
 
+    </header>
 
     <h1>Instructor Dashboard</h1>
     <p id = "welcome-message"></p>
