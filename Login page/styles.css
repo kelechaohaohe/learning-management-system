@@ -117,45 +117,14 @@ a{
     text-align: center;
 }
 
-
-/* Step 2.1: Header layout */
 .instructor-dashboard header {
+  color: white;
+  background-color: #09244d;
+  font-weight: bold;
+  padding: 20px 30px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #09244d;
-  color: white;
-  padding: 20px 30px;
-  font-weight: bold;
-  position: relative;
-  z-index: 100; /* Ensures dropdown stays above other UI elements */
-}
-
-/* Step 2.2: Right section spacing */
-.instructor-dashboard .header-right {
-  display: flex;
-  align-items: center;
-  gap: 20px; /* space between toggle and Instructor button */
-}
-
-/* Ensure dropdown sits above other items when open */
-.instructor-dashboard .user-menu {
-  position: relative;
-  z-index: 10;
-}
-
-/* Step 2.4: Dropdown content alignment fix */
-.instructor-dashboard .dropdown-content {
-  right: 0;
-  top: 45px; /* Push dropdown below the button */
-  position: absolute;
-  z-index: 300;
-}
-
-.instructor-dashboard .theme-toggle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
 }
 
 .instructor-dashboard h1 {
@@ -1227,6 +1196,12 @@ body.lesson-detail-page {
   padding: 0;
 }
 
+.instructor-dashboard header {
+  background-color: #09244d; 
+  color: white;
+  padding: 30px;
+  font-weight: bold;
+}
 
 .instructor-dashboard h1 {
   margin: 0;
