@@ -121,10 +121,12 @@ a{
   color: white;
   background-color: #09244d;
   font-weight: bold;
-  padding: 20px 30px;
+  padding: 70px 30px 30px 30px;
+  margin-top: 25px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  position: relative;
 }
 
 .instructor-dashboard h1 {
@@ -304,10 +306,17 @@ a{
   color: white;
   background-color: #09244d;
   font-weight: bold;
-  padding: 30px;
+  padding: 20px 30px 30px 30px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  position: relative;
+}
+
+.student-dashboard .header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* spacing between toggle and user menu */
 }
 
 .student-dashboard h1 {
@@ -424,10 +433,17 @@ a{
   color: white;
   background-color: #09244d;
   font-weight: bold;
-  padding: 20px 30px;
+  padding: 20px 30px 30px 30px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  position: relative;
+}
+
+.admin-dashboard .header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* spacing between toggle and user menu */
 }
 
 .admin-dashboard h1 {
@@ -1197,10 +1213,21 @@ body.lesson-detail-page {
 }
 
 .instructor-dashboard header {
-  background-color: #09244d; 
   color: white;
-  padding: 30px;
+  background-color: #09244d;
   font-weight: bold;
+  padding: 20px 30px 30px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  margin-top: 0;
+}
+
+.instructor-dashboard .header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* spacing between toggle and user menu */
 }
 
 .instructor-dashboard h1 {
@@ -1257,14 +1284,15 @@ main {
 }
 /* Container for the toggle and icons */
 .theme-toggle {
-  position: absolute;
-  top: 15px;
-  right: 20px;
+  position: static; /* instead of fixed */
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 10px;  /* spacing between sun, switch, moon */
   font-size: 18px;
-  color: var(--text-color, #000);
+  color: var(--text-color, #fff);
+  margin-left: 15px; /* spacing from dropdown */
+  background: none;  /* remove background so header controls color */
+  padding: 0;    
 }
 
 /* Switch itself */
@@ -1320,8 +1348,10 @@ main {
 /* Updated: icon colors */
 .theme-toggle .fa-sun {
   color: white;
+  margin-right: 10px;
 }
 
 .theme-toggle .fa-moon {
-  color: black;
+  color: rgb(77, 77, 77);
+  margin-left: 10px;
 }
