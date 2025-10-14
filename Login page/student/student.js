@@ -83,7 +83,7 @@ async function unenroll(courseId,userEmail) {
 
   const { data, error } = await supabase
     .from("courses")
-    .select("id, owner, lesson_ids, Students_Enrolled, description,Instructor,title")
+    .select("id, owner, lesson_ids, Students_Enrolled, description,title")
     .contains("Students_Enrolled", JSON.stringify([user.email]));
 
   if (error) {
