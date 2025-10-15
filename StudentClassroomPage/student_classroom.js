@@ -59,7 +59,7 @@ async function loadClassrooms() {
     const row = document.createElement("tr");
 
     const idCell = document.createElement("td");
-    idCell.textContent = classroom.id;
+    idCell.textContent = classroom.classroom_id;
 
     const titleCell = document.createElement("td");
     titleCell.textContent = classroom.title;
