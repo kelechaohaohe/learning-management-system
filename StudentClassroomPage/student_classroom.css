@@ -210,3 +210,6 @@ body.dark-mode .theme-toggle .fa-sun {
 body.dark-mode .theme-toggle .fa-moon {
   color: #ffffff;
 }
+body.dark-mode h2 {
+  color: #ffffff;  /* makes it white for visibility */
+}
