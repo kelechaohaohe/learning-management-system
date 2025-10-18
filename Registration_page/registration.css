@@ -202,10 +202,12 @@ a{
 /* Updated: icon colors */
 .theme-toggle .fa-sun {
   color: white;
+  margin-right: 10px;
 }
 
 .theme-toggle .fa-moon {
-  color: black;
+  color: rgb(77, 77, 77);
+  margin-left: 10px;
 }
 /* ==============================
    DARK MODE STYLES
