@@ -163,8 +163,8 @@ async function displayClassrooms() {
         ) {
           return;
         }
-        localStorage.setItem("viewClassroomId", classroom.classroom_id);
-        window.location.href = "../ClassroomDetails/classroom_detail.html";
+        localStorage.setItem("viewCourseName", classroom.courses); 
+        window.location.href = "../CourseDetails/course_detail.html";
       });
 
       classroomsContainer.appendChild(classroomDiv);
