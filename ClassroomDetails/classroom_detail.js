@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   try {
+    // Fetch classroom
     const { data: classroom, error: classroomError } = await supabase
       .from("classrooms")
       .select("*")
@@ -16,6 +17,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (classroomError) throw classroomError;
 
+    // Fill classroom info
     document.getElementById("classroom-title").textContent = classroom.title || "Untitled Classroom";
     document.getElementById("classroom-id").textContent = classroom.classroom_id;
     document.getElementById("classroom-owner").textContent = classroom.owner;
@@ -23,6 +25,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("classroom-duration").textContent =
       `${classroom.duration} week${classroom.duration > 1 ? "s" : ""}`;
 
+    // Handle students
     let students = classroom.students;
     if (typeof students === "string") {
       try { students = JSON.parse(students); } catch { students = []; }
@@ -61,28 +64,38 @@ document.addEventListener("DOMContentLoaded", async () => {
       studentsEl.textContent = "No students yet.";
     }
 
-    let courseNames = classroom.courses; 
+    // =========================
+    // 🔹 FETCH COURSE DETAILS 🔹
+    // =========================
+    const coursesList = document.getElementById("classroom-course_list");
+    let courseNames = classroom.course_list;
+    // Parse the stored courses (array or string)
     if (typeof courseNames === "string") {
-      try { courseNames = JSON.parse(courseNames); } catch { courseNames = []; }
+      try {
+        courseNames = JSON.parse(courseNames);
+      } catch {
+        courseNames = [courseNames];
+      }
     }
 
-    const coursesList = document.getElementById("courses-list");
-    coursesList.innerHTML = "";
+    if (!Array.isArray(courseNames)) courseNames = [];
+    courseNames = courseNames.filter(n => n && n.trim() !== "");
 
-    if (!courseNames || courseNames.length === 0) {
+    if (courseNames.length === 0) {
       coursesList.innerHTML = "<p>No courses yet.</p>";
     } else {
+      // ✅ Properly fetch courses by multiple names
       const { data: courses, error: coursesError } = await supabase
         .from("courses")
         .select("*")
-        .in("name", courseNames);
+        .in("id", courseNames);
 
       if (coursesError) throw coursesError;
 
       const ul = document.createElement("ul");
       courses.forEach(course => {
         const li = document.createElement("li");
-        li.textContent = `${course.name} - ${course.description || ""}`;
+        li.textContent = `${course.id} - ${course.description || ""}`;
         li.style.cursor = "pointer";
         li.classList.add("course-item");
 
@@ -98,6 +111,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       coursesList.appendChild(ul);
     }
 
+    // =========================
+    // 🔹 FETCH GRADES 🔹
+    // =========================
     const { data: existingGrades, error: gradesError } = await supabase
       .from("grades")
       .select("student_email, grade")
