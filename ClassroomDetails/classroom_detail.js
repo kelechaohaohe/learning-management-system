@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   try {
+    // Fetch classroom
     const { data: classroom, error: classroomError } = await supabase
       .from("classrooms")
       .select("*")
@@ -16,15 +17,15 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (classroomError) throw classroomError;
 
+    // Fill classroom info
     document.getElementById("classroom-title").textContent = classroom.title || "Untitled Classroom";
     document.getElementById("classroom-id").textContent = classroom.classroom_id;
     document.getElementById("classroom-owner").textContent = classroom.owner;
     document.getElementById("classroom-start-date").textContent = classroom.start_date;
-
-    
     document.getElementById("classroom-duration").textContent =
       `${classroom.duration} week${classroom.duration > 1 ? "s" : ""}`;
 
+    // Handle students
     let students = classroom.students;
     if (typeof students === "string") {
       try { students = JSON.parse(students); } catch { students = []; }
@@ -42,19 +43,12 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const userMap = {};
     users.forEach(u => {
-        const fullName = [u.firstName, u.lastName].filter(Boolean).join(" ");
-        userMap[u.email] = {
-            name: fullName || u.email,
-            display: fullName ? `${fullName} - ${u.email}` : u.email
-        };
+      const fullName = [u.firstName, u.lastName].filter(Boolean).join(" ");
+      userMap[u.email] = {
+        name: fullName || u.email,
+        display: fullName ? `${fullName} - ${u.email}` : u.email
+      };
     });
-    document.getElementById("classroom-id").textContent = classroom.classroom_id;
-    document.getElementById("classroom-title").textContent = classroom.title || "Untitled Classroom";
-    document.getElementById("classroom-owner").textContent =
-        userMap[classroom.owner]?.name || classroom.owner;
-    document.getElementById("classroom-start-date").textContent = classroom.start_date;
-    document.getElementById("classroom-duration").textContent =
-      `${classroom.duration} week${classroom.duration > 1 ? "s" : ""}`;
 
     const studentsEl = document.getElementById("classroom-students");
     studentsEl.innerHTML = "";
@@ -69,46 +63,57 @@ document.addEventListener("DOMContentLoaded", async () => {
     } else {
       studentsEl.textContent = "No students yet.";
     }
-    
-    let lessonIds = classroom.lessons;
-    if (typeof lessonIds === "string") {
-      try { lessonIds = JSON.parse(lessonIds); } catch { lessonIds = []; }
+
+    // =========================
+    // 🔹 FETCH COURSE DETAILS 🔹
+    // =========================
+    const coursesList = document.getElementById("classroom-course_list");
+    let courseNames = classroom.course_list;
+    // Parse the stored courses (array or string)
+    if (typeof courseNames === "string") {
+      try {
+        courseNames = JSON.parse(courseNames);
+      } catch {
+        courseNames = [courseNames];
+      }
     }
 
-    const lessonsList = document.getElementById("lessons-list");
-    lessonsList.innerHTML = "";
+    if (!Array.isArray(courseNames)) courseNames = [];
+    courseNames = courseNames.filter(n => n && n.trim() !== "");
 
-    if (!lessonIds || lessonIds.length === 0) {
-      lessonsList.innerHTML = "<p>No lessons yet.</p>";
+    if (courseNames.length === 0) {
+      coursesList.innerHTML = "<p>No courses yet.</p>";
     } else {
-      // Fetch lessons using the IDs
-      const { data: lessons, error: lessonsError } = await supabase
-        .from("lessons")
+      // ✅ Properly fetch courses by multiple names
+      const { data: courses, error: coursesError } = await supabase
+        .from("courses")
         .select("*")
-        .in("id", lessonIds);
+        .in("id", courseNames);
 
-      if (lessonsError) throw lessonsError;
+      if (coursesError) throw coursesError;
 
-      // Create bullet list
       const ul = document.createElement("ul");
-      lessons.forEach(lesson => {
+      courses.forEach(course => {
         const li = document.createElement("li");
-        li.textContent = `${lesson.id} - ${lesson.description || ""}`;
+        li.textContent = `${course.id} - ${course.description || ""}`;
         li.style.cursor = "pointer";
-        li.classList.add("lesson-item");
+        li.classList.add("course-item");
 
         li.addEventListener("click", () => {
-          localStorage.setItem("viewLessonId", lesson.id); 
+          localStorage.setItem("viewCourseName", course.name);
           localStorage.setItem("cameFrom", "classroom");
-          window.location.href = "../LessonDetails/lesson_detail.html"; 
+          window.location.href = "../CourseDetails/course_detail.html";
         });
 
         ul.appendChild(li);
       });
 
-      lessonsList.appendChild(ul);
+      coursesList.appendChild(ul);
     }
 
+    // =========================
+    // 🔹 FETCH GRADES 🔹
+    // =========================
     const { data: existingGrades, error: gradesError } = await supabase
       .from("grades")
       .select("student_email, grade")
@@ -139,31 +144,18 @@ document.addEventListener("DOMContentLoaded", async () => {
       `;
       tbody.appendChild(tr);
 
-      // Pre-fill saved grade if exists
       const select = tr.querySelector(".grade-select");
-      if (gradeMap[email]) {
-        select.value = gradeMap[email];
-      }
+      if (gradeMap[email]) select.value = gradeMap[email];
     });
 
-
-    // --- Auto-save on grade change ---
     document.querySelectorAll(".grade-select").forEach(select => {
       select.addEventListener("change", async () => {
         const email = select.dataset.email;
         const grade = select.value;
-
         try {
           const { error } = await supabase
             .from("grades")
-            .upsert([
-              {
-                classroom_id: classroomId,
-                student_email: email,
-                grade: grade
-              }
-            ]);
-
+            .upsert([{ classroom_id: classroomId, student_email: email, grade }]);
           if (error) throw error;
           console.log(`Grade saved for ${email}: ${grade}`);
         } catch (err) {
@@ -174,7 +166,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
 
   } catch (err) {
-    console.error("Error loading course details:", err);
-    alert("Failed to load course details.");
+    console.error("Error loading classroom details:", err);
+    alert("Failed to load classroom details.");
   }
 });
