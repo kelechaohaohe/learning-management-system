@@ -306,7 +306,7 @@ a{
   color: white;
   background-color: #09244d;
   font-weight: bold;
-  padding: 20px 30px 30px 30px;
+  padding: 50px 30px 30px 30px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -433,7 +433,7 @@ a{
   color: white;
   background-color: #09244d;
   font-weight: bold;
-  padding: 20px 30px 30px 30px;
+  padding: 50px 30px 30px 30px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1216,12 +1216,13 @@ body.lesson-detail-page {
   color: white;
   background-color: #09244d;
   font-weight: bold;
-  padding: 20px 30px 30px 30px;
+  padding: 50px 30px 30px 30px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   position: relative;
   margin-top: 0;
+
 }
 
 .instructor-dashboard .header-right {
@@ -1284,15 +1285,15 @@ main {
 }
 /* Container for the toggle and icons */
 .theme-toggle {
-  position: static; /* instead of fixed */
+  position: fixed;        /* Keep it fixed in place */
+  top: 15px;              /* Small space from the top */
+  right: 20px;            /* Align to the right side */
+  z-index: 1000;          /* Keep it above other elements */
   display: flex;
   align-items: center;
-  gap: 10px;  /* spacing between sun, switch, moon */
-  font-size: 18px;
-  color: var(--text-color, #fff);
-  margin-left: 15px; /* spacing from dropdown */
-  background: none;  /* remove background so header controls color */
-  padding: 0;    
+  gap: 8px;
+  font-size: 16px;
+  cursor: pointer; 
 }
 
 /* Switch itself */
