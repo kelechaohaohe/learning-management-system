@@ -8,9 +8,7 @@
 
 <body>
   <header>
-
     Learning Management System
-
   </header>
 
   <h1>Classroom Details</h1>
@@ -23,16 +21,14 @@
       <p><strong>Duration:</strong> <span id="classroom-duration"></span></p>
       <p><strong>Students Email:</strong> <span id="classroom-students"></span></p>
     </div>
-        <!-- lesson updated-->
 
-    <section class="lessons-section">
-      <h2>Lessons List</h2>
-      <div id="lessons-list">
-        <p>Loading lessons...</p>
+    <section class="courses-section">
+      <h2>Courses List</h2>
+      <div id="courses-list">
+        <p>Loading courses...</p>
       </div>
     </section>
 
-    <!-- added dropdown for grade selection, either pass or fail -->
     <div class="card students-card">
       <h2>Assign Grades</h2>
       <table id="grades-table">
@@ -43,8 +39,7 @@
             <th>Grade</th>
           </tr>
         </thead>
-        <tbody>
-        </tbody>
+        <tbody></tbody>
       </table>
     </div>
 
@@ -54,14 +49,11 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.26.0/dist/umd/supabase.min.js"></script>
-     <script>
-        <!-- updated link-->
-
-     const SUPABASE_URL = "https://mavdxyhwlfyzyarukwbr.supabase.co";   
-     const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hdmR4eWh3bGZ5enlhcnVrd2JyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgxNjc3MjYsImV4cCI6MjA3Mzc0MzcyNn0.ZCvZ8IYV6QzXZN5dNC7NxZIXZl0YBI2ThjBLisfebYQ";              // replace
-     const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-     </script>
+  <script>
+    const SUPABASE_URL = "https://mavdxyhwlfyzyarukwbr.supabase.co";
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hdmR4eWh3bGZ5enlhcnVrd2JyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgxNjc3MjYsImV4cCI6MjA3Mzc0MzcyNn0.ZCvZ8IYV6QzXZN5dNC7NxZIXZl0YBI2ThjBLisfebYQ";
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  </script>
   <script src="classroom_detail.js"></script>
-
 </body>
 </html>
