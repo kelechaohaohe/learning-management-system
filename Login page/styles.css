@@ -1414,3 +1414,54 @@ body.dark-mode .theme-toggle .fa-sun {
 body.dark-mode .theme-toggle .fa-moon {
   color: #ffffff;
 }
+.dashboard-cards {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+
+.dash-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  width: 380px;           /* slightly wider */
+  height: 200px;          /* makes it rectangular like instructor's */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dash-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.dash-card h2 {
+  font-size: 1.6rem;
+  color: #002b5c;
+  margin-bottom: 0.5rem;
+}
+
+.dash-card p {
+  font-size: 0.95rem;     /* smaller text */
+  margin: 0.5rem 0 1.2rem;
+  color: #555;
+}
+
+.dash-card .button {
+  display: inline-block;
+  background: #007bff;
+  color: #fff;
+  padding: 0.6rem 1.6rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.dash-card .button:hover {
+  background: #0056b3;
+}
