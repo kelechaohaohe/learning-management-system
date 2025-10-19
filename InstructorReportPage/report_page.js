@@ -50,40 +50,72 @@ document.addEventListener("DOMContentLoaded", async () => {
       let totalLessons = 0;
       let totalCredits = 0;
   
-      for (const course of courses) {
-        const lessonsIds = course.lesson_ids || [];
-  
-        totalLessons += lessonsIds.length;
-  
-        if (lessonsIds.length > 0) {
-          // Fetch lessons data if lesson_ids exist
-          const { data: lessons, error: lessonError } = await supabase
-            .from("lessons")
-            .select("id, creditPoints")
-            .in("id", lessonsIds);
-  
-          if (lessonError) {
-            console.error(`Error fetching lessons for course ${course.id}:`, lessonError);
-          } else {
-            lessons.forEach(lesson => {
-              totalCredits += lesson.creditPoints || 0;
-            });
-          }
-        }
+      const allLessonIds = courses.flatMap(c => c.lesson_ids || []);
+      if (allLessonIds.length > 0) {
+        const { data: lessons, error: lessonError } = await supabase
+          .from("lessons")
+          .select('id, creditPoints, "Draft Mode", Archived')
+          .in("id", allLessonIds);
+        
+        if (lessonError) throw lessonError;
+    
+        totalLessons = lessons.length;
+        const draftLessons = lessons.filter(l => l["Draft Mode"]).length;
+        const archivedLessons = lessons.filter(l => l.Archived).length;
+        const activeLessons = totalLessons - draftLessons - archivedLessons;
+        totalCredits = lessons.reduce((sum, l) => sum + (l.creditPoints || 0), 0);
+    
+        const avgLessons = totalCourses > 0 ? (totalLessons / totalCourses).toFixed(2) : 0;
+        const avgCredit = totalLessons > 0 ? (totalCredits / totalLessons).toFixed(2) : 0;
+    
+        // Update Lesson section
+        document.getElementById("num-lessons").textContent = totalLessons;
+        document.getElementById("active-lessons").textContent = activeLessons;
+        document.getElementById("archived-lessons").textContent = archivedLessons;
+        document.getElementById("draft-lessons").textContent = draftLessons;
+        document.getElementById("avg-credit").textContent = avgCredit;
+
+        // Update Course section
+        document.getElementById("num-courses").textContent = totalCourses;
+        document.getElementById("active-courses").textContent = activeCourses;
+        document.getElementById("archived-courses").textContent = archivedCourses;
+        document.getElementById("draft-courses").textContent = draftCourses;
+        document.getElementById("avg-lessons").textContent = avgLessons;
       }
-  
-      const avgLessons = totalCourses > 0 ? (totalLessons / totalCourses).toFixed(2) : 0;
-      const avgCredit = totalLessons > 0 ? (totalCredits / totalLessons).toFixed(2) : 0;
-  
-      // Update the report page
-      document.getElementById("num-courses").textContent = totalCourses;
-      document.getElementById("active-courses").textContent = activeCourses;
-      document.getElementById("archived-courses").textContent = archivedCourses;
-      document.getElementById("avg-lessons").textContent = avgLessons;
-      document.getElementById("avg-credit").textContent = avgCredit;
-  
+
+        // ====== FETCH CLASSROOMS ======
+      const { data: classrooms, error: classError } = await supabase
+      .from("classrooms")
+      .select('id, students, "Draft Mode", Archived')
+      .eq("owner", fullName);
+
+      if (classError) throw classError;
+
+      const totalClassrooms = classrooms.length;
+      const draftClassrooms = classrooms.filter(c => c["Draft Mode"]).length;
+      const archivedClassrooms = classrooms.filter(c => c.Archived).length;
+      const activeClassrooms =
+        totalClassrooms - draftClassrooms - archivedClassrooms;
+
+      let totalStudents = 0;
+      classrooms.forEach(c => {
+        if (Array.isArray(c.students)) totalStudents += c.students.length;
+      });
+
+      const avgStudents =
+        totalClassrooms > 0
+          ? (totalStudents / totalClassrooms).toFixed(2)
+          : 0;
+
+      // Update Classroom section
+      document.getElementById("num-classrooms").textContent = totalClassrooms;
+      document.getElementById("active-classrooms").textContent = activeClassrooms;
+      document.getElementById("archived-classrooms").textContent =
+        archivedClassrooms;
+      document.getElementById("draft-classrooms").textContent = draftClassrooms;
+      document.getElementById("avg-students").textContent = avgStudents;
     } catch (err) {
       console.error("Error loading report:", err);
     }
-  });
-  
+    });
+      
