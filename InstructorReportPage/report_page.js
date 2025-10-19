@@ -80,14 +80,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         document.getElementById("active-courses").textContent = activeCourses;
         document.getElementById("archived-courses").textContent = archivedCourses;
         document.getElementById("draft-courses").textContent = draftCourses;
-        document.getElementById("avg-lessons").textContent = avgLessons;
+        document.getElementById("avg-courses").textContent = avgLessons;
       }
 
         // ====== FETCH CLASSROOMS ======
       const { data: classrooms, error: classError } = await supabase
       .from("classrooms")
-      .select('id, students, "Draft Mode", Archived')
-      .eq("owner", fullName);
+      .select('classroom_id, students, "Draft Mode", Archived')
+      .eq("owner", user.email);
 
       if (classError) throw classError;
 
@@ -103,9 +103,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       });
 
       const avgStudents =
-        totalClassrooms > 0
-          ? (totalStudents / totalClassrooms).toFixed(2)
-          : 0;
+      totalClassrooms > 0
+      ? Math.round(totalStudents / totalClassrooms)
+      : 0;
 
       // Update Classroom section
       document.getElementById("num-classrooms").textContent = totalClassrooms;
