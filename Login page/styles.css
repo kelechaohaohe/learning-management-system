@@ -243,6 +243,7 @@ a{
   padding: 2rem;
   max-width: 1200px;
   margin: 0 auto;
+  margin-right: 20px;
 }
 
 .instructor-dashboard .dash-card {
@@ -378,6 +379,20 @@ a{
   overflow: hidden;
   z-index: 10;
   padding: 15px;
+}
+
+body.dark-mode .user-btn {
+  background-color: #1f1f1f;
+  color: white;
+}
+
+body.dark-mode .enroll-box {
+  background-color: #1f1f1f;
+  color: white; 
+}
+
+body.dark-mode h2 {
+  color: white;
 }
 
 .student-dashboard .user-info {
@@ -709,13 +724,13 @@ a{
 
 .enroll-box .button {
   display: inline-block;
-  margin-top: 1.2rem;
   padding: 0.6rem 1.2rem;
   background: #007bff;
   color: #fff;
   border-radius: 8px;
   text-decoration: none;
   font-weight: 600;
+  font-size: 16px;
   margin-left: 165px;
   transition: background 0.2s ease;
 }
@@ -1414,10 +1429,10 @@ body.dark-mode .theme-toggle .fa-sun {
 body.dark-mode .theme-toggle .fa-moon {
   color: #ffffff;
 }
+
 .dashboard-cards {
   display: flex;
   justify-content: center;
-  align-items: center;
   flex-wrap: wrap;
   gap: 2.5rem;
   margin-top: 2.5rem;
@@ -1457,8 +1472,8 @@ body.dark-mode .theme-toggle .fa-moon {
   color: #fff;
   padding: 0.6rem 1.6rem;
   border-radius: 8px;
+  font-size: 16px;
   text-decoration: none;
-  font-weight: 600;
   transition: background 0.3s;
 }
 
