@@ -39,9 +39,17 @@
 
     <h1>Student Dashboard</h1>
   <p id = "welcome-message"></p>
-  <h2>Your Courses</h2>
+  <div class="dashboard-container">
+    <div class="dashboard-card" id="courses-card">
+      <h2>Your Courses</h2>
+      <div id="course-status"></div>
+    </div>
 
-   <div id="course-status"></div>
+    <div class="dashboard-card" id="classrooms-card">
+      <h2>Your Classrooms</h2>
+      <div id="classroom-status"></div>
+    </div>
+  </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script>
     const SUPABASE_URL = "https://mavdxyhwlfyzyarukwbr.supabase.co";

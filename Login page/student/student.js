@@ -117,9 +117,9 @@ async function unenroll(courseId,userEmail) {
 
   if (!data || data.length === 0) {
     container.innerHTML = `
-      <div class="enroll-box">
-        <h2>You are not enrolled in any course.</h2>
-        <a href="./course_enrol/course_enrol.html" class="button">Enroll in a Course</a>
+      <div class="no-course">
+        <p>You are not enrolled in any course.</p>
+        <a href="./course_enrol/course_enrol.html" class="enroll-btn">Enroll in a Course</a>
       </div>
     `;
   } else {
