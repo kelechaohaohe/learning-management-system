@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Lesson</title>
+  <link rel="stylesheet" href="admin_create_lesson.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header>
+    Admin Create Lesson
+    <div class="theme-toggle">
+      <i class="fa-solid fa-sun"></i>
+      <label class="switch">
+        <input type="checkbox">
+        <span class="slider"></span>
+      </label>
+      <i class="fa-solid fa-moon"></i>
+    </div>
+  </header>
+
+  <h1>Lesson</h1>
+
+  <form id="lessonForm">
+    <div class="form-header">
+      <div class="form-header-left">
+        <a href="#" class="cancel-link">Save</a>
+      </div>
+      <div class="form-header-right">
+        <a href="../AdminLessonsPage/admin_lesson_page.html" class="cancel-link">Cancel</a>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="column">
+        <div class="form-group">
+          <label for="ID">Lesson ID</label>
+          <input type="text" id="ID" name="ID" required>
+        </div>
+
+        <div class="form-group">
+          <label for="hours-per-week">Estimated Hours per Week</label>
+          <select id="hours-per-week" name="Hours" required>
+            <option value="">Select hours</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="form-group">
+          <label for="Title">Lesson Title</label>
+          <input type="text" id="Title" name="Title" required>
+        </div>
+
+        <div class="form-group">
+          <label for="creditPoints">Credit Points</label>
+          <select id="creditPoints" name="creditPoints" required>
+            <option value="">Select points</option>
+            <option value="1">1cp</option>
+            <option value="2">2cp</option>
+            <option value="3">3cp</option>
+            <option value="4">4cp</option>
+            <option value="5">5cp</option>
+            <option value="6">6cp</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="Description">Lesson Description</label>
+      <textarea id="Description" name="Description" rows="4" required></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="objectives">Lesson Objectives</label>
+      <textarea id="objectives" name="objectives" rows="4" required></textarea>
+    </div>
+
+    <div class="form-group">
+    <label for="prerequisite">Prerequisites</label>
+    <textarea id="prerequisite" name="prerequisite" rows="4" placeholder="Enter prerequisites..."></textarea>
+    </div>
+
+
+    <div class="form-group">
+      <label for="owner">Owner of Lesson</label>
+      <select id="owner" name="owner" required>
+        <option value="">-- Select owner --</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="ReadingList">Reading List</label>
+      <div id="ReadingList" contenteditable="true" class="tag-input"></div>
+    </div>
+
+    <button type="submit">Create Lesson</button>
+  </form>
+
+  <center>
+    <a href="../AdminDashboard/admin.html" class="button">Back </a>
+  </center>
+
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.26.0/dist/umd/supabase.min.js"></script>
+  <script>
+    const SUPABASE_URL = "https://mavdxyhwlfyzyarukwbr.supabase.co";
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...";
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  </script>
+  <script src="admin_create_lesson.js"></script>
+</body>
+</html>

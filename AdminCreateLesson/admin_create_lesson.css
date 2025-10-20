@@ -1,0 +1,282 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f4f6f9;
+  color: #333;
+}
+
+header {
+  background-color: #09244d;
+  color: white;
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  position: relative;
+}
+
+h1 {
+  margin: 0;
+  color: white;
+  padding: 30px;
+  text-align: center;
+  background-color: #09244d;
+  font-weight: bold;
+  font-size: 45px;
+}
+
+form {
+  background-color: #fff;
+  max-width: 850px;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 4, 23, 0.2);
+}
+
+textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  resize: vertical;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.row {
+  display: flex;
+  gap: 20px;
+}
+
+.column {
+  flex: 1;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+input, select {
+  width: 90%;
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+button {
+  display: block;
+  width: 95%;
+  padding: 14px;
+  background-color: #123261;
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+button:hover {
+  background-color: #0b2245;
+}
+
+/* Tag Input */
+.tag-input {
+  width: 90%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  min-height: 45px;
+  background-color: #fff;
+}
+
+.tag-box, .tag-box2 {
+  display: inline-flex;
+  align-items: center;
+  background-color: #e2e6ea;
+  border-radius: 15px;
+  padding: 4px 8px;
+  margin: 2px;
+  font-size: 0.9em;
+  color: #333;
+}
+
+.tag-box button, .tag-box2 button {
+  margin-left: 6px;
+  border: none;
+  background: transparent;
+  color: #888;
+  cursor: pointer;
+}
+
+.tag-box button:hover, .tag-box2 button:hover {
+  color: #d9534f;
+}
+
+/* Prerequisites */
+#prerequisite {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 120px; /* make it taller */
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 10px;
+  background-color: #fff;
+}
+
+
+#prerequisite > div {
+  background-color: #f4f4f4;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.cancel-link {
+  background-color: #ccc;
+  color: black;
+  padding: 8px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.cancel-link:hover {
+  background-color: #999;
+}
+
+/* Theme Toggle */
+.theme-toggle {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 25px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  background-color: #ccc;
+  border-radius: 25px;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transition: 0.3s;
+}
+
+.slider:before {
+  content: "";
+  position: absolute;
+  height: 19px;
+  width: 19px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.switch input:checked + .slider {
+  background-color: #4a90e2;
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+/* Dark Mode */
+body.dark-mode {
+  background-color: #121212;
+  color: #f5f5f5;
+}
+
+body.dark-mode form {
+  background-color: #1e1e1e;
+  box-shadow: 0 4px 8px rgba(255,255,255,0.1);
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea,
+body.dark-mode .tag-input {
+  background-color: #2a2a2a;
+  color: #fff;
+  border-color: #555;
+}
+
+body.dark-mode .cancel-link {
+  background-color: #444;
+  color: #fff;
+}
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.form-header-left a,
+.form-header-right a {
+  display: inline-block;
+  padding: 10px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.form-header-left a {
+  background-color: #3b82f6; /* blue Save button */
+  color: white;
+}
+
+.form-header-left a:hover {
+  background-color: #2563eb;
+}
+
+.form-header-right a {
+  background-color: #ccc; /* gray Cancel button */
+  color: black;
+}
+
+.form-header-right a:hover {
+  background-color: #999;
+}
+.button {
+  display: inline-block;
+  background-color: #3b82f6;
+  color: white;
+  font-weight: bold;
+  padding: 12px 30px;
+  border-radius: 8px;
+  text-decoration: none;
+  margin-top: 20px;
+}
+
+.button:hover {
+  background-color: #2563eb;
+}
+body.dark-mode #prerequisite {
+  background-color: #2a2a2a;
+  color: #fff;
+  border-color: #555;
+}

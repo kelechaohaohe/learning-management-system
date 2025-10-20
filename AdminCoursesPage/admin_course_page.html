@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Courses Page</title>
+  <link rel="stylesheet" href="admin_courses_page.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header>
+    <h1>Learning Management System</h1>
+         <div class="theme-toggle">
+        <i class="fa-solid fa-sun"></i>
+        <label class="switch">
+        <input type="checkbox">
+        <span class="slider"></span>
+        </label>
+        <i class="fa-solid fa-moon"></i>
+    </div>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  </header>
+
+  <main class="content">
+    <h1>Admin Courses</h1>
+
+    <div id="courses-container" class="courses-container">
+      <!-- Example course cards -->
+      <div class="course-card">
+        <div class="card-content">
+          <span class="draft-badge">Draft</span>
+          <h2 class="course-title">Introduction to Programming</h2>
+          <p><strong>ID:</strong></p>
+          <p><strong>Owner:</strong></p>
+          <p><strong>Total Credit Points:</strong></p>
+          <button class="publish-btn">Publish</button>
+          <button class="archive-btn">Archive</button>
+        </div>
+        <div class="menu-wrapper">
+          <button class="menu-btn">⋮</button>
+          <div class="dropdown-menu">
+            <button>Edit</button>
+            <button>Delete</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="card-content">
+          <h2 class="course-title">Advanced Databases</h2>
+          <p><strong>ID:</strong></p>
+          <p><strong>Owner:</strong></p>
+          <p><strong>Total Credit Points:</strong></p>
+          <button class="archive-btn">Archive</button>
+        </div>
+        <div class="menu-wrapper">
+          <button class="menu-btn">⋮</button>
+          <div class="dropdown-menu">
+            <button>Edit</button>
+            <button>Delete</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="card-content">
+          <span class="archive-badge">Archived</span>
+          <h2 class="course-title"></h2>
+          <p><strong>ID:</strong></p>
+          <p><strong>Owner:</strong> </p>
+          <p><strong>Total Credit Points:</strong></p>
+          <button class="unarchive-btn">Unarchive</button>
+        </div>
+        <div class="menu-wrapper">
+          <button class="menu-btn">⋮</button>
+          <div class="dropdown-menu">
+            <button>Edit</button>
+            <button>Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p id="no-courses-msg" class="no-courses-msg">No courses available.</p>
+  </main>
+    <script src="admin_course_detail.js"></script>
+</body>
+</html>
