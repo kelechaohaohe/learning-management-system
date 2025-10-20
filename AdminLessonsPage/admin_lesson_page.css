@@ -1,0 +1,280 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f4f6f9;
+  color: #333;
+}
+
+/* Header + title */
+header {
+  color: white;
+  background-color: #09244d;
+  font-weight: bold;
+  padding: 30px;
+}
+
+h1 {
+  margin: 0;
+  color: white;
+  padding: 30px;
+  text-align: center;
+  background-color: #09244d;
+  font-weight: bold;
+  font-size: 50px;
+}
+
+/* Main container */
+.content {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* Lesson cards */
+.lessons-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.lesson-card {
+  position: relative;
+  background: #f9fafc;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lesson-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+/* Lesson Header */
+.lesson-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: bold;
+  color: #09244d;
+  margin-bottom: 10px;
+}
+
+/* Dots menu */
+.dots-container {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.dots-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.menu-content {
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  top: 25px;
+  right: 0;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 5px;
+  z-index: 10;
+}
+
+.menu-content button {
+  background: none;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.menu-content button:hover {
+  background-color: #eee;
+}
+
+/* Badges */
+.draft-badge {
+  background-color: orange;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  margin-right: 10px;
+}
+
+.archive-badge {
+  background-color: gray;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  margin-left: 10px;
+}
+
+/* Buttons */
+.publish-btn, .archive-btn, .unarchive-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  margin-right: 8px;
+}
+
+.publish-btn:hover,
+.archive-btn:hover,
+.unarchive-btn:hover {
+  background-color: #0056b3;
+}
+
+.center-button {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.button:hover {
+  background-color: #0056b3;
+}
+
+
+.theme-toggle {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  color: var(--text-color, #000);
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 25px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  background-color: #ccc;
+  border-radius: 25px;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transition: 0.3s;
+}
+
+.slider:before {
+  content: "";
+  position: absolute;
+  height: 19px;
+  width: 19px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.switch input:checked + .slider {
+  background-color: #4a90e2;
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+.theme-toggle .fa-sun {
+  color: white;
+}
+
+.theme-toggle .fa-moon {
+  color: black;
+}
+
+body.dark-mode {
+  background-color: #121212;
+  color: #f5f5f5;
+}
+
+body.dark-mode header,
+body.dark-mode h1 {
+  background-color: #1f1f1f;
+  color: white;
+}
+
+body.dark-mode .content {
+  background-color: #1e1e1e;
+  color: #f0f0f0;
+}
+
+body.dark-mode .lesson-card {
+  background-color: #2a2a2a;
+  border: 1px solid #444;
+}
+
+body.dark-mode .menu-content {
+  background-color: #333;
+  border: 1px solid #555;
+}
+
+body.dark-mode .menu-content button:hover {
+  background-color: #444;
+}
+
+body.dark-mode .button,
+body.dark-mode .publish-btn,
+body.dark-mode .archive-btn,
+body.dark-mode .unarchive-btn {
+  background-color: #3b82f6;
+  color: white;
+}
+
+body.dark-mode .button:hover,
+body.dark-mode .publish-btn:hover,
+body.dark-mode .archive-btn:hover,
+body.dark-mode .unarchive-btn:hover {
+  background-color: #2563eb;
+}
+
+body.dark-mode .theme-toggle .fa-sun {
+  color: #f5c542;
+}
+
+body.dark-mode .theme-toggle .fa-moon {
+  color: #ffffff;
+}
