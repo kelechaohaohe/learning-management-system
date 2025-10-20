@@ -4,14 +4,27 @@
   <meta charset="UTF-8">
   <title>Enroll in a Course</title>
   <link rel="stylesheet" href="../../../Login page/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body class="enroll-page">
   <header>
     Learning Management System
+    <div class="theme-toggle">
+            <i class="fa-solid fa-sun"></i>
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+            <i class="fa-solid fa-moon"></i>
+        </div>
     <h1>Available Courses</h1>
   </header>
 
   <div id="course-list" class="course-list">
+  </div>
+  
+  <div class="center-button">
+    <a href="../student.html">Back to Student Page</a>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.26.0/dist/umd/supabase.min.js"></script>
