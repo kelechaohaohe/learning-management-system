@@ -231,7 +231,7 @@ document.addEventListener("click", async (e) => {
   // Edit classroom
   if (e.target.classList.contains("edit-btn")) {
     const classroomId = e.target.getAttribute("data-id");
-    window.location.href = `../AdminCreateClass/admin_create_classroom.html?id=${classroomId}`;
+    window.location.href = `../AdminCreateClass/admin_classroom.html?id=${classroomId}`;
   }
 });
 
