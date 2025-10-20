@@ -74,7 +74,7 @@ label {
 }
 
 body.dark-mode label {
-  color:#9dc1ff;
+  color:white;
 }
 
 input, textarea, select {
@@ -581,15 +581,23 @@ body.dark-mode h2 {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
+body.dark-mode .card {
+  background-color: #1f1f1f;
+}
+
 .admin-dashboard .card h2 {
   color: #09244d;
   margin-bottom: 15px;
 }
 
 .admin-dashboard .profile-info p {
-  font-size: 16px;
+  font-size: 20px;
   margin: 8px 0;
   color: #333;
+}
+
+body.dark-mode .profile-info p {
+  color: white;
 }
 
 .admin-dashboard .back-btn {
@@ -647,10 +655,15 @@ body.dark-mode h2 {
 .admin-dashboard .instructors-card tr:hover {
   background-color: #f1f1f1;
 }
+
 .admin-dashboard .registrations-card table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 10px;
+}
+
+body.dark-mode .registrations-card h2 {
+  color:#9dc1ff;
 }
 
 .admin-dashboard .registrations-card th,
