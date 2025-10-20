@@ -78,10 +78,15 @@ document.addEventListener("DOMContentLoaded", async () => {
           <td>${u.lastName || "-"}</td>
           <td>${u.email || "-"}</td>
           <td>${u.role || "-"}</td>
+          <td><button class="remove-btn" data-email="${u.email}">Remove</button></td>
         `;
         tableBody.appendChild(row);
+
+        row.querySelector(".remove-btn").addEventListener("click", (e) => {
+          removeUser(e, u.email, u.role);
+        });
       });
-  
+
     } catch (err) {
       console.error("Error loading admin profile:", err);
     }
@@ -92,3 +97,71 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   });
   
+
+async function removeUser(e, email, role) {
+  if (!confirm(`Are you sure you want to remove ${role} ${email}?`)) return;
+
+  try {
+    const { error: userError } = await supabase
+      .from("users")
+      .delete()
+      .eq("email", email);
+    if (userError) throw userError;
+
+    const { error: gradesError } = await supabase
+      .from("grades")
+      .delete()
+      .eq("student_email", email);
+    if (gradesError) throw gradesError;
+
+    if (role === "student") {
+      // Remove from classrooms.students array
+      const { data: classrooms, error: classroomFetchError } = await supabase
+        .from("classrooms")
+        .select("id, students");
+      if (classroomFetchError) throw classroomFetchError;
+
+      for (const classroom of classrooms) {
+        const currentStudents = Array.isArray(classroom.students)
+          ? classroom.students
+          : JSON.parse(classroom.students || "[]");
+
+        if (currentStudents.includes(email)) {
+          const updatedStudents = currentStudents.filter((s) => s !== email);
+          const { error: classroomUpdateError } = await supabase
+            .from("classrooms")
+            .update({ students: updatedStudents })
+            .eq("id", classroom.id);
+          if (classroomUpdateError) throw classroomUpdateError;
+        }
+      }
+
+      // Remove from courses.students array
+      const { data: courses, error: courseFetchError } = await supabase
+        .from("courses")
+        .select("id, Students_Enrolled");
+      if (courseFetchError) throw courseFetchError;
+
+      for (const course of courses) {
+        const currentStudents = Array.isArray(course.Students_Enrolled)
+          ? course.Students_Enrolled
+          : JSON.parse(course.Students_Enrolled || "[]");
+
+        if (currentStudents.includes(email)) {
+          const updatedStudents = currentStudents.filter((s) => s !== email);
+          const { error: courseUpdateError } = await supabase
+            .from("courses")
+            .update({ Students_Enrolled: updatedStudents })
+            .eq("id", course.id);
+          if (courseUpdateError) throw courseUpdateError;
+        }
+      }
+    }
+
+    alert(`${role.charAt(0).toUpperCase() + role.slice(1)} ${email} removed successfully.`);
+    e.target.closest("tr").remove();
+  } catch (error) {
+    console.error("❌ Failed to remove user or clean up related data:", error);
+    alert("Failed to remove user or clean up related data. Check console for details.");
+  }
+}
