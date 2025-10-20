@@ -139,6 +139,6 @@ document
       console.error(error);
     } else {
       alert("Classroom created successfully!");
-      window.location.href = "../AdminPage/admin_dashboard.html";
+      window.location.href = "../Login page/admin/admin.html";
     }
   });
