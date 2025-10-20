@@ -122,7 +122,13 @@ button:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  min-height: 120px; /* make it taller */
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 10px;
+  background-color: #fff;
 }
+
 
 #prerequisite > div {
   background-color: #f4f4f4;
@@ -222,4 +228,55 @@ body.dark-mode .tag-input {
 body.dark-mode .cancel-link {
   background-color: #444;
   color: #fff;
+}
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.form-header-left a,
+.form-header-right a {
+  display: inline-block;
+  padding: 10px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.form-header-left a {
+  background-color: #3b82f6; /* blue Save button */
+  color: white;
+}
+
+.form-header-left a:hover {
+  background-color: #2563eb;
+}
+
+.form-header-right a {
+  background-color: #ccc; /* gray Cancel button */
+  color: black;
+}
+
+.form-header-right a:hover {
+  background-color: #999;
+}
+.button {
+  display: inline-block;
+  background-color: #3b82f6;
+  color: white;
+  font-weight: bold;
+  padding: 12px 30px;
+  border-radius: 8px;
+  text-decoration: none;
+  margin-top: 20px;
+}
+
+.button:hover {
+  background-color: #2563eb;
+}
+body.dark-mode #prerequisite {
+  background-color: #2a2a2a;
+  color: #fff;
+  border-color: #555;
 }
