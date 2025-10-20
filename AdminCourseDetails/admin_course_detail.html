@@ -8,8 +8,21 @@
 </head>
 
 <body>
+  <!-- HEADER -->
   <header>
-      <main class="content">
+    Learning Management System
+    <div class="theme-toggle">
+      <i class="fa-solid fa-sun"></i>
+      <label class="switch">
+        <input type="checkbox">
+        <span class="slider"></span>
+      </label>
+      <i class="fa-solid fa-moon"></i>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
     <h1>Course Details</h1>
 
     <!-- Course Title -->
@@ -21,29 +34,20 @@
       <p><strong>Description:</strong> <span id="course-description"></span></p>
       <p><strong>Total Credit Points:</strong> <span id="total-credits">0</span></p>
     </div>
-        <!-- Lessons Section -->
+
+    <!-- Lessons Section -->
     <section class="lessons-section">
       <h2>Lessons in this Course</h2>
       <div id="lessons-list" class="lessons-list">
         <p>No lessons yet.</p>
       </div>
     </section>
-        <!-- Back Button -->
+
+    <!-- Back Button -->
     <div class="center-button">
       <a href="../InstructorCoursesPage/course_page.html" class="button">Back to Courses</a>
     </div>
-
   </main>
-
-    Learning Management System
-    <div class="theme-toggle">
-      <i class="fa-solid fa-sun"></i>
-      <label class="switch">
-        <input type="checkbox">
-        <span class="slider"></span>
-      </label>
-      <i class="fa-solid fa-moon"></i>
-    </div>
-  </header>
+  <script src="admin_course_detail.js"></script>
 </body>
 </html>
