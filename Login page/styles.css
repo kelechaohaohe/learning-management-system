@@ -70,7 +70,11 @@ label {
     margin-bottom: 8px;
     font-weight: 600;
     color: #000000;
-    text-align: center;   
+    text-align: center;  
+}
+
+body.dark-mode label {
+  color:#9dc1ff;
 }
 
 input, textarea, select {
@@ -1340,9 +1344,32 @@ body.dark-mode .dashboard-card h2 {
   color: #9dc1ff; /* soft bluish tone for headings */
 }
 
-body.dark-mode a.button {
-  background-color: #3b5998;
+body.dark-mode .dash-card {
+  background: #1f1f1f;
+  color: #e0e0e0;
+  border: 1px solid #d5e5ff;
+  box-shadow: 0 4px 8px rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .dash-card:hover {
+  box-shadow: 0 6px 16px rgba(186, 222, 255, 0.4);
+}
+
+body.dark-mode .dash-card h2 {
+  color: #9dc1ff;
+}
+
+body.dark-mode .dash-card p {
   color: white;
+}
+
+body.dark-mode a.button {
+  background-color: #007bff;
+  color: white;
+}
+
+body.dark-mode a.button:hover {
+  background-color: #0056b3;
 }
 
 body.dark-mode .unenroll-btn {
