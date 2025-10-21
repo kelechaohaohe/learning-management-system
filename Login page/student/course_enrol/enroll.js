@@ -123,6 +123,9 @@ async function enroll(course) {
     console.error(error);
     alert("Enrollment failed.");
   } else {
+    localStorage.setItem("selectedCourseId", course.id);
+    localStorage.setItem("selectedCourseTitle", course.title);
+    
     alert(`You are now enrolled in ${course.id}`);
     window.location.href = '../student.html';
   } 
