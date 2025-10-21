@@ -68,7 +68,7 @@ h1 {
 
 body.dark-mode .card {
   background-color: #1f1f1f;
-  border: 1px solid #d5e5ff
+  border: 1px solid #d5e5ff;
 }
 
 .card:hover {

@@ -94,12 +94,12 @@ button#createCourseBtn:hover {
 .card-content {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .course-title {
-  font-size: 1.3rem; /* smaller than before */
-  font-weight: 600;
+  font-size: 25px; /* smaller than before */
+  font-weight: bolder;
   color: #09244d;
   margin: 0 0 4px 0;
   text-align: center;
@@ -127,12 +127,6 @@ button#createCourseBtn:hover {
   font-weight: 700;
   color: #09244d;
   margin-bottom: 5px;
-}
-
-.course-card h3 {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: black;
 }
 
 .course-card p {
@@ -170,9 +164,12 @@ button#createCourseBtn:hover {
 
 #courses-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(3,1fr);
   gap: 20px;
   margin-top: 20px;
+  padding: 0 50px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .menu-btn {
@@ -433,4 +430,21 @@ body.dark-mode .theme-toggle .fa-sun {
 
 body.dark-mode .theme-toggle .fa-moon {
   color: #ffffff;
+}
+
+body.dark-mode .course-title {
+  color: #9dc1ff;
+}
+
+body.dark-mode .course-card {
+  background-color: #1f1f1f;
+  border: 1px solid #d5e5ff;
+}
+
+body.dark-mode .course-card:hover {
+  box-shadow: 0 6px 16px rgba(186, 222, 255, 0.4);
+}
+
+body.dark-mode .course-card p {
+  color: white;
 }
