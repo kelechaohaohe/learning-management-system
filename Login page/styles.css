@@ -637,6 +637,7 @@ body.dark-mode .card {
   font-size: 20px;
   margin: 8px 0;
   color: #333;
+  text-align: left;
 }
 
 body.dark-mode .profile-info p {
