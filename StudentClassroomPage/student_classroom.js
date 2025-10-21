@@ -127,7 +127,7 @@ async function loadClassrooms() {
       <td>${classroom.owner || "Unknown"}</td>
       <td>${courseTitles.join(", ")}</td>
       <td>${totalLessons}</td>
-      <td><button class="allocate-btn" data-id="${classroom.id}">Allocate</button></td>
+      <td><button type="button" class="allocate-btn" data-id="${classroom.id}">Allocate</button></td>
     `;
     classroomList.appendChild(row);
   }
@@ -187,7 +187,7 @@ async function allocateClassroom(classroomId) {
       return;
     }
 
-  showMessage(`Successfully allocated to classroom ${classroomId}!`, "success");
+  showMessage(`Successfully allocated to classroom!`, "success");
 }
 
 // Utility: Show temporary message
@@ -197,8 +197,7 @@ function showMessage(text, type = "info") {
   messageDiv.className = `message ${type}`;
 
   setTimeout(() => {
-    messageDiv.textContent = "";
-    messageDiv.className = "message";
-  }, 3000);
+    window.location.href = "../Login page/student/student.html";
+  }, 100);
 }
 
