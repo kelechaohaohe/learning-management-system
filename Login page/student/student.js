@@ -68,38 +68,6 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
   window.location.href = "../login.html";
 });
 
-async function unenroll(courseId,userEmail) {
-  const { data: course, error: courseError } = await supabase
-    .from("courses")
-    .select("Students_Enrolled")
-    .eq("id", courseId)
-    .single();
-
-  if (courseError) {
-    console.error("Error fetching course:", courseError);
-    alert("Failed to unenroll. See console for details.");
-    return;
-  }
-
-  const currentStudents = course.Students_Enrolled || [];
-
-  const updatedStudents = currentStudents.filter(email => email !== userEmail);
-
-  const { error: updateError } = await supabase
-    .from("courses")
-    .update({ Students_Enrolled: updatedStudents })
-    .eq("id", courseId);
-
-  if (updateError) {
-    console.error("Error unenrolling from course:", updateError);
-    alert("Failed to unenroll. See console for details.");
-    return;
-  }
-
-  alert("Successfully unenrolled from course.");
-  window.location.reload();
-}
-
 (async () => {
   const container = document.getElementById("course-status");
   const user = JSON.parse(localStorage.getItem("loggedInUser"));
@@ -196,3 +164,65 @@ async function unenroll(courseId,userEmail) {
     classroomContainer.style.fontWeight = "bold";
   }
 })();
+
+async function unenroll(courseId, userEmail) {
+  try {
+    // 1. Remove student from course
+    const { data: course, error: courseError } = await supabase
+      .from("courses")
+      .select("Students_Enrolled")
+      .eq("id", courseId)
+      .single();
+
+    if (courseError) throw courseError;
+
+    const updatedStudents = (course.Students_Enrolled || []).filter(email => email !== userEmail);
+
+    const { error: updateCourseError } = await supabase
+      .from("courses")
+      .update({ Students_Enrolled: updatedStudents })
+      .eq("id", courseId);
+
+    if (updateCourseError) throw updateCourseError;
+
+    // 2. Find all classrooms for this course where the student is enrolled
+    const { data: classrooms, error: classroomError } = await supabase
+      .from("classrooms")
+      .select("classroom_id, students")
+      .contains("students", JSON.stringify([userEmail]))  // use array, not JSON.stringify
+      .eq("course_list", courseId);
+
+    if (classroomError) throw classroomError;
+
+    // 3. Remove student from classrooms and delete their grades
+    for (const cls of classrooms) {
+      // Remove student from classroom
+      const updatedClassStudents = cls.students.filter(email => email !== userEmail);
+
+      const { error: updateClassError } = await supabase
+        .from("classrooms")
+        .update({ students: updatedClassStudents })
+        .eq("classroom_id", cls.classroom_id);
+
+      if (updateClassError) console.error(`Failed to remove from classroom ${cls.classroom_id}:`, updateClassError);
+
+      // Delete all grades in this classroom for this student
+      const { error: gradesError } = await supabase
+        .from("grades")
+        .delete()
+        .eq("classroom_id", cls.classroom_id)
+        .eq("student_email", userEmail);
+
+      if (gradesError) console.error(`Failed to delete grades in classroom ${cls.classroom_id}:`, gradesError);
+    }
+
+    alert("Successfully unenrolled from course, removed from classrooms, and all grades deleted.");
+    window.location.reload();
+
+  } catch (err) {
+    console.error("Unenroll failed:", err);
+    alert("Failed to unenroll. See console for details.");
+  }
+}
+
+
