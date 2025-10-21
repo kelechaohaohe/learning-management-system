@@ -57,6 +57,10 @@ label {
     text-align: justify;
 }
 
+body.dark-mode #lessonContainer label {
+  color: black;
+}
+
 select {
   width: 100%;
   padding: 10px;
@@ -90,6 +94,7 @@ input {
     border: none;
     border-radius: 8px;
     margin: 0 auto 20px; 
+    cursor: pointer;
 }
 
 .btn-primary:hover {
@@ -137,12 +142,14 @@ input {
     padding: 10px 0;
 }
 
+
 /* Each checkbox wrapper */
 .student-box, #lessonContainer > div {
     display: flex;
     align-items: center;
     gap: 8px;
     background-color: #f4f4f4;
+    color: black;
     padding: 8px 12px;
     border-radius: 8px;
     border: 1px solid #ccc;
@@ -326,18 +333,20 @@ body.dark-mode .theme-toggle .fa-moon {
   color: #ffffff;
 }
 /* Make only labels and headings white in dark mode (not option/checkbox text) */
-body.dark-mode label:not(.student-box label),
 body.dark-mode legend,
-body.dark-mode h1,
 body.dark-mode .form-header a {
-  color: #fff !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode label:not(.student-box label) {
+  color: white;
 }
 
 /* Keep normal input text readable */
 body.dark-mode input,
 body.dark-mode textarea {
-  color: #fff;
-  background-color: #2a2a2a;
+  color: #000000;
+  background-color: #ffffff;
   border-color: #444;
 }
 
@@ -346,7 +355,7 @@ body.dark-mode select,
 body.dark-mode option,
 body.dark-mode .student-box label {
   color: #000;
-  background-color: #fff;
+  background-color: #f6f6f6;
 }
 
 /* Placeholder visibility */

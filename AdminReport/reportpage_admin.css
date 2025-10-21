@@ -24,7 +24,7 @@ h1 {
 .report-card {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 2rem;
+    gap: 1rem;
     padding: 2rem;
     max-width: 1400px;
     margin: 0 auto;
@@ -52,12 +52,29 @@ h1 {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+body.dark-mode .report-section {
+  background-color: #1f1f1f;
+  border: 1px solid #d5e5ff;
+}
+
+body.dark-mode .report-section:hover {
+  box-shadow: 0 6px 16px rgba(186, 222, 255, 0.4);
+}
+
 .report-section h2 {
     text-align: center;
 }
 
+body.dark-mode .report-section h2 {
+  color: #9dc1ff;
+}
+
 .report-section p {
     text-align: left;
+}
+
+body.dark-mode .report-section p {
+  color: white;
 }
 
 .report-section:hover {

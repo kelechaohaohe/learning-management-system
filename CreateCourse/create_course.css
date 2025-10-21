@@ -357,8 +357,8 @@ body.dark-mode legend {
 body.dark-mode input,
 body.dark-mode select,
 body.dark-mode textarea {
-  background-color: #2a2a2a;
-  color: #ffffff;
+  background-color: #fcfcfc;
+  color: #000000;
   border-color: #555;
 }
 
@@ -370,9 +370,13 @@ body.dark-mode textarea:focus {
 }
 
 body.dark-mode #lesson > div {
-  background-color: #2c2c2c;
+  background-color: #ffffff;
   border-color: #444;
   color: #f0f0f0;
+}
+
+body.dark-mode #lesson label {
+  color: black;
 }
 
 body.dark-mode button {
