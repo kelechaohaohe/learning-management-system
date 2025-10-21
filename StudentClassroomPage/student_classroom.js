@@ -46,7 +46,7 @@ async function loadClassrooms() {
   // Step 1: Check if student already in a classroom
   const { data: existing, error: existingError } = await supabase
     .from("classrooms")
-    .select("classroom_id")
+    .select('classroom_id,"Draft Mode",Archived,students')
     .contains("students", JSON.stringify([user.email]));
 
   if (existingError) {
@@ -54,8 +54,11 @@ async function loadClassrooms() {
     showMessage("Error verifying your classroom enrollment.", "error");
     return;
   }
+  const activeEnrollment = (existing || []).some(
+    (cls) => !cls["Draft Mode"] && !cls.Archived
+  );
 
-  if (existing && existing.length > 0) {
+  if (activeEnrollment) {
     showMessage("You are already enrolled in a classroom. Please unenroll first.", "info");
     setTimeout(() => {
       window.location.href = "../Login page/student/student.html";

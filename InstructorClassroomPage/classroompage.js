@@ -77,6 +77,30 @@ function addUnarchiveButton(div, classroom) {
         e.stopPropagation();
         if (!confirm(`Unarchive classroom "${classroom.title}"?`)) return;
         try {
+                // Step 1: Fetch students for this classroom
+          const students = Array.isArray(classroom.students) ? classroom.students : [];
+
+          if (students.length > 0) {
+            // Step 2: Check for conflicts
+            const { data: conflicts, error: checkError } = await supabase
+              .from("classrooms")
+              .select("classroom_id, students, title")
+              .contains("students", JSON.stringify(students))
+              .eq("Archived", false)
+              .eq("Draft Mode", false)
+              .neq("id", classroom.id);
+
+            if (checkError) throw checkError;
+
+            if (conflicts && conflicts.length > 0) {
+              alert(
+                `Cannot unarchive. Some students are already enrolled in active classrooms:\n${conflicts
+                  .map((c) => `- ${c.title} (${c.classroom_id})`)
+                  .join("\n")}\n\nPlease remove or change these students first.`
+              );
+              return; // 🚫 stop
+            }
+          }
             const { error } = await supabase
                 .from("classrooms")
                 .update({ Archived: false })
@@ -146,6 +170,31 @@ async function displayClassrooms() {
           e.stopPropagation();
           if (!confirm(`Publish classroom "${classroom.title}"?`)) return;
           try {
+            // Step 1: Fetch students for this classroom
+            const students = Array.isArray(classroom.students) ? classroom.students : [];
+
+            if (students.length > 0) {
+              // Step 2: Check for overlapping enrollment
+              const { data: conflicts, error: checkError } = await supabase
+              .from("classrooms")
+              .select("classroom_id, students, title")
+              .contains("students", JSON.stringify(students))
+              .eq("Archived", false)
+              .eq("Draft Mode", false)
+              .neq("id", classroom.id); // exclude current classroom
+              if (checkError) throw checkError;
+
+              // Step 3: If any overlaps found, stop publishing
+              if (conflicts && conflicts.length > 0) {
+                alert(
+                  `Cannot publish. Some students are already assigned to active classrooms:\n${conflicts
+                    .map((c) => `- ${c.title} (${c.classroom_id})`)
+                    .join("\n")}\n\nPlease modify the student list first.`
+                );
+                return; //  stop
+              }
+            }
+
             const { error } = await supabase
               .from("classrooms")
               .update({ "Draft Mode": false })
