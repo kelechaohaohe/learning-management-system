@@ -161,4 +161,38 @@ async function unenroll(courseId,userEmail) {
 }
 })();
 
+(async () => {
+  const classroomContainer = document.getElementById("classroom-status");
+  const user = JSON.parse(localStorage.getItem("loggedInUser"));
 
+  try {
+    const { data: classrooms, error } = await supabase
+      .from("classrooms")
+      .select("classroom_id")
+      .contains("students", JSON.stringify([user.email]))
+      .eq("Archived", false)
+      .eq("Draft Mode", false);
+
+    if (error) throw error;
+
+    const count = classrooms ? classrooms.length : 0;
+
+    // Create a clickable card
+    const card = document.createElement("div");
+    card.classList.add("classroom-card");
+    card.innerHTML = `Active Classrooms: ${count}`;
+
+    // Redirect on click
+    document.getElementById("classrooms-card").addEventListener("click", () => {
+      window.location.href = `../../StudentAccessClassroom/student_access_classroom.html`;
+    });
+
+    classroomContainer.appendChild(card);
+
+  } catch (err) {
+    console.error("Error fetching classrooms:", err);
+    classroomContainer.textContent = "Error loading classroom info.";
+    classroomContainer.style.color = "red";
+    classroomContainer.style.fontWeight = "bold";
+  }
+})();
