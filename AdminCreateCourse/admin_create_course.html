@@ -53,7 +53,7 @@
         <div class = "form-group">
             <fieldset>
                 <legend>Lessons</legend>
-                <div id="lesson" class="lessons-list"></div> <!-- checkboxes will be added here -->
+                <div id="lesson"></div> <!-- checkboxes will be added here -->
               </fieldset>
         </div>
 
@@ -63,7 +63,8 @@
     </main>
     <center><button class="back-btn" onclick="window.location.href='../AdminCoursesPage/admin_course_page.html'">Back to Admin Page</button></center>
   
-    <script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.26.0/dist/umd/supabase.min.js"></script>
+     <script>
      const SUPABASE_URL = "https://mavdxyhwlfyzyarukwbr.supabase.co";   // replace
      const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hdmR4eWh3bGZ5enlhcnVrd2JyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgxNjc3MjYsImV4cCI6MjA3Mzc0MzcyNn0.ZCvZ8IYV6QzXZN5dNC7NxZIXZl0YBI2ThjBLisfebYQ";              // replace
      const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
