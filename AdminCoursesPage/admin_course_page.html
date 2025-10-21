@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title> Courses </title>
-    <link rel="stylesheet" href="admin_course_page.css">
+    <link rel="stylesheet" href="admin_courses_page.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 </head>
@@ -24,21 +24,23 @@
 
     <h1>Courses Page</h1>
 
-    <main class="content">
-        <div class="button-container">
-            <a href="../CreateCourse/create_course.html" class="button" id="createCourseBtn">Create Course</a>
+      <main class="content">
+        <div class="button-box">
+          <a href="../AdminCreateCourse/admin_create_course.html" class="button" id="createCourseBtn">
+            Create Course
+          </a>
+          <a href="../Login page/admin/admin.html" class="button" id="instructor_pageBtn">
+            Go back to Admin Page
+          </a>
         </div>
 
-        <div id="courses-container"></div>
+        <div id="courses-container" class="courses-container"></div>
 
-        <p id="no-courses-msg" style="text-align:center; margin:5px 0;">
-            No courses yet. Click Create Course to create one.
+        <p id="no-courses-msg" class="no-courses-msg">
+          No courses yet. Click Create Course to create one.
         </p>
+      </main>
 
-        <div class="center-button">
-            <a href = "../Login page/admin/admin.html" class = "button" id = "instructor_pageBtn">Go back to Admin page</a>
-        </div>
-    </main>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.26.0/dist/umd/supabase.min.js"></script>
     <script>

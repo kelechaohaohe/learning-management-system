@@ -159,9 +159,6 @@ h1 {
   font-style: italic;
 }
 
-/* =========================
-   Theme Toggle Styles
-   ========================= */
 .theme-toggle {
   position: absolute;
   top: 15px;
@@ -216,4 +213,38 @@ h1 {
 
 .switch input:checked + .slider:before {
   transform: translateX(24px);
+}
+.button-box {
+  background-color: #09244d; /* primary blue */
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+.button-box .button {
+  background-color: white;
+  color: #007bff;
+  font-weight: 600;
+  border: 2px solid white;
+  border-radius: 8px;
+  padding: 10px 18px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.button-box .button:hover {
+  background-color: #0056b3;
+  color: white;
+  border-color: #0056b3;
+}
+
+.courses-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* consistent spacing */
 }
