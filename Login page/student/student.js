@@ -170,7 +170,7 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
         <small>Click to view details</small><br>
 
         <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
-          <button class="view-grades-btn">View All Grades</button>
+          <a href="../../StudentAccessClassroom/student_access_classroom.html" class="enroll-btn">View all grades</a>
           <button class="unenroll-btn" data-id="${cls.classroom_id}">Unenroll</button>
         </div>
       </div>
