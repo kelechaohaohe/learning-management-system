@@ -1,26 +1,25 @@
 body {
-  margin: 0;
-  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background-color: #f4f6f9;
-  color: #333;
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
 }
 
 header {
-  color: white;
-  background-color: #09244d;
-  font-weight: bold;
-  padding: 30px;
-  position: relative;
+    color: white;
+    background-color: #09244d;
+    font-weight: bold;
+    padding: 30px;
 }
 
 h1 {
-  margin: 0;
-  color: white;
-  padding: 30px;
-  text-align: center;
-  background-color: #09244d;
-  font-weight: bold;
-  font-size: 50px;
+    margin: 0;
+    color: white;
+    padding: 30px;
+    text-align: center;
+    background-color: #09244d;
+    font-weight: bold;
+    font-size: 50px;
 }
 
 .content {
@@ -32,9 +31,38 @@ h1 {
   box-shadow: 0 4px 10px rgba(0,0,0,0.08);
 }
 
-.lesson-meta p {
+.course-meta p {
   font-size: 1rem;
   margin: 0.5rem 0;
+}
+
+.lessons-section {
+  margin-top: 2rem;
+}
+
+.lessons-section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: #09244d;
+}
+
+.lessons-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.lesson-card {
+  background: #f9fafc;
+  border: 1px solid #ddd;
+  padding: 1rem;
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lesson-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
 }
 
 .center-button {
@@ -45,7 +73,7 @@ h1 {
 .button {
   display: inline-block;
   padding: 10px 20px;
-  background-color: #3b82f6; /* consistent blue */
+  background-color: #007bff;
   color: white;
   text-decoration: none;
   border-radius: 5px;
@@ -54,14 +82,12 @@ h1 {
   font-family: inherit;
   margin: 6px;
   text-align: center;
-  transition: background-color 0.3s ease;
 }
 
 .button:hover {
-  background-color: #2563eb;
+  background-color: #0056b3;
 }
-
-/* ========== THEME TOGGLE ========== */
+/* Container for the toggle and icons */
 .theme-toggle {
   position: absolute;
   top: 15px;
@@ -73,6 +99,7 @@ h1 {
   color: var(--text-color, #000);
 }
 
+/* Switch itself */
 .switch {
   position: relative;
   display: inline-block;
@@ -80,12 +107,14 @@ h1 {
   height: 25px;
 }
 
+/* Hide default checkbox */
 .switch input {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
+/* Background bar */
 .slider {
   position: absolute;
   cursor: pointer;
@@ -98,6 +127,7 @@ h1 {
   transition: 0.3s;
 }
 
+/* Circle knob */
 .slider:before {
   content: "";
   position: absolute;
@@ -110,6 +140,7 @@ h1 {
   transition: 0.3s;
 }
 
+/* Visual change when toggled */
 .switch input:checked + .slider {
   background-color: #4a90e2;
 }
@@ -118,6 +149,7 @@ h1 {
   transform: translateX(24px);
 }
 
+/* Updated: icon colors */
 .theme-toggle .fa-sun {
   color: white;
 }
@@ -125,35 +157,54 @@ h1 {
 .theme-toggle .fa-moon {
   color: black;
 }
-
-/* ========== DARK MODE ========== */
+/* ==============================
+   DARK MODE STYLES
+   ============================== */
 body.dark-mode {
   background-color: #121212;
   color: #f5f5f5;
 }
 
-body.dark-mode header,
+body.dark-mode header {
+  background-color: #1f1f1f;
+  color: #ffffff;
+}
+
 body.dark-mode h1 {
   background-color: #1f1f1f;
   color: #ffffff;
 }
 
-body.dark-mode .content {
+body.dark-mode form {
   background-color: #1e1e1e;
   color: #f0f0f0;
   box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
 }
 
-body.dark-mode .lesson-meta p {
-  color: #ddd;
+body.dark-mode th {
+  background-color: #333;
+  color: #ffffff;
 }
 
-body.dark-mode .button {
+body.dark-mode td {
+  background-color: #1c1c1c;
+  color: #f0f0f0;
+}
+
+body.dark-mode tr:nth-child(even) {
+  background-color: #2a2a2a;
+}
+
+body.dark-mode tr:hover {
+  background-color: #333333;
+}
+
+body.dark-mode .center-button .button {
   background-color: #3b82f6;
   color: white;
 }
 
-body.dark-mode .button:hover {
+body.dark-mode .center-button .button:hover {
   background-color: #2563eb;
 }
 
