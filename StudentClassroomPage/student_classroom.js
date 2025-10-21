@@ -21,7 +21,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-// Classroom Fetching & Allocation Logic
 
 // Get references to DOM elements
 const classroomList = document.getElementById("classroom-list");
@@ -32,82 +31,164 @@ window.addEventListener("DOMContentLoaded", async () => {
   await loadClassrooms();
 });
 
-
 // Load classroom data from Supabase
 
 async function loadClassrooms() {
-  classroomList.innerHTML = `<tr><td colspan="4">Loading classrooms...</td></tr>`;
+  const user = JSON.parse(localStorage.getItem("loggedInUser"));
+  const selectedCourseId = localStorage.getItem("selectedCourseId");
+  const selectedCourseTitle = localStorage.getItem("selectedCourseTitle");
 
-  const { data, error } = await supabase
-    .from("classrooms") // your Supabase table name
-    .select("*");
+  if (!user || user.role !== "student") {
+    showMessage("Please log in as a student.", "error");
+    return;
+  }
+
+  if (!selectedCourseId) {
+    classroomList.innerHTML = `<tr><td colspan="6">No selected course found. Please enroll in a course first.</td></tr>`;
+    return;
+  }
+
+  // Optional: Show which course is being viewed
+  const form = document.getElementById("studentClassroomForm");
+  const courseHeader = document.createElement("h3");
+  courseHeader.textContent = `Classrooms for Course: ${selectedCourseTitle} (${selectedCourseId})`;
+  form.insertBefore(courseHeader, form.querySelector("table"));
+
+  // 1 Get all classrooms (we’ll filter safely)
+  const { data: classrooms, error } = await supabase
+  .from("classrooms")
+  .select("*");
 
   if (error) {
-    console.error("Error loading classrooms:", error);
-    classroomList.innerHTML = `<tr><td colspan="4">Failed to load classrooms.</td></tr>`;
+  console.error("Error loading classrooms:", error);
+  classroomList.innerHTML = `<tr><td colspan="6">Failed to load classrooms.</td></tr>`;
+  return;
+  }
+
+  //  Filter classrooms that contain the selected course
+  const validClassrooms = classrooms.filter((c) => {
+  const list = c.course_list;
+  if (Array.isArray(list)) return list.includes(selectedCourseId);
+  if (typeof list === "string") {
+    return list.split(",").map((x) => x.trim()).includes(selectedCourseId);
+  }
+  return false;
+  });
+
+  if (validClassrooms.length === 0) {
+    classroomList.innerHTML = `<tr><td colspan="6">No classrooms found for this course.</td></tr>`;
     return;
   }
 
-  if (!data || data.length === 0) {
-    classroomList.innerHTML = `<tr><td colspan="4">No classrooms found.</td></tr>`;
+  //  Get all courses (to display titles + lessons)
+  const { data: allCourses, error: courseError } = await supabase
+    .from("courses")
+    .select("id, title, lesson_ids");
+
+  if (courseError) {
+    console.error("Error loading courses:", courseError);
+    showMessage("Failed to load course info.", "error");
     return;
   }
 
-  // Clear and populate table rows
+  // 4Render classroom table with course + lesson info
   classroomList.innerHTML = "";
-  data.forEach((classroom) => {
+  
+  for (const classroom of validClassrooms) {
+    const courseList = Array.isArray(classroom.course_list)
+      ? classroom.course_list
+      : typeof classroom.course_list === "string"
+      ? classroom.course_list.split(",").map((s) => s.trim())
+      : [];
+
+    // Collect course titles & total lessons
+    const courseTitles = [];
+    let totalLessons = 0;
+
+    for (const cid of courseList) {
+      const course = allCourses.find(
+        (c) => String(c.id).trim() === String(cid).trim()
+      );
+      if (course) {
+        courseTitles.push(course.title || cid);
+        if (Array.isArray(course.lesson_ids)) {
+          totalLessons += course.lesson_ids.length;
+        }
+      } else {
+        // fallback if course not found in courses table
+        courseTitles.push(cid);
+      }
+    }
+
     const row = document.createElement("tr");
-
-    const idCell = document.createElement("td");
-    idCell.textContent = classroom.classroom_id;
-
-    const titleCell = document.createElement("td");
-    titleCell.textContent = classroom.title;
-
-    const lessonsCell = document.createElement("td");
-    lessonsCell.textContent = classroom.lessons || "0";
-
-    const allocateCell = document.createElement("td");
-    const allocateBtn = document.createElement("button");
-    allocateBtn.textContent = "Allocate";
-    allocateBtn.classList.add("allocate-btn");
-    allocateBtn.addEventListener("click", () => allocateClassroom(classroom.id));
-    allocateCell.appendChild(allocateBtn);
-
-    row.appendChild(idCell);
-    row.appendChild(titleCell);
-    row.appendChild(lessonsCell);
-    row.appendChild(allocateCell);
-
+    row.innerHTML = `
+      <td>${classroom.classroom_id}</td>
+      <td>${classroom.title}</td>
+      <td>${classroom.owner || "Unknown"}</td>
+      <td>${courseTitles.join(", ")}</td>
+      <td>${totalLessons}</td>
+      <td><button class="allocate-btn" data-id="${classroom.id}">Allocate</button></td>
+    `;
     classroomList.appendChild(row);
+  }
+
+
+  // Add allocation event listeners
+  document.querySelectorAll(".allocate-btn").forEach((btn) => {
+    btn.addEventListener("click", () => allocateClassroom(btn.dataset.id));
   });
 }
-
 
 // Handle Allocate Button
 
 async function allocateClassroom(classroomId) {
-  // Example: use stored student_id (replace this with your real student session logic)
-  const studentId = localStorage.getItem("student_id");
-
-  if (!studentId) {
-    showMessage("No student ID found. Please log in.", "error");
-    return;
-  }
-
-  const { error } = await supabase
-    .from("student_classrooms")
-    .insert([{ student_id: studentId, classroom_id: classroomId }]);
-
-  if (error) {
-    console.error("Allocation error:", error);
-    showMessage("Failed to allocate classroom.", "error");
-    return;
-  }
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (!user || user.role !== "student") {
+      showMessage("Please log in as a student.", "error");
+      return;
+    }
+  
+    //  Get the current classroom data
+    const { data: classroomData, error: fetchError } = await supabase
+      .from("classrooms")
+      .select("students")
+      .eq("id", classroomId)
+      .single();
+  
+    if (fetchError) {
+      console.error("Error fetching classroom:", fetchError);
+      showMessage("Failed to retrieve classroom info.", "error");
+      return;
+    }
+  
+    const currentStudents = Array.isArray(classroomData.students)
+      ? classroomData.students
+      : [];
+  
+    // Prevent duplicate enrollment
+    const userIdentifier = user.email; // or user.id depending on what you store
+    if (currentStudents.includes(userIdentifier)) {
+      showMessage("You are already allocated to this classroom.", "info");
+      return;
+    }
+  
+    //  Append student to array
+    const updatedStudents = [...currentStudents, userIdentifier];
+  
+    // Update classroom record in Supabase
+    const { error: updateError } = await supabase
+      .from("classrooms")
+      .update({ students: updatedStudents })
+      .eq("id", classroomId);
+  
+    if (updateError) {
+      console.error("Allocation error:", updateError);
+      showMessage("Failed to allocate classroom.", "error");
+      return;
+    }
 
   showMessage(`Successfully allocated to classroom ${classroomId}!`, "success");
 }
-
 
 // Utility: Show temporary message
 
