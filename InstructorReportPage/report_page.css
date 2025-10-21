@@ -42,9 +42,18 @@ h1 {
     transition: all 0.3s ease;
 }
 
+body.dark-mode .report-section {
+  background-color: #1f1f1f;
+  border: 1px solid #d5e5ff;
+}
+
 .report-section:hover {
     transform: translateY(-8px);
-    box-shadow: 0 10px 25px rgba(74, 144, 226, 0.2);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+
+body.dark-mode .report-section:hover {
+  box-shadow: 0 6px 16px rgba(186, 222, 255, 0.4);
 }
 
 .report-section h2 {
@@ -53,11 +62,19 @@ h1 {
     color: #09244d;
 }
 
+body.dark-mode .report-section h2 {
+  color: #9dc1ff;
+}
+
 .report-section p {
     color: #000000;
     margin: 1rem 0 1.5rem;
     font-size: 1.1rem;
     text-align: left;
+}
+
+body.dark-mode .report-section p {
+  color: white;
 }
 
 .center-button {

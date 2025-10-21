@@ -1710,7 +1710,9 @@ body.dark-mode .theme-toggle .fa-moon {
   padding: 2.5rem 2rem;
   text-align: center;
   width: 380px;           /* slightly wider */
-  height: 200px;          /* makes it rectangular like instructor's */
+  height: auto;          /* key: allow height to grow naturally */
+  min-height: 100px;     /* optional: ensures consistent base size */
+  overflow: visible;         /* makes it rectangular like instructor's */
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 

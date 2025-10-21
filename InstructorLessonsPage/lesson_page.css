@@ -79,7 +79,11 @@ header h1 {
     display: flex;
     flex-direction: column;
     gap: 6px; /* reduce gap */
+}
 
+body.dark-mode .lesson-card {
+  background-color: #1f1f1f;
+  border: 1px solid #d5e5ff;
 }
 
 .lesson-card:hover {
@@ -87,9 +91,21 @@ header h1 {
     box-shadow: 0 6px 14px rgba(0,0,0,0.15);
 }
 
+body.dark-mode .lesson-card:hover {
+  box-shadow: 0 6px 16px rgba(186, 222, 255, 0.4);
+}
+
 .lesson-card h2 {
     margin-bottom: 8px;
     font-size: 1.2rem;
+}
+
+body.dark-mode .lesson-id-title {
+  color: #9dc1ff;
+}
+
+body.dark-mode p {
+  color: white;
 }
 
 .dots-container {
@@ -119,14 +135,18 @@ header h1 {
     font-weight: 500;
     margin: 5px 0;
     color: #333;
+    text-align: left;
 }
-
 
 .dots-btn {
     font-size: 20px;
     background: none;
     border: none;
     cursor: pointer;
+}
+
+body.dark-mode .dots-btn {
+  color: white;
 }
 
 .menu-content {
