@@ -130,40 +130,102 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
 })();
 
 (async () => {
-  const classroomContainer = document.getElementById("classroom-status");
+  const container = document.getElementById("classroom-status");
   const user = JSON.parse(localStorage.getItem("loggedInUser"));
 
-  try {
-    const { data: classrooms, error } = await supabase
-      .from("classrooms")
-      .select("classroom_id")
-      .contains("students", JSON.stringify([user.email]))
-      .eq("Archived", false)
-      .eq("Draft Mode", false);
+  // Fetch all classrooms the student is enrolled in
+  const { data, error } = await supabase
+    .from("classrooms")
+    .select("classroom_id, title, owner, start_date, duration, students, course_list")
+    .contains("students", JSON.stringify([user.email]));
 
-    if (error) throw error;
+  if (error) {
+    console.error("Error fetching classrooms:", error);
+    container.textContent = "Error loading classroom info.";
+    return;
+  }
 
-    const count = classrooms ? classrooms.length : 0;
+  if (!data || data.length === 0) {
+    container.innerHTML = `
+      <div class="no-classroom">
+        <p>You are not enrolled in any classroom.</p>
+        <a href="../../StudentClassroomPage/student_classroom.html" class="enroll-btn">Join a Classroom</a>
+        <a href="../../StudentAccessClassroom/student_access_classroom.html" class="enroll-btn">View all grades</a>
+      </div>
+    `;
+    return;
+  }
 
-    // Create a clickable card
-    const card = document.createElement("div");
-    card.classList.add("classroom-card");
-    card.innerHTML = `Active Classrooms: ${count}`;
+  // Render all enrolled classrooms
+  container.innerHTML = data
+    .map(
+      (cls) => `
+      <div class="course-box" id="classrooms-card" style="cursor:pointer">
+        <p><strong>Classroom ID:</strong> ${cls.classroom_id}</p>
+        <p><strong>Title:</strong> ${cls.title || "Untitled"}</p>
+        <p><strong>Owner:</strong> ${cls.owner}</p>
+        <p><strong>Start Date:</strong> ${cls.start_date || "N/A"}</p>
+        <p><strong>Duration:</strong> ${cls.duration || "N/A"} week(s)</p>
+        <p><strong>Course:</strong> ${cls.course_list || "N/A"}</p>
+        <small>Click to view details</small><br>
 
-    // Redirect on click
-    document.getElementById("classrooms-card").addEventListener("click", () => {
+        <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
+          <button class="view-grades-btn">View All Grades</button>
+          <button class="unenroll-btn" data-id="${cls.classroom_id}">Unenroll</button>
+        </div>
+      </div>
+    `
+    )
+    .join("");
+
+  document.querySelectorAll(".view-grades-btn").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
       window.location.href = `../../StudentAccessClassroom/student_access_classroom.html`;
     });
+  });
 
-    classroomContainer.appendChild(card);
 
-  } catch (err) {
-    console.error("Error fetching classrooms:", err);
-    classroomContainer.textContent = "Error loading classroom info.";
-    classroomContainer.style.color = "red";
-    classroomContainer.style.fontWeight = "bold";
-  }
+  // Unenroll button handler
+  document.querySelectorAll(".unenroll-btn").forEach((btn) => {
+    btn.addEventListener("click", async (e) => {
+      const classroomId = e.target.dataset.id;
+      if (confirm(`Are you sure you want to unenroll from ${classroomId}?`)) {
+        await unenrollClassroom(classroomId, user.email);
+      }
+    });
+  });
 })();
+
+// Remove student from classroom
+async function unenrollClassroom(classroomId, userEmail) {
+  try {
+    // Fetch current classroom data
+    const { data: classroom, error: fetchError } = await supabase
+      .from("classrooms")
+      .select("students")
+      .eq("classroom_id", classroomId)
+      .single();
+
+    if (fetchError) throw fetchError;
+
+    const updatedStudents = (classroom.students || []).filter((s) => s !== userEmail);
+
+    const { error: updateError } = await supabase
+      .from("classrooms")
+      .update({ students: updatedStudents })
+      .eq("classroom_id", classroomId);
+
+    if (updateError) throw updateError;
+
+    alert("You have been unenrolled successfully!");
+    location.reload();
+  } catch (err) {
+    console.error("Error unenrolling:", err);
+    alert("Failed to unenroll from classroom.");
+  }
+}
+
 
 async function unenroll(courseId, userEmail) {
   try {
@@ -205,18 +267,9 @@ async function unenroll(courseId, userEmail) {
         .eq("classroom_id", cls.classroom_id);
 
       if (updateClassError) console.error(`Failed to remove from classroom ${cls.classroom_id}:`, updateClassError);
-
-      // Delete all grades in this classroom for this student
-      const { error: gradesError } = await supabase
-        .from("grades")
-        .delete()
-        .eq("classroom_id", cls.classroom_id)
-        .eq("student_email", userEmail);
-
-      if (gradesError) console.error(`Failed to delete grades in classroom ${cls.classroom_id}:`, gradesError);
     }
 
-    alert("Successfully unenrolled from course, removed from classrooms, and all grades deleted.");
+    alert("Successfully unenrolled from course and removed from classrooms.");
     window.location.reload();
 
   } catch (err) {
