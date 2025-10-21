@@ -195,6 +195,31 @@ async function handleSave(isDraft) {
     return;
   }
 
+  const { data: allClassrooms, error: classError } = await supabase
+    .from("classrooms")
+    .select("id, students");
+
+  if (classError) {
+    console.error("Error fetching classrooms:", classError);
+    alert("Error verifying student assignments.");
+    return;
+  }
+
+  // Flatten classroom student lists (ignore current one if editing)
+  const existingAssignments = new Map();
+  allClassrooms.forEach(c => {
+    if (editId && c.id === parseInt(editId)) return; // skip current edit classroom
+    if (Array.isArray(c.students)) {
+      c.students.forEach(stu => existingAssignments.set(stu, true));
+    }
+  });
+
+  const alreadyAssigned = students.filter(s => existingAssignments.has(s));
+  if (alreadyAssigned.length > 0) {
+    alert(`Error: These students are already assigned to another classroom.\n\n${alreadyAssigned.join(", ")}`);
+    return;
+  }
+
   const classroomData = {
     classroom_id: classroomID,
     title: classroomTitle,
