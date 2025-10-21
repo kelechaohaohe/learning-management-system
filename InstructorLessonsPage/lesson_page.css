@@ -135,6 +135,7 @@ body.dark-mode p {
     font-weight: 500;
     margin: 5px 0;
     color: #333;
+    text-align: left;
 }
 
 .dots-btn {
