@@ -63,10 +63,21 @@ h1 {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    border: 1px solid #e0e0e0; 
+}
+
+body.dark-mode .card {
+  background-color: #1f1f1f;
+  border: 1px solid #d5e5ff
 }
 
 .card:hover {
     transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+body.dark-mode .card:hover {
+  box-shadow: 0 6px 16px rgba(186, 222, 255, 0.4);
 }
 
 /* Create Classroom button at top-right */
@@ -123,6 +134,10 @@ h1 {
     position: absolute;
     top: 10px;
     right: 10px;
+}
+
+body.dark-mode .dots-btn {
+  color: white;
 }
 
 .menu-content {
@@ -362,4 +377,20 @@ body.dark-mode .theme-toggle .fa-sun {
 
 body.dark-mode .theme-toggle .fa-moon {
   color: #ffffff;
+}
+
+body.dark-mode .classroom-id-title {
+  color: #9dc1ff;
+}
+
+body.dark-mode p {
+  color: white;
+}
+
+body.dark-mode content.classroom-container {
+  background-color: #1f1f1f;
+}
+
+body.dark-mode .no-classroom-msg {
+  color: white;
 }
