@@ -46,57 +46,48 @@ document.addEventListener("DOMContentLoaded", async () => {
   
       if (error) throw error;
 
-      // Exclude the currently logged-in admin
-      const filteredUsers = users.filter(u => u.email !== user.email);
+      const filtered = users.filter(u => u.email !== user.email);
 
-      // Sort: instructors first, then admins, then students
-      const sortedUsers = filteredUsers.sort((a, b) => {
-        const order = { instructor: 1, admin: 2, student: 3 };
-        const roleDiff = order[a.role] - order[b.role];
-        if (roleDiff !== 0) return roleDiff;
+      const instructors = filtered.filter(u => u.role === "instructor");
+      const students = filtered.filter(u => u.role === "student");
 
-        // Same role → sort alphabetically
-        const lastNameA = (a.lastName || "").toLowerCase();
-        const lastNameB = (b.lastName || "").toLowerCase();
-        const lastNameCompare = lastNameA.localeCompare(lastNameB);
-        if (lastNameCompare !== 0) return lastNameCompare;
-
-        const firstNameA = (a.firstName || "").toLowerCase();
-        const firstNameB = (b.firstName || "").toLowerCase();
-        return firstNameA.localeCompare(firstNameB);
-      });
-  
-      // Fill Registered Users table
-      const tableBody = document.querySelector("#registrationsTable tbody");
-      tableBody.innerHTML = ""; // clear existing
-  
-      sortedUsers.forEach((u) => {
-        const row = document.createElement("tr");
-        row.innerHTML = `
-          <td>${u.title || "-"}</td>
-          <td>${u.firstName || "-"}</td>
-          <td>${u.lastName || "-"}</td>
-          <td>${u.email || "-"}</td>
-          <td>${u.role || "-"}</td>
-          <td><button class="remove-btn" data-email="${u.email}">Remove</button></td>
-        `;
-        tableBody.appendChild(row);
-
-        row.querySelector(".remove-btn").addEventListener("click", (e) => {
-          removeUser(e, u.email, u.role);
-        });
-      });
+      populateTable("#instructorsTable tbody", instructors);
+      populateTable("#studentsTable tbody", students);
 
     } catch (err) {
       console.error("Error loading admin profile:", err);
     }
-  
-    // Back button
+
     document.querySelector(".back-btn").addEventListener("click", () => {
       window.history.back();
     });
   });
-  
+
+  function populateTable(selector, users) {
+    const tbody = document.querySelector(selector);
+    tbody.innerHTML = "";
+
+    users.forEach(u => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${u.title || "-"}</td>
+        <td>${u.firstName || "-"}</td>
+        <td>${u.lastName || "-"}</td>
+        <td>${u.email || "-"}</td>
+        <td><button class="remove-btn" data-email="${u.email}" data-role="${u.role}">Remove</button></td>
+      `;
+      tbody.appendChild(row);
+    });
+
+    tbody.querySelectorAll(".remove-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const email = e.target.dataset.email;
+        const role = e.target.dataset.role;
+        removeUser(e, email, role);
+      });
+    });
+  }
+
 
 async function removeUser(e, email, role) {
   if (!confirm(`Are you sure you want to remove ${role} ${email}?`)) return;
