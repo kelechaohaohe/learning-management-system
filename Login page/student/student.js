@@ -136,7 +136,7 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
   // Fetch all classrooms the student is enrolled in
   const { data, error } = await supabase
     .from("classrooms")
-    .select("classroom_id, title, owner, start_date, duration, students, course_list")
+    .select('classroom_id, title, owner, start_date, duration, students, course_list, "Draft Mode", Archived')
     .contains("students", JSON.stringify([user.email]));
 
   if (error) {
@@ -145,7 +145,12 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
     return;
   }
 
-  if (!data || data.length === 0) {
+  //Filter out Draft or Archived classrooms
+  const activeClassrooms = (data || []).filter(
+    (cls) => !cls["Draft Mode"] && !cls["Archived"]
+  );
+
+  if (!data || activeClassrooms.length === 0) {
     container.innerHTML = `
       <div class="no-classroom">
         <p>You are not enrolled in any classroom.</p>
@@ -157,7 +162,7 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
   }
 
   // Render all enrolled classrooms
-  container.innerHTML = data
+  container.innerHTML = activeClassrooms
     .map(
       (cls) => `
       <div class="course-box" id="classrooms-card" style="cursor:pointer">
