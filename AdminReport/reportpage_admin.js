@@ -56,6 +56,7 @@ async function loadAdminReport() {
         const totalCourses = courses.length;
         const activeCourses = courses.filter(c => getStatus(c) === "active").length;
         const archivedCourses = courses.filter(c => getStatus(c) === "archived").length;
+        const draftCourses = courses.filter(c => c["Draft Mode"]=== true).length;
 
         const totalLessonRefs = courses.reduce((sum, c) => {
             if (Array.isArray(c.lesson_ids)) return sum + c.lesson_ids.length;
@@ -70,10 +71,15 @@ async function loadAdminReport() {
             ? (lessons.reduce((sum, l) => sum + (l.creditPoints || 0), 0) / lessons.length).toFixed(2)
             : 0;
 
+        const draftLessons = lessons.filter(l => l["Draft Mode"]).length;
+        const archivedLessons = lessons.filter(l => l.Archived).length;
+        const activeLessons = lessons.length - archivedLessons - draftLessons
+
         // === Classrooms Overview ===
         const totalClassrooms = classrooms.length;
         const activeClassrooms = classrooms.filter(c => getStatus(c) === "active").length;
-        const completedClassrooms = classrooms.filter(c => getStatus(c) === "archived").length;
+        const draftedClassrooms = classrooms.filter(c => c["Draft Mode"]).length;
+        const archivedClassrooms = classrooms.filter(c => c.Archived).length;
 
         const totalStudentsAcrossAllClassrooms = classrooms.reduce((sum, c) => {
             if (Array.isArray(c.students)) return sum + c.students.length;
@@ -96,11 +102,14 @@ async function loadAdminReport() {
         updateStat(".report-section:nth-of-type(1) p:nth-of-type(1) span", totalCourses);
         updateStat(".report-section:nth-of-type(1) p:nth-of-type(2) span", activeCourses);
         updateStat(".report-section:nth-of-type(1) p:nth-of-type(3) span", archivedCourses);
+        updateStat(".report-section:nth-of-type(1) p:nth-of-type(4) span", averageLessonsPerCourse);
+        updateStat(".report-section:nth-of-type(1) p:nth-of-type(5) span", draftCourses);
 
         updateStat(".report-section:nth-of-type(2) p:nth-of-type(1) span", totalClassrooms);
         updateStat(".report-section:nth-of-type(2) p:nth-of-type(2) span", activeClassrooms);
-        updateStat(".report-section:nth-of-type(2) p:nth-of-type(3) span", completedClassrooms);
-        updateStat(".report-section:nth-of-type(2) p:nth-of-type(4) span", averageStudentsPerClassroom);
+        updateStat(".report-section:nth-of-type(2) p:nth-of-type(3) span", archivedClassrooms);
+        updateStat(".report-section:nth-of-type(2) p:nth-of-type(4) span", draftedClassrooms);
+        updateStat(".report-section:nth-of-type(2) p:nth-of-type(5) span", averageStudentsPerClassroom);
 
         updateStat(".report-section:nth-of-type(3) p:nth-of-type(1) span", totalUsers);
         updateStat(".report-section:nth-of-type(3) p:nth-of-type(2) span", instructors);
@@ -108,6 +117,10 @@ async function loadAdminReport() {
 
         updateStat(".report-section:nth-of-type(4) p:nth-of-type(1) span", lessons.length);
         updateStat(".report-section:nth-of-type(4) p:nth-of-type(2) span", averageCreditPerLesson);
+        updateStat(".report-section:nth-of-type(4) p:nth-of-type(3) span", activeLessons);
+        updateStat(".report-section:nth-of-type(4) p:nth-of-type(4) span", archivedLessons);
+        updateStat(".report-section:nth-of-type(4) p:nth-of-type(5) span", draftLessons);
+        
 
     } catch (err) {
         console.error("Error loading report:", err);
