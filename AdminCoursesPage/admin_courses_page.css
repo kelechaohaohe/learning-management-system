@@ -38,6 +38,17 @@ h1 {
   position: relative;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+/* --- Card Header: Course ID --- */
+.course-header {
+  display: flex;
+  justify-content: flex-start;   /* align text left */
+  align-items: center;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #09244d;
+  margin-bottom: 10px;
+  text-align: left;
+}
 
 .course-card:hover {
   transform: translateY(-3px);
@@ -52,7 +63,7 @@ h1 {
 .draft-badge {
   position: absolute;
   top: 12px;
-  left: 12px;
+  right: 12px;
 
   background: linear-gradient(135deg, #fff453, #cfc400); /* subtle gradient */
   color: #555555;             /* darker gray for readability */
@@ -97,7 +108,7 @@ h1 {
 .archive-badge {
   position: absolute;
   top: 10px;
-  left: 12px;
+  right: 12px;
 
   background: linear-gradient(135deg, #cccccc, #888888);
   color: white;
@@ -109,6 +120,13 @@ h1 {
   border-radius: 999px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.15);
   letter-spacing: 0.5px;
+}
+.draft-badge,
+.archive-badge {
+  position: absolute;
+  right: 12px;
+  top: 48px; /* ⬅️ was around 10–12px; move it down below the dots */
+  z-index: 0; /* ensures it doesn’t overlap interactive buttons */
 }
 
 .publish-btn:hover {

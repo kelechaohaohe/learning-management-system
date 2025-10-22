@@ -193,21 +193,30 @@ body.dark-mode .dots-btn {
     margin-top: 20px;
 }
 
-.draft-badge {
+.draft-badge,
+.archive-badge {
   position: absolute;
-  top: 12px;
-  left: 12px;
-
-  background: linear-gradient(135deg, #fff453, #cfc400); /* subtle gradient */
-  color: #555555;             /* darker gray for readability */
+  top: 45px;      /* was 40px → move badge lower */
+  right: 12px;    /* keep it aligned with dots */
   font-size: 0.8rem;
   font-weight: 600;
   text-transform: uppercase;
-
   padding: 4px 10px;
-  border-radius: 999px;    /* pill shape */
-  box-shadow: 0 2px 4px rgba(217, 211, 155, 0.1); /* soft shadow */
-  letter-spacing: 0.5px;   /* subtle spacing for cleaner look */
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+  z-index: 5;
+}
+
+.draft-badge {
+  background: linear-gradient(135deg, #fff453, #cfc400);
+  color: #555;
+  box-shadow: 0 2px 4px rgba(217, 211, 155, 0.1);
+}
+
+.archive-badge {
+  background: linear-gradient(135deg, #ccc, #888);
+  color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
 }
 
 .publish-btn {
@@ -247,22 +256,7 @@ body.dark-mode .dots-btn {
   background-color: #7a7a7a;
 }
 
-.archive-badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
 
-  background: linear-gradient(135deg, #cccccc, #888888);
-  color: white;
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-
-  padding: 4px 10px;
-  border-radius: 999px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
-  letter-spacing: 0.5px;
-}
 
 /* UNARCHIVE button */
 .unarchive-btn {
