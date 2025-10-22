@@ -35,10 +35,12 @@ h1 {
 
 .classroom-header {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     gap: 10px;
+    padding-left: 10px; 
 }
+
 
 .classroom-id-title{
     font-size: 1.5rem;
