@@ -118,6 +118,7 @@ async function displayLessons(){
                     ${draftStatus}
                     <span class="lesson-id-title">${lesson.id}</span>
                 </div>
+                <p><strong>Title: </strong>${lesson.title || "Untitled Lesson"}</p>
                 <p><strong>Credit Points:</strong> ${lesson.creditPoints}</p>
                 <p><strong>Owner:</strong> ${lesson.owner}</p>
             `;
