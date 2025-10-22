@@ -1535,15 +1535,17 @@ main {
 }
 
 .instructor-dashboard .profile-card {
-  grid-column: 1 / -1; 
   text-align: left;
+}
+
+.instructor-dashboard .profile-card p {
+  font-size: 18px;
 }
 
 /* Back button bottom-right */
 .instructor-dashboard .back-btn {
-  position: fixed;
   bottom: 20px;
-  right: 30px;
+
 }
 .admin-dashboard .classrooms-card table {
   width: 100%;
