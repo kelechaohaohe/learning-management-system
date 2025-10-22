@@ -8,14 +8,35 @@ if (!user || user.role !== "student") {
   window.location.href = "../login.html";
 }
 
-
-
 const listEl = document.getElementById("course-list");
+
+document.addEventListener("DOMContentLoaded", () => {
+  const themeCheckbox = document.querySelector(".theme-toggle input");
+  const body = document.body;
+
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "dark") {
+    body.classList.add("dark-mode");
+    themeCheckbox.checked = true;
+  }
+
+  themeCheckbox.addEventListener("change", () => {
+    if (themeCheckbox.checked) {
+      // Enable dark mode
+      body.classList.add("dark-mode");
+      localStorage.setItem("theme", "dark");
+    } else {
+      // Disable dark mode
+      body.classList.remove("dark-mode");
+      localStorage.setItem("theme", "light");
+    }
+  });
+});
 
 async function loadCourses() {
   const { data: courses, error } = await supabase
     .from("courses")
-    .select("id, owner, lesson_ids, Students_Enrolled, description,title")
+    .select("id, owner, lesson_ids, Students_Enrolled, description, title")
     .eq("Draft Mode", false)
     .eq("Archived", false);   
 
@@ -102,6 +123,9 @@ async function enroll(course) {
     console.error(error);
     alert("Enrollment failed.");
   } else {
+    localStorage.setItem("selectedCourseId", course.id);
+    localStorage.setItem("selectedCourseTitle", course.title);
+    
     alert(`You are now enrolled in ${course.id}`);
     window.location.href = '../student.html';
   } 

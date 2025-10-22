@@ -1,6 +1,10 @@
 /* force left alignment */
 #course-list {
+    width: 100%;
     text-align: left;
+    margin-top: 10px;
+    height: auto;          /* auto height for dynamic expansion */
+    overflow: visible; 
   }
 
 /* remove the extra margins browsers add */
@@ -26,4 +30,3 @@
   #course-list li {
     margin: 0.2rem 0;
   }
-  

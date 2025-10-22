@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <title>Instructor Dashboard</title>
   <link rel = "stylesheet" href = "../styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
 
 </head>
 <body class = "instructor-dashboard">
@@ -11,7 +13,7 @@
       <div class = "header-left">
         Learning Management System
       </div>
-
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
       <div class = "header-right">
         <div class = "user-menu">
           <button class = "user-btn">Instructor ▾</button>
@@ -26,6 +28,15 @@
             <button class="dropdown-btn" id="viewStudentBtn">View Students</button>
             <button class="dropdown-btn" id="logoutBtn">Logout</button>
           </div>
+        </div>
+
+        <div class="theme-toggle">
+            <i class="fa-solid fa-sun"></i>
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+            <i class="fa-solid fa-moon"></i>
         </div>
       </div>
     </header>
@@ -59,7 +70,6 @@
         <h2>Reports</h2>
         <p>View progress report and summary.</p>
         <a href="../../InstructorReportPage/report_page.html" class="button">View Reports</a>
-        <a href="../../InstructorSummaryPage/summary_page.html" class="button">View Summary</a>
       </div>
     </main>
   <center><div id = "course-box1" class = "course-box1">
