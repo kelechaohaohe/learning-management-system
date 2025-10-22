@@ -390,6 +390,9 @@ a{
   padding: 15px;
 }
 
+
+
+
 body.dark-mode .user-btn {
   background-color: #1f1f1f;
   color: white;
@@ -452,6 +455,38 @@ body.dark-mode h2 {
 .student-dashboard h2 {
   margin-left: 3rem;
 }
+
+.student-dashboard #classrooms-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 220px; /* Adjust if your card height differs */
+  padding-bottom: 20px;
+}
+
+.student-dashboard #classrooms-card .button-group {
+  display: flex;
+  justify-content: center; /* center both buttons */
+  gap: 20px; /* space between them */
+  margin-top: 25px;
+}
+
+.student-dashboard #classrooms-card .button-group button {
+  padding: 10px 25px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.2s ease;
+}
+
+.student-dashboard #classrooms-card .button-group button:hover {
+  background-color: #0056b3;
+}
+
+
 .admin-dashboard .instructors-card {
   background: #ffffff;
   border-radius: 10px;
