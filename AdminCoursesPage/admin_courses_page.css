@@ -1,0 +1,350 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f4f6f9;
+  color: #333;
+}
+
+header {
+    color: white;
+    background-color: #09244d;
+    font-weight: bold;
+    padding: 30px;
+}
+
+h1 {
+    margin: 0;
+    color: white;
+    padding: 30px;
+    text-align: center;
+    background-color: #09244d;
+    font-weight: bold;
+    font-size: 50px;
+}
+
+.courses-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 per row */
+  gap: 20px; /* spacing between cards */
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.course-card {
+  background: #f9fafc;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 1rem;
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+/* --- Card Header: Course ID --- */
+.course-header {
+  display: flex;
+  justify-content: flex-start;   /* align text left */
+  align-items: center;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #09244d;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+.course-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.course-title {
+  margin: 25px 0;
+  color: #09244d;
+}
+
+.draft-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+
+  background: linear-gradient(135deg, #fff453, #cfc400); /* subtle gradient */
+  color: #555555;             /* darker gray for readability */
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+
+  padding: 4px 10px;
+  border-radius: 999px;    /* pill shape */
+  box-shadow: 0 2px 4px rgba(217, 211, 155, 0.1); /* soft shadow */
+  letter-spacing: 0.5px;   /* subtle spacing for cleaner look */
+}
+
+.archive-btn {
+  display: block;
+    width: 60%; /* Adjust width for consistency */
+    padding: 10px;
+    background-color: #999999; /* Dark blue color */
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 20px auto 10px;
+}
+
+.publish-btn {
+    display: block;
+    width: 60%; /* Adjust width for consistency */
+    padding: 10px;
+    background-color: #51a309; /* Dark blue color */
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 20px auto 10px;
+}
+
+.archive-badge {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+
+  background: linear-gradient(135deg, #cccccc, #888888);
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+
+  padding: 4px 10px;
+  border-radius: 999px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  letter-spacing: 0.5px;
+}
+.draft-badge,
+.archive-badge {
+  position: absolute;
+  right: 12px;
+  top: 48px; /* ⬅️ was around 10–12px; move it down below the dots */
+  z-index: 0; /* ensures it doesn’t overlap interactive buttons */
+}
+
+.publish-btn:hover {
+    background-color: #326604; /* A slightly darker blue on hover */
+}
+
+.archive-btn:hover {
+  background-color: #7a7a7a;
+}
+
+.unarchive-btn {
+  display: block;
+  width: 60%;
+  padding: 10px;
+  background-color: #e68900; /* orange tone to differentiate */
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 20px auto 10px;
+}
+
+.unarchive-btn:hover {
+  background-color: #b87002;
+}
+
+.menu-wrapper {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.menu-btn {
+    font-size: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 10;
+}
+
+body.dark-mode .menu-btn {
+  color: white;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 36px;
+    right: 0;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.dropdown-menu button {
+    padding: 5px 10px;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.dropdown-menu button:hover {
+    background-color: #eee;
+}
+
+.dropdown-menu.show {
+    display: flex;
+}
+
+
+.menu-btn:hover + .dropdown-menu,
+.dropdown-menu:hover {
+  display: block;
+}
+
+.no-courses-msg {
+  text-align: center;
+  color: #888;
+  margin-top: 2rem;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  color: white;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 25px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  background-color: #ccc;
+  border-radius: 25px;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transition: 0.3s;
+}
+
+.slider:before {
+  content: "";
+  position: absolute;
+  height: 19px;
+  width: 19px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.switch input:checked + .slider {
+  background-color: #4a90e2;
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+.button-box {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 20px 40px;
+}
+
+#createCourseBtn {
+  background-color: #007bff;
+  color: white;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 25px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+#createCourseBtn:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+}
+
+/* Go back button — pinned to bottom of page */
+#admin_pageBtn {
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 8px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    margin-top: 40px;
+    margin-bottom: 30px;
+    display: inline-block;
+    align-items: justify;
+}
+
+#admin_pageBtn:hover {
+  background-color: #0056b3;
+}
+
+body.dark-mode {
+  background-color: #121212;
+  color: #f5f5f5;
+}
+
+body.dark-mode header {
+  background-color: #1f1f1f;
+  color: #ffffff;
+}
+
+body.dark-mode h1 {
+  background-color: #1f1f1f;
+  color: #ffffff;
+}
+
+body.dark-mode form {
+  background-color: #1e1e1e;
+  color: #f0f0f0;
+  box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .course-card {
+  background-color: #1f1f1f;
+  border: 1px solid #d5e5ff;
+}
+
+body.dark-mode .course-card:hover {
+  box-shadow: 0 6px 16px rgba(186, 222, 255, 0.4);
+}
+
+body.dark-mode .course-title {
+  color: #9dc1ff;
+}
